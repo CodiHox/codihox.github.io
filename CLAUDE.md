@@ -2,6 +2,8 @@
 
 Web en català amb notícies científiques per a 3r d'ESO. GitHub Pages publica tot el que hi ha a la branca `main`: **el que arriba a `main` ho veuen els alumnes.** Una edició pendent d'acceptar viu en una branca `claude/edicio-AAAA-MM-DD`.
 
+**Primer es veu a Claude, després es publica.** Cap canvi que es vegi al web (una edició, una correcció, el disseny, el joc) no va a `main` fins que en David n'ha obert la vista prèvia privada a Claude i l'ha acceptada. Es fa amb `eines/empaqueta.mjs` i s'ensenya com a pàgina privada, amb una línia que digui què ha canviat. Els canvis que no es veuen al web (normes i eines) no en necessiten.
+
 - Què ha de dir cada edició, el to i els límits: les instruccions del projecte «Codi Hox».
 - Quines fonts es fan servir i com es verifiquen: `PROTOCOL.md`.
 - Els passos de cada setmana: `TASCA-SETMANAL.md`.

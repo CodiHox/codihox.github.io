@@ -1,9 +1,11 @@
 // Resum curt del que ja s'ha publicat, per preparar una edició sense haver de llegir totes les dades.
-import {edicions,fitxes,BLOCS,proximDilluns,llegeix,doi} from './lib.mjs';
+import {edicions,fitxes,BLOCS,proximDilluns,llegeix,doi,git} from './lib.mjs';
 import {D,H} from '../dibuixos.js';
 const E=edicions(),N=E.flatMap(d=>d.noticies.map(n=>({...n,ed:d.id}))),C=llegeix('configuracio.json'),id=proximDilluns(),x=llegeix('dades/dibuixos.json');
+let espera;try{espera=git('ls-remote','--heads','origin','claude/edicio-*').split('\n').map(l=>l.split('claude/edicio-')[1]).filter(x=>x&&!E.some(d=>d.id===x))}catch{espera=['no s\'ha pogut mirar al repositori']}
 const pausa=C.pauses.find(p=>id>=p[0]&&id<=p[1]);
 console.log(`PROPERA EDICIÓ: ${id}${E.some(d=>d.id===id)?' (ja hi és)':''}
+EDICIONS PREPARADES I NO PUBLICADES (branques claude/edicio-...): ${espera.join(', ')||'cap'}
 PUBLICACIÓ: ${C.publicacio}
 PREGUNTAR SI PASSA A DIRECTA: ${C.publicacio==='vistiplau'&&id>=C.preguntar_directa?'sí, si encara no ho has fet':'no'}
 PAUSA: ${pausa?`sí, del ${pausa[0]} al ${pausa[1]}. No preparis res.`:'no'}
