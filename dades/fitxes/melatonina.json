@@ -1,0 +1,49 @@
+{
+ "paraula": "Melatonina",
+ "d": [
+  [
+   "fos",
+   "cap 105 82 1.1;mel 168 60 1;mel 190 84 1;mel 170 108 1;llunf 206 34 .6",
+   "Quan es fa fosc, el cervell allibera melatonina."
+  ],
+  [
+   "pal",
+   "dorm 120 84 1.3;mel 60 34 .8;mel 90 26 .8;mel 120 34 .8",
+   "L'hormona avisa tot el cos que és hora de descansar."
+  ],
+  [
+   "pal",
+   "llun 60 48 1;mel 36 116 1;mel 60 116 1;mel 84 116 1;ratl 120 80 1;bomb 180 52 1;mel 180 116 1",
+   "A les fosques n'hi ha molta. Amb molta llum al vespre, menys."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És una hormona, és a dir, un missatger químic que viatja per la sang. La fabrica la glàndula pineal, una peça del cervell de la mida d'un pèsol."
+   ]
+  ],
+  [
+   "Què fa",
+   [
+    "No et fa caure adormit de cop, com si algú apagués un interruptor. És més aviat un avís: diu a tot el cos que és de nit i que convé baixar el ritme. Al vespre comença a pujar, es manté alta mentre és fosc i baixa quan arriba el dia."
+   ]
+  ],
+  [
+   "La llum la frena",
+   [
+    "Si els ulls reben molta llum al vespre, el cervell entén que encara és de dia i en produeix menys. En un estudi, això es notava més en els nois i noies que començaven la pubertat que en els més grans. Ara bé, no està clar que la llum del mòbil sigui el problema principal: potser desvetlla més el que hi fem.",
+    "També se'n venen pastilles, però no són un caramel per dormir: abans de prendre'n cal parlar amb un professional sanitari."
+   ]
+  ]
+ ],
+ "v": [
+  "Melatonina",
+  "https://ca.wikipedia.org/wiki/Melatonina"
+ ],
+ "r": [
+  "Ritme circadiari",
+  "Jet lag social"
+ ]
+}

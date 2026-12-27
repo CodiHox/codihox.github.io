@@ -1,0 +1,48 @@
+{
+ "paraula": "Ritme circadiari",
+ "d": [
+  [
+   "pal",
+   "sol 62 52 1;lin 92 66 118 78;relquatre 158 92 1.2",
+   "De dia, la llum posa el rellotge del cos a l'hora."
+  ],
+  [
+   "fos",
+   "llunf 60 50 1;dorm 140 105 1",
+   "De nit, el cos es prepara per dormir. L'endemà, torna a començar."
+  ],
+  [
+   "pal",
+   "relnou 62 80 1;lin 104 80 134 80;relonze 178 80 1;txtd 62 136 15 als 9 anys;txtd 178 136 15 als 15 anys;llun 120 30 .6",
+   "A l'adolescència, el rellotge s'endarrereix: la son arriba més tard."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És un cicle d'unes 24 hores que segueixen moltes funcions del cos: la son, la gana, la temperatura o l'atenció. La paraula ve del llatí circa, «al voltant de», i dies, «dia»."
+   ]
+  ],
+  [
+   "Qui el dirigeix",
+   [
+    "Al cervell hi ha una zona petita que fa de rellotge principal. Rep informació dels ulls i es posa a l'hora amb la llum. Moltes altres cèl·lules del cos també tenen el seu propi rellotge, que segueix el del cervell. No és cosa només de persones: en tenen els animals, les plantes i fins i tot alguns bacteris."
+   ]
+  ],
+  [
+   "Quan es desajusta",
+   [
+    "Passa quan viatges a un país amb una altra hora, quan treballes de nit o quan canvies molt l'horari de son el cap de setmana. Llavors tens son quan no toca i et costa concentrar-te. Ajuda rebre llum natural al matí, reduir-la al vespre i mantenir horaris semblants cada dia."
+   ]
+  ]
+ ],
+ "v": [
+  "Ritme circadiari",
+  "https://ca.wikipedia.org/wiki/Ritme_circadiari"
+ ],
+ "r": [
+  "Melatonina",
+  "Jet lag social"
+ ]
+}

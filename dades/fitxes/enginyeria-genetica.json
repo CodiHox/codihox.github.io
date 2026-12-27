@@ -1,0 +1,49 @@
+{
+ "paraula": "Enginyeria genètica",
+ "d": [
+  [
+   "pal",
+   "adn 120 80 1 r;tis 150 78 .9",
+   "Es tria un gen i se'n fa una còpia o es talla."
+  ],
+  [
+   "pal",
+   "pla 58 80 1.2 g;lin 88 80 112 80;bac 172 80 1.1 v",
+   "Es posa dins d'un altre ésser viu, per exemple un bacteri."
+  ],
+  [
+   "pal",
+   "bac 70 80 1.1 v;pla 70 80 .5 g;lin 130 80 152 80;pro 190 80 .8",
+   "El bacteri llegeix el gen nou i en fabrica la proteïna."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És el conjunt de tècniques per canviar l'ADN d'un ésser viu: afegir-hi un gen, treure'n un o modificar-lo. Com que tots els éssers vius fem servir el mateix codi genètic, un bacteri pot llegir un gen humà. És com copiar una frase d'un llibre i enganxar-la en un altre escrit en la mateixa llengua."
+   ]
+  ],
+  [
+   "Per a què serveix",
+   [
+    "Des dels anys vuitanta, bona part de la insulina per a la diabetis la fabriquen bacteris o llevats amb el gen humà. També es fa servir per obtenir vacunes, estudiar malalties o crear plantes que resisteixen plagues."
+   ]
+  ],
+  [
+   "Què cal vigilar",
+   [
+    "S'ha de comprovar que l'organisme modificat no causi danys i que no s'escampi sense control. Per això hi ha lleis i comitès que revisen cada projecte. I hi ha preguntes que no són només científiques: què volem canviar, qui ho decideix i qui se'n beneficia."
+   ]
+  ]
+ ],
+ "v": [
+  "Enginyeria genètica",
+  "https://ca.wikipedia.org/wiki/Enginyeria_gen%C3%A8tica"
+ ],
+ "r": [
+  "CRISPR",
+  "Plasmidi",
+  "Biofilm"
+ ]
+}

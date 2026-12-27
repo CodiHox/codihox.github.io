@@ -1,0 +1,47 @@
+{
+ "paraula": "Cèl·lula T reguladora",
+ "d": [
+  [
+   "pal",
+   "def 56 52 1;def 56 114 1;lin 88 60 122 72;lin 88 108 122 96;bac 176 84 1 x",
+   "Les cèl·lules de defensa ataquen els invasors."
+  ],
+  [
+   "pal",
+   "treg 120 80 1.1;defc 48 80 1;defc 192 80 1",
+   "Les reguladores (verd) les calmen quan la feina ja està feta."
+  ],
+  [
+   "pal",
+   "cel 120 118 1.1;def 70 50 .9;def 170 50 .9;lin 82 74 92 92;lin 158 74 148 92",
+   "Si en falten, les defenses poden atacar el mateix cos."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "Les cèl·lules T són glòbuls blancs que reconeixen i ataquen invasors. La majoria acceleren la resposta. Les reguladores, en canvi, són el fre: s'asseguren que les defenses no es passin de la ratlla. Són poques en comparació amb les altres, però tenen molta influència."
+   ]
+  ],
+  [
+   "Per què són importants",
+   [
+    "Sense aquest fre, el sistema immunitari pot confondre's i atacar el mateix cos. Són les malalties autoimmunitàries, com la diabetis de tipus 1. Els tres científics que van descobrir com funcionen aquestes cèl·lules van rebre el premi Nobel de Medicina del 2025."
+   ]
+  ],
+  [
+   "Accelerar o frenar",
+   [
+    "En una malaltia autoimmunitària, convindria tenir-ne més. En un càncer, sovint passa al revés: el tumor se n'envolta perquè les defenses el deixin tranquil, i es busca com treure-les d'allà. Per això molts equips proven d'activar-les o frenar-les només en un lloc concret."
+   ]
+  ]
+ ],
+ "v": [
+  "Regulatory T cell (en anglès)",
+  "https://en.wikipedia.org/wiki/Regulatory_T_cell"
+ ],
+ "r": [
+  "Inflamació"
+ ]
+}
