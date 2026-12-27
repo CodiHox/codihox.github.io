@@ -83,6 +83,7 @@ node eines/joc.mjs AAAA-MM-DD            reparteix les paraules del joc
 node eines/index.mjs                     refà l'índex i la cerca
 node eines/comprova.mjs AAAA-MM-DD       revisa les dades
 node eines/prova-web.mjs AAAA-MM-DD DIR  obre el web en mòbil i ordinador i en desa captures a DIR
+node eines/prova-web.mjs AAAA-MM-DD --public   el mateix, amb el web ja publicat
 node eines/enllacos.mjs AAAA-MM-DD       prova els enllaços
 node eines/empaqueta.mjs SORTIDA AAAA-MM-DD   vista prèvia en un sol fitxer
 ```

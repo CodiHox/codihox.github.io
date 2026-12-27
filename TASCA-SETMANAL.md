@@ -28,7 +28,7 @@ Si una comprovació falla i no ho pots arreglar, no demanis el vistiplau: explic
 3. **Si l'ha acceptada,** comprova que la branca és la versió que va veure. Si has canviat alguna cosa que ell no havia demanat, torna-l'hi a ensenyar.
 4. **Posa't al dia amb `main`** si ha canviat. Torna a executar `joc.mjs`, `index.mjs`, `comprova.mjs` i `prova-web.mjs`. Els textos acceptats no es toquen.
 5. **Publica:** puja aquesta versió a `main`, sense forçar mai.
-6. **Comprova** que GitHub Pages ha acabat bé (`gh api repos/{owner}/{repo}/pages/builds/latest`, amb el mateix commit) i digues a en David que ja es pot llegir. Si no ha anat bé, desfés-ho amb un commit nou que recuperi la versió anterior i avisa'l.
+6. **Comprova-ho.** Quan `gh api "repos/{owner}/{repo}/actions/runs?head_sha=COMMIT"` digui que «pages build and deployment» ha acabat bé, executa `node eines/prova-web.mjs AAAA-MM-DD --public`. Després digues a en David que ja es pot llegir. Si no ha anat bé, desfés-ho amb un commit nou que recuperi la versió anterior i avisa'l.
 
 Si l'accepta més tard, fes els passos 3 a 6 en aquell moment.
 

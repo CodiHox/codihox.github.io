@@ -1,5 +1,6 @@
 // Obre el web en un navegador de debò, en mida de mòbil i d'ordinador, i visita totes les adreces internes.
 // Ús: node eines/prova-web.mjs [AAAA-MM-DD] [carpeta per a les captures]
+// Amb --public, prova el web ja publicat (l'adreça de configuracio.json) en lloc dels fitxers d'aquí.
 // Amb una data, visita sencera aquella edició i només una mostra de les antigues. Sense data, ho visita tot.
 import {createServer} from 'node:http';
 import {createRequire} from 'node:module';
@@ -9,17 +10,17 @@ import {extname,join,normalize} from 'node:path';
 import {ARREL,llegeix} from './lib.mjs';
 import {slug} from '../dibuixos.js';
 const {chromium}=createRequire(join(execSync('npm root -g',{encoding:'utf8'}).trim(),'x.js'))('playwright');
-const [ed,fotos]=[process.argv[2]&&/^\d{4}-/.test(process.argv[2])?process.argv[2]:null,process.argv.find((a,i)=>i>1&&!/^\d{4}-/.test(a))];
+const args=process.argv.slice(2),PUB=args.includes('--public'),ed=args.find(a=>/^\d{4}-/.test(a)),fotos=args.find(a=>!/^(\d{4}-|--)/.test(a));
 const T={'.html':'text/html','.js':'text/javascript','.json':'application/json'};
 const srv=createServer((q,r)=>{try{const p=normalize(decodeURIComponent(q.url.split('?')[0]));const b=readFileSync(join(ARREL,p==='/'?'index.html':p));r.writeHead(200,{'content-type':T[extname(p)||'.html']||'application/octet-stream'});r.end(b)}catch{r.writeHead(404);r.end()}});
 await new Promise(r=>srv.listen(0,'127.0.0.1',r));
-const U=`http://127.0.0.1:${srv.address().port}/`,I=llegeix('dades/index.json'),P=[];
+const U=PUB?llegeix('configuracio.json').adreca:`http://127.0.0.1:${srv.address().port}/`,I=llegeix('dades/index.json'),P=[];
 const rutes=['inici','noticies','debat','joc','glossari','sobre'];
 I.edicions.forEach((d,i)=>{if(ed&&d.id!==ed&&i%10)return;rutes.push('debat-'+d.id,...d.noticies.map((_,j)=>`n-${d.id}-${j+1}`))});
 const seves=ed&&new Set(I.edicions.find(d=>d.id===ed)?.noticies.flatMap(n=>n.glossari.map(g=>g[0])));
 I.fitxes.forEach((w,i)=>{if(!ed||seves.has(w)||!(i%10))rutes.push('paraula-'+slug(w))});
 if(fotos)mkdirSync(fotos,{recursive:true});
-const b=await chromium.launch();
+const b=await chromium.launch(PUB&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{});
 for(const [nom,o] of [['mobil',{viewport:{width:390,height:844},isMobile:true,hasTouch:true}],['ordinador',{viewport:{width:1280,height:900}}]]){
  const c=await b.newContext(o),p=await c.newPage();let on='';
  await c.route(/^https:\/\/fonts\./,r=>r.continue());
