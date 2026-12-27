@@ -1,0 +1,48 @@
+{
+ "paraula": "Recessiu",
+ "d": [
+  [
+   "pal",
+   "pes 120 62 1.2 g;al 92 125 A;al 148 125 A",
+   "AA: el pèsol és groc."
+  ],
+  [
+   "pal",
+   "pes 120 62 1.2 g;al 92 125 A;al 148 125 a",
+   "Aa: també és groc. L'al·lel verd hi és, però no es nota."
+  ],
+  [
+   "pal",
+   "pes 120 62 1.2 t;al 92 125 a;al 148 125 a",
+   "aa: només amb dues còpies recessives és verd."
+  ]
+ ],
+ "e": [
+  [
+   "Què vol dir",
+   [
+    "De la majoria de gens en tens dues còpies, una de cada progenitor. Les diferents versions d'un gen es diuen al·lels. Un al·lel és recessiu quan el seu efecte només es nota si les dues còpies són iguals. Si n'hi ha una de dominant, el recessiu queda amagat."
+   ]
+  ],
+  [
+   "Els pèsols de Mendel",
+   [
+    "Al segle XIX, Gregor Mendel va creuar pèsols grocs amb pèsols verds. Tots els descendents eren grocs. Però quan va creuar aquests entre si, el verd va tornar a aparèixer, aproximadament en un de cada quatre. No havia desaparegut: s'havia mantingut amagat una generació."
+   ]
+  ],
+  [
+   "Dues confusions",
+   [
+    "Recessiu no vol dir feble ni dolent. Tampoc no vol dir poc freqüent: el grup sanguini 0 és recessiu i en té molta gent. En moltes malalties recessives, una sola còpia bona ja fabrica prou proteïna, i per això els portadors estan sans. I molts caràcters, com l'alçada, no funcionen així, perquè depenen de molts gens alhora."
+   ]
+  ]
+ ],
+ "v": [
+  "Dominància genètica",
+  "https://ca.wikipedia.org/wiki/Domin%C3%A0ncia_gen%C3%A8tica"
+ ],
+ "r": [
+  "Portador",
+  "Lligat al cromosoma X"
+ ]
+}

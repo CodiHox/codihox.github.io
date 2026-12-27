@@ -1,0 +1,92 @@
+# Codi Hox: normes del repositori
+
+Web en català amb notícies científiques per a 3r d'ESO. GitHub Pages publica tot el que hi ha a la branca `main`: **el que arriba a `main` ho veuen els alumnes.** Una edició pendent d'acceptar viu en una branca `claude/edicio-AAAA-MM-DD`.
+
+- Què ha de dir cada edició, el to i els límits: les instruccions del projecte «Codi Hox».
+- Quines fonts es fan servir i com es verifiquen: `PROTOCOL.md`.
+- Els passos de cada setmana: `TASCA-SETMANAL.md`.
+- Aquest fitxer: com s'escriuen les dades i com es comproven.
+
+## Fitxers
+
+| Fitxer | Què és | Qui el canvia |
+|---|---|---|
+| `dades/edicions/AAAA-MM-DD.json` | Una edició. La data és la del dilluns en què es publica | S'escriu un cop. No es toca més |
+| `dades/fitxes/paraula.json` | Una fitxa del glossari. Nom en minúscules, sense accents i amb guions | S'escriu un cop. No es toca més |
+| `dades/joc.json` | Paraules del joc i calendari | Tu afegeixes paraules al final. El calendari el fa `eines/joc.mjs` |
+| `dades/dibuixos.json` | Dibuixos i formes nous | Només s'hi afegeix |
+| `dades/index.json`, `dades/cerca.json` | Resum i cerca | **Mai a mà.** Els fa `eines/index.mjs` |
+| `revisio/AAAA-MM-DD.json` | Full de revisió de cada edició | S'escriu un cop |
+| `configuracio.json` | Adreça del web, tipus de publicació i pauses | Només si el professor ho demana |
+| `index.html`, `web.js`, `dibuixos.js`, `eines/` | El disseny i el codi | Només si el professor ho demana |
+
+Una edició setmanal només toca `dades/` i `revisio/`. Els enllaços `#n-AAAA-MM-DD-1`, `#debat-AAAA-MM-DD` i `#paraula-nom` surten del nom dels fitxers i de l'ordre de les notícies: no canviïs cap de les dues coses en una edició publicada.
+
+## Edició
+
+```
+{"id":"2027-01-04", "data":"4 de gener de 2027",
+ "mite":   {"frase", "cert": true o false, "text":[paràgrafs], "fonts"},
+ "dilema": {"titol", "text":[paràgrafs], "favor":[2-4], "contra":[2-4], "preguntes":[2-4], "fonts"},
+ "noticies":[{"tema", "titol", "entrada", "dibuix",
+   "context":[["subtítol",["paràgraf"]]],   3 o 4 apartats
+   "pausa",                                 una pregunta
+   "noticia":[["subtítol",["paràgraf"]]],   uns 4 apartats
+   "importa", "prova":[0-3], "compte", "preguntes":[2],
+   "glossari":[["Paraula","definició curta"]],   de 3 a 5
+   "fonts":[["títol","https://..."]]}]}
+```
+
+- `tema`: el nom exacte del bloc. Són Cèl·lula i genètica, El cos per dins, Defenses i infeccions, Viure amb salut, Ciència amb lupa.
+- `prova`: 0 ordinador, 1 cèl·lules, 2 animals, 3 persones. `compte`: els límits de l'estudi.
+- `fonts`: la primera és l'estudi original, `https://doi.org/...`. Com a mínim n'hi ha una altra de divulgativa o institucional.
+- De 800 a 1.100 paraules, comptant entradeta, context, pausa, notícia, importa i compte.
+- Text net: sense HTML ni Markdown. Cometes «així».
+
+## Fitxa
+
+```
+{"paraula":"Plasmidi",
+ "d":[["pal","bac 120 80 1.5 v;pla 160 92 .7 g","Peu del dibuix."], ...],   3 dibuixos
+ "e":[["Què és",["paràgraf"]], ...],                                          3 apartats, 120-170 paraules en total
+ "v":["Títol de l'article","https://ca.wikipedia.org/wiki/..."],
+ "r":["Paraules relacionades que ja tenen fitxa"]}
+```
+
+- La paraula s'escriu igual que a la notícia, majúscules incloses.
+- Dibuix: `[fons, formes, peu]`. Fons `pal`, `fos` o `groc`. El llenç fa 240 x 160.
+- Cada forma és `nom x y mida opció`, separades per `;`. Les que hi ha surten amb `node eines/estat.mjs`, i el codi és a `dibuixos.js`.
+- Colors (opció): `v` lila, `r` rosa, `g` groc, `d` fosc, `t` verd, `x` gris, `w` blanc, `m` vermell, `l` lila clar.
+- Especials: `lin x y x2 y2` (fletxa), `txt x y mida text` (blanc) i `txtd` (fosc), `caix x y text 0|1`. El text no pot portar `;`.
+- Forma nova: `dades/dibuixos.json`, `"formes":{"nom":"<path .../>"}`, dibuixada al voltant del punt 0,0. Dibuix nou de notícia: `"noticies":{"nom":["#color de fons","<g>...</g>"]}`, en 320 x 180. Només formes SVG bàsiques, amb els colors del web.
+
+## Full de revisió
+
+```
+{"id":"2027-01-04",
+ "noticies":[{"titol", "doi", "llegit":"estudi" | "resum" | "nota",
+   "xifres":[{"text":"82,6 %","diu":"frase curta de la font","font":"https://..."}]}],
+ "revisar_primer":["Què convé que el professor miri primer"]}
+```
+
+Mateix ordre que les notícies. Hi va cada xifra de la notícia, també les escrites en lletra («un terç»), que el programa no pot detectar. `PROTOCOL.md` hi pot demanar més camps.
+
+## Joc
+
+Afegeix al final de `paraules`: `["paraula","definició","AAAA-MM-DD"]`, amb la data de l'edició. De 5 a 8 lletres, sense ç, l·l, espais ni guions. La definició no pot contenir la paraula. Màxim 3 per edició: surten la setmana següent, quan els alumnes ja han llegit la notícia. No canviïs mai l'ordre ni les setmanes a mà.
+
+## Eines
+
+```
+node eines/estat.mjs                     què hi ha publicat i què toca fer
+node eines/joc.mjs AAAA-MM-DD            reparteix les paraules del joc
+node eines/index.mjs                     refà l'índex i la cerca
+node eines/comprova.mjs AAAA-MM-DD       revisa les dades
+node eines/prova-web.mjs AAAA-MM-DD DIR  obre el web en mòbil i ordinador i en desa captures a DIR
+node eines/enllacos.mjs AAAA-MM-DD       prova els enllaços
+node eines/empaqueta.mjs SORTIDA AAAA-MM-DD   vista prèvia en un sol fitxer
+```
+
+`comprova.mjs` separa els **errors** (no es pot publicar), els **avisos** (mira-ho i decideix) i el que s'ha de dir al professor. Si dona un error, corregeix el text. No canviïs l'eina perquè passi.
+
+Per corregir una edició ja publicada, amb permís del professor: fes el canvi, executa `index.mjs` i després `comprova.mjs AAAA-MM-DD --correccio`. Si el canvi és de disseny, `--disseny`.

@@ -1,0 +1,48 @@
+{
+ "paraula": "Retina",
+ "d": [
+  [
+   "pal",
+   "ull2 130 80 1.15",
+   "La llum entra per la pupil·la i arriba a la retina, al fons de l'ull."
+  ],
+  [
+   "fos",
+   "bast 70 80 1;bast 100 80 1;con 140 80 1 m;con 172 80 1 t",
+   "Els bastons hi veuen amb poca llum. Els cons distingeixen els colors."
+  ],
+  [
+   "pal",
+   "ull2 65 80 .6;lin 112 80 146 80;cap 188 82 .8 0",
+   "El nervi òptic porta el senyal al cervell, que n'interpreta la imatge."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "Si l'ull fos una càmera, la retina en seria el sensor. És una capa molt fina que recobreix el fons de l'ull per dins i transforma la llum en senyals elèctrics. Està formada per diverses capes de cèl·lules nervioses, i de fet es considera part del sistema nerviós central."
+   ]
+  ],
+  [
+   "Bastons i cons",
+   [
+    "Els bastons són els més nombrosos. Funcionen amb molt poca llum, però no distingeixen colors: per això de nit ho veus tot grisós. Els cons necessiten més llum i n'hi ha de tres tipus, que et permeten veure els colors i els detalls. Es concentren al centre de la retina, on enfoques quan llegeixes."
+   ]
+  ],
+  [
+   "El teu punt cec",
+   [
+    "Al lloc d'on surt el nervi òptic no hi ha ni cons ni bastons. Per tant, tens un petit forat en la visió de cada ull. No el notes perquè l'altre ull el compensa i el cervell omple el buit. Les cèl·lules de la retina humana no es regeneren, i per això les malalties que la danyen són tan difícils de tractar."
+   ]
+  ]
+ ],
+ "v": [
+  "Retina",
+  "https://ca.wikipedia.org/wiki/Retina"
+ ],
+ "r": [
+  "Lligat al cromosoma X",
+  "Variant genètica"
+ ]
+}

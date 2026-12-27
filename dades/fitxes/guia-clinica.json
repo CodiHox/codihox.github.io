@@ -1,0 +1,47 @@
+{
+ "paraula": "Guia clínica",
+ "d": [
+  [
+   "pal",
+   "doc 45 55 .75;doc 90 95 .75;doc 140 55 .75;doc 190 95 .75",
+   "Un grup d'experts reuneix tots els estudis sobre una malaltia."
+  ],
+  [
+   "pal",
+   "doc 70 80 1;bal 172 82 1",
+   "Compara quins són més sòlids i quins tenen punts febles."
+  ],
+  [
+   "pal",
+   "llis 120 80 1.25",
+   "En surten recomanacions clares per als professionals."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És un document que diu com es recomana diagnosticar o tractar una malaltia, a partir dels millors estudis disponibles. L'escriuen grups d'experts, sovint d'hospitals, universitats o societats mèdiques."
+   ]
+  ],
+  [
+   "Per què fa falta",
+   [
+    "Cada any es publiquen moltíssims estudis, i de vegades es contradiuen. Cap metge no els pot llegir tots. Les guies fan aquesta feina i indiquen com de segura és cada recomanació. També ajuden que dues persones amb el mateix problema rebin una atenció semblant, visquin on visquin."
+   ]
+  ],
+  [
+   "Té límits",
+   [
+    "Una guia no és una recepta automàtica. El professional l'ha d'adaptar a cada pacient, que pot tenir altres malalties, al·lèrgies o preferències. I s'ha d'actualitzar: una recomanació pot canviar quan apareixen proves noves. Això no vol dir que la ciència s'equivoqui sempre, sinó que es corregeix."
+   ]
+  ]
+ ],
+ "v": [
+  "Medicina basada en l'evidència",
+  "https://ca.wikipedia.org/wiki/Medicina_basada_en_l'evid%C3%A8ncia"
+ ],
+ "r": [
+  "Assaig clínic"
+ ]
+}

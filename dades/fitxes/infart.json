@@ -1,0 +1,48 @@
+{
+ "paraula": "Infart",
+ "d": [
+  [
+   "pal",
+   "art 120 80 1 1",
+   "A la paret d'una artèria s'hi ha acumulat greix."
+  ],
+  [
+   "pal",
+   "art 120 80 1 2",
+   "La placa es trenca, es forma un coàgul i la sang no passa."
+  ],
+  [
+   "pal",
+   "corz 120 82 1.35",
+   "La zona del cor que en depenia es queda sense oxigen i es danya."
+  ]
+ ],
+ "e": [
+  [
+   "Què passa",
+   [
+    "El cor necessita sang com qualsevol altre òrgan. Si una de les artèries que l'alimenten es tapa, les cèl·lules musculars d'aquella zona es queden sense oxigen i comencen a morir. Com més temps passa, més múscul es perd."
+   ]
+  ],
+  [
+   "Senyals d'alarma",
+   [
+    "El més conegut és un dolor o una pressió al pit que pot anar cap al braç, l'esquena o la mandíbula. També hi pot haver suor freda, falta d'aire, nàusees o mareig. En algunes persones, sobretot dones i gent gran, els signes poden ser menys clars. Davant del dubte, es truca al 112 i no s'espera a veure si passa."
+   ]
+  ],
+  [
+   "No és el mateix que una aturada",
+   [
+    "En un infart, el cor sol continuar bategant, i la persona acostuma a estar conscient. En una aturada cardíaca, el cor deixa de bombar i la persona es desploma i no respira amb normalitat. Llavors cal trucar al 112, començar el massatge cardíac i fer servir un desfibril·lador. Un infart pot acabar provocant una aturada."
+   ]
+  ]
+ ],
+ "v": [
+  "Infart de miocardi",
+  "https://ca.wikipedia.org/wiki/Infart_de_miocardi"
+ ],
+ "r": [
+  "Artèries coronàries",
+  "Ictus"
+ ]
+}

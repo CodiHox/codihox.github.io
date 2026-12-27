@@ -1,0 +1,48 @@
+{
+ "paraula": "VEGF",
+ "d": [
+  [
+   "pal",
+   "vas 120 95 1 0;cel 120 32 1",
+   "Un teixit amb poc oxigen allibera VEGF, un senyal de socors."
+  ],
+  [
+   "pal",
+   "vas 120 95 1 0;cel 120 32 1;gota 95 62 1;gota 120 70 1;gota 146 60 1",
+   "El senyal arriba als vasos sanguinis més propers."
+  ],
+  [
+   "pal",
+   "vas 120 95 1 1;cel 120 32 1",
+   "Els vasos treuen branques noves i hi porten sang."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "Les sigles venen de l'anglès i volen dir «factor de creixement de l'endoteli vascular». L'endoteli és la capa de cèl·lules que recobreix els vasos per dins. El VEGF és una proteïna que els fa d'avís: aquí falta sang, feu créixer branques."
+   ]
+  ],
+  [
+   "Quan actua",
+   [
+    "És imprescindible abans de néixer, quan es forma el sistema circulatori. Més endavant intervé en la cicatrització de les ferides i també en l'adaptació dels músculs a l'exercici. El procés de crear vasos a partir d'altres que ja hi ha es diu angiogènesi."
+   ]
+  ],
+  [
+   "Una arma de dos talls",
+   [
+    "Després d'un infart, podria ajudar a fer arribar més sang al cor. Però massa VEGF també és un problema. Molts tumors en produeixen per aconseguir aliment, i en algunes malalties de l'ull fa créixer vasos on no toca. Per això hi ha medicaments que fan el contrari: el bloquegen. La clau és tenir-ne la quantitat justa, al lloc i el moment adequats."
+   ]
+  ]
+ ],
+ "v": [
+  "Factor de creixement de l'endoteli vascular",
+  "https://ca.wikipedia.org/wiki/Factor_de_creixement_de_l'endoteli_vascular"
+ ],
+ "r": [
+  "ARN missatger",
+  "Artèries coronàries"
+ ]
+}

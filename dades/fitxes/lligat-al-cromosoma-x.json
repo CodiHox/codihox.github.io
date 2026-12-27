@@ -1,0 +1,49 @@
+{
+ "paraula": "Lligat al cromosoma X",
+ "d": [
+  [
+   "pal",
+   "cro 85 78 1 v;cro 155 78 1 r;txtd 120 148 15 dues còpies",
+   "Les dones solen tenir dos cromosomes X."
+  ],
+  [
+   "pal",
+   "cro 85 78 1 v;croy 155 88 1;txtd 120 148 15 X i Y",
+   "Els homes solen tenir un X i un Y, que és molt més petit."
+  ],
+  [
+   "pal",
+   "cro 55 74 .8 v;crom 100 74 .8;ok 78 134 .6;crom 160 74 .8;croy 200 82 .8;creu 180 134 .6",
+   "Una còpia bona pot compensar la que falla. Si només hi ha un X, no."
+  ]
+ ],
+ "e": [
+  [
+   "Què vol dir",
+   [
+    "Un caràcter està lligat al cromosoma X quan el gen que el determina és en aquest cromosoma. L'X té centenars de gens, i molts no tenen parella a l'Y. Per això aquests caràcters s'hereten d'una manera especial."
+   ]
+  ],
+  [
+   "Un exemple: el daltonisme",
+   [
+    "Els gens que permeten distingir el vermell del verd són al cromosoma X. Si un noi hereta una versió que no funciona bé, no en té cap altra per compensar-la, i serà daltònic. Una noia normalment necessita que li fallin les dues còpies. Per això el daltonisme és molt més freqüent en homes: en té aproximadament un de cada dotze, i entre les dones, una de cada dues-centes."
+   ]
+  ],
+  [
+   "Com passa de pares a fills",
+   [
+    "Un pare dona el seu X a totes les filles i l'Y a tots els fills. Per tant, no pot passar un caràcter lligat a l'X als fills nois. Una mare portadora té, en cada embaràs, un 50 % de probabilitats de transmetre la còpia alterada. L'hemofília també s'hereta així."
+   ]
+  ]
+ ],
+ "v": [
+  "Herència lligada al sexe",
+  "https://ca.wikipedia.org/wiki/Her%C3%A8ncia_lligada_al_sexe"
+ ],
+ "r": [
+  "Portador",
+  "Recessiu",
+  "Retina"
+ ]
+}

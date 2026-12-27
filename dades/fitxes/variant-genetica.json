@@ -1,0 +1,49 @@
+{
+ "paraula": "Variant genètica",
+ "d": [
+  [
+   "pal",
+   "seq 120 55 ACGTAC -1;seq 120 108 ACGTAC -1",
+   "Dues persones poden tenir la mateixa seqüència en un tros d'ADN."
+  ],
+  [
+   "pal",
+   "seq 120 55 ACGTAC -1;seq 120 108 ACATAC 2",
+   "En un altre tros, una lletra canvia: és una variant."
+  ],
+  [
+   "pal",
+   "ok 50 80 1.1;int 120 80 1.1;creu 190 80 1.1",
+   "Pot no fer res, no saber-se què fa o causar una malaltia."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "L'ADN s'escriu amb quatre lletres: A, C, G i T. Si compares el teu amb el d'una altra persona, són gairebé idèntics, però hi ha milions de punts on no coincideixen. Cada diferència és una variant."
+   ]
+  ],
+  [
+   "No és sinònim de malaltia",
+   [
+    "La majoria de variants no tenen cap efecte. Altres expliquen diferències normals, com el grup sanguini o poder digerir la llet d'adult. Només unes quantes causen malalties o n'augmenten el risc. Per això els científics prefereixen parlar de «variant» més que no pas de «mutació», que sona a cosa dolenta."
+   ]
+  ],
+  [
+   "Com se sap si és perjudicial",
+   [
+    "No és fàcil. Es mira si apareix més en persones malaltes que en sanes, si canvia una proteïna important i si passa de pares a fills juntament amb la malaltia. De vegades no hi ha prou informació, i queda classificada com a «de significat incert». Amb nous estudis, la classificació pot canviar."
+   ]
+  ]
+ ],
+ "v": [
+  "Polimorfisme de nucleòtids simples",
+  "https://ca.wikipedia.org/wiki/Polimorfisme_de_nucle%C3%B2tids_simples"
+ ],
+ "r": [
+  "Recessiu",
+  "Portador",
+  "CRISPR"
+ ]
+}

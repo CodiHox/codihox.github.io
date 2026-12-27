@@ -1,0 +1,48 @@
+{
+ "paraula": "Ictus",
+ "d": [
+  [
+   "pal",
+   "cap 120 82 1.3 1",
+   "Una artèria del cervell es tapa o es trenca, i una zona es queda sense sang."
+  ],
+  [
+   "pal",
+   "cara 62 82 .85 1;brac 178 82 .85",
+   "Els senyals solen aparèixer de cop: la boca torçada, un braç que cau o dificultat per parlar."
+  ],
+  [
+   "groc",
+   "tel 120 80 1.2",
+   "Cal trucar al 112 de seguida. Cada minut compta."
+  ]
+ ],
+ "e": [
+  [
+   "Què passa al cervell",
+   [
+    "El cervell necessita que li arribi sang contínuament. Un ictus es produeix quan aquest reg s'interromp en una zona. Hi ha dos tipus: l'isquèmic, quan un coàgul tapa una artèria, que és el més freqüent, i l'hemorràgic, quan un vas es trenca i sagna."
+   ]
+  ],
+  [
+   "Com reconèixer-lo",
+   [
+    "Demana a la persona que somrigui, que aixequi els dos braços i que digui una frase. Si la boca es torça, un braç cau o parla estrany, truca al 112 de seguida, encara que els senyals desapareguin. També pot haver-hi pèrdua de visió, mareig o un mal de cap molt fort i sobtat.",
+    "No li donis menjar, beguda ni cap medicament, i mira l'hora: saber quan ha començat ajuda els metges a triar el tractament."
+   ]
+  ],
+  [
+   "Com es pot prevenir",
+   [
+    "El factor de risc més important és la tensió alta. També hi influeixen el tabac, l'alcohol, la diabetis i la falta d'activitat física. És més habitual en gent gran, però en pot tenir qualsevol persona."
+   ]
+  ]
+ ],
+ "v": [
+  "Accident vascular cerebral",
+  "https://ca.wikipedia.org/wiki/Accident_vascular_cerebral"
+ ],
+ "r": [
+  "Infart"
+ ]
+}

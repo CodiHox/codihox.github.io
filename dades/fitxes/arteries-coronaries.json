@@ -1,0 +1,48 @@
+{
+ "paraula": "Artèries coronàries",
+ "d": [
+  [
+   "pal",
+   "corc 120 82 1.35",
+   "Surten de l'aorta i envolten el cor, com una corona."
+  ],
+  [
+   "pal",
+   "art 120 80 1 0",
+   "Una artèria sana deixa passar la sang sense dificultat."
+  ],
+  [
+   "pal",
+   "art 120 80 1 1",
+   "Si s'hi acumula greix, el pas s'estreny i arriba menys sang."
+  ]
+ ],
+ "e": [
+  [
+   "Què són",
+   [
+    "Sembla estrany: el cor és ple de sang, però no se'n pot alimentar directament, perquè les seves parets són massa gruixudes. Necessita vasos propis. Aquests vasos són les artèries coronàries, que neixen a l'inici de l'aorta i es ramifiquen per tota la superfície del cor."
+   ]
+  ],
+  [
+   "Com són",
+   [
+    "N'hi ha dues de principals, la dreta i l'esquerra. La sang hi circula sobretot quan el cor es relaxa, entre batec i batec, perquè quan es contrau les esprem. Quan fas esport, s'eixamplen per portar-hi més sang."
+   ]
+  ],
+  [
+   "Quan s'estrenyen",
+   [
+    "Amb els anys s'hi poden formar plaques de greix. Si l'artèria s'estreny molt, pot aparèixer dolor al pit en fer un esforç: és l'angina de pit. Si es tapa del tot, es produeix un infart. Els metges la poden desembussar amb un tub molt fi i deixar-hi una malla, anomenada estent, que la manté oberta."
+   ]
+  ]
+ ],
+ "v": [
+  "Artèria coronària",
+  "https://ca.wikipedia.org/wiki/Art%C3%A8ria_coron%C3%A0ria"
+ ],
+ "r": [
+  "Infart",
+  "VEGF"
+ ]
+}

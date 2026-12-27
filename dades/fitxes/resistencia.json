@@ -1,0 +1,49 @@
+{
+ "paraula": "Resistència",
+ "d": [
+  [
+   "pal",
+   "bac 60 45 .6 r;bac 170 50 .6 r;bac 70 115 .6 r;bac 175 112 .6 v",
+   "En una població, algun bacteri (lila) és resistent per atzar."
+  ],
+  [
+   "pal",
+   "bac 60 45 .6 x;bac 170 50 .6 x;bac 70 115 .6 x;bac 175 112 .6 v;pin 118 80 1",
+   "L'antibiòtic elimina els sensibles. El resistent sobreviu."
+  ],
+  [
+   "pal",
+   "bac 60 45 .6 v;bac 170 50 .6 v;bac 70 115 .6 v;bac 175 112 .6 v",
+   "Sense competència, es multiplica i omple l'espai."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "Un bacteri és resistent quan un antibiòtic que abans el matava ja no li fa efecte. Compte amb una confusió habitual: qui es torna resistent és el bacteri, no la persona. Per això et pots contagiar d'un bacteri resistent encara que no hagis pres mai antibiòtics."
+   ]
+  ],
+  [
+   "Com ho aconsegueixen",
+   [
+    "Hi ha diverses estratègies. Alguns bacteris fabriquen un enzim que destrueix l'antibiòtic. Altres el bomben cap a fora, canvien la peça on s'hauria d'enganxar o li tanquen l'entrada. Tot això depèn de gens, que apareixen per mutació o arriben d'un altre bacteri, sovint dins d'un plasmidi."
+   ]
+  ],
+  [
+   "Què hi podem fer",
+   [
+    "Prendre antibiòtics només quan els recepta un professional, seguir-ne les indicacions i no guardar-ne ni compartir-ne les restes. També ajuden les vacunes i rentar-se les mans, perquè si hi ha menys infeccions, calen menys antibiòtics. A les granges també s'han de fer servir amb control."
+   ]
+  ]
+ ],
+ "v": [
+  "Resistència als antibiòtics",
+  "https://ca.wikipedia.org/wiki/Resist%C3%A8ncia_als_antibi%C3%B2tics"
+ ],
+ "r": [
+  "Selecció natural",
+  "Plasmidi",
+  "Fag"
+ ]
+}

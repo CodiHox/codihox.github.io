@@ -1,0 +1,47 @@
+{
+ "paraula": "Model de llenguatge",
+ "d": [
+  [
+   "groc",
+   "doc 50 60 .8;doc 95 90 .8;doc 140 60 .8;doc 185 90 .8",
+   "El model aprèn patrons a partir d'una gran quantitat de textos."
+  ],
+  [
+   "groc",
+   "txtd 120 45 17 El cor bomba…;caix 60 100 sang 1;caix 125 100 aire 0;caix 190 100 pa 0",
+   "Per escriure, calcula quina paraula encaixa millor a continuació."
+  ],
+  [
+   "groc",
+   "bub 100 65 1.1 v;txt 101 58 26 ?;ull 190 112 .55",
+   "El text pot sonar bé i ser fals. Cal comprovar-lo."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És el motor dels xats d'intel·ligència artificial. Es tracta d'un programa que ha processat una quantitat enorme de textos i n'ha après els patrons: quines paraules van juntes, com s'explica una cosa, com es respon una pregunta."
+   ]
+  ],
+  [
+   "Com escriu",
+   [
+    "Construeix la resposta a trossets. A cada pas calcula què és més probable que vingui després i en tria una opció. Després es refina amb l'ajuda de persones que valoren les respostes. El resultat és tan fluid que sembla que hi hagi algú a l'altra banda, però el programa no té experiències ni ha vist el que descriu."
+   ]
+  ],
+  [
+   "Què en pots esperar",
+   [
+    "Va bé per resumir, explicar o practicar idiomes. Però es pot inventar dades amb un to molt segur: en diem al·lucinacions. També pot repetir prejudicis dels textos amb què ha après. Per això, com més important és la resposta, més cal contrastar-la amb una font fiable."
+   ]
+  ]
+ ],
+ "v": [
+  "Model de llenguatge gran",
+  "https://ca.wikipedia.org/wiki/Model_de_llenguatge_extens"
+ ],
+ "r": [
+  "Comportament complaent"
+ ]
+}

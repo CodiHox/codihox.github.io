@@ -1,0 +1,48 @@
+{
+ "paraula": "CRISPR",
+ "d": [
+  [
+   "pal",
+   "adn 120 80 1 r;arn 120 30 .8",
+   "Una guia busca un fragment concret d'ADN."
+  ],
+  [
+   "pal",
+   "adn 62 80 .52 r;adn 178 80 .52 r;tis 120 78 1.1",
+   "Quan el troba, un enzim talla l'ADN en aquell punt."
+  ],
+  [
+   "pal",
+   "mar 120 80 1;adn 120 80 1 r",
+   "La cèl·lula repara el tall. Aquí es pot aprofitar per canviar el gen."
+  ]
+ ],
+ "e": [
+  [
+   "D'on ve",
+   [
+    "CRISPR és una defensa que tenen molts bacteris. Quan sobreviuen a un fag, guarden un trosset del seu ADN, com qui desa una foto del lladre. Si el virus torna, fan una còpia d'aquell record en forma d'ARN i la fan servir de guia per trobar-lo i tallar-lo."
+   ]
+  ],
+  [
+   "De defensa a eina",
+   [
+    "El 2012, un equip liderat per Emmanuelle Charpentier i Jennifer Doudna va demostrar que la guia es podia canviar per tallar l'ADN on interessés. Totes dues van rebre el premi Nobel de Química el 2020. Des d'aleshores, editar un gen és molt més ràpid i barat que abans."
+   ]
+  ],
+  [
+   "Per a què es fa servir",
+   [
+    "Serveix per investigar què fa cada gen, per millorar cultius i per tractar algunes malalties. Ja hi ha una teràpia aprovada per a l'anèmia falciforme, una malaltia hereditària de la sang. Però de vegades talla on no toca, i editar embrions obre un debat ètic important, perquè el canvi passaria als descendents."
+   ]
+  ]
+ ],
+ "v": [
+  "Edició de gens CRISPR",
+  "https://ca.wikipedia.org/wiki/Edici%C3%B3_de_gens_CRISPR"
+ ],
+ "r": [
+  "Fag",
+  "Variant genètica"
+ ]
+}

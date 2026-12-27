@@ -1,0 +1,48 @@
+{
+ "paraula": "ARN missatger",
+ "d": [
+  [
+   "pal",
+   "nuc 120 80 1.35;adn 104 78 .3 r",
+   "L'ADN es guarda al nucli. No en surt."
+  ],
+  [
+   "pal",
+   "nuc 80 80 1.05;adn 68 78 .24 r;lin 96 70 162 46;arn 196 28 .42",
+   "Se'n fa una còpia d'ARN missatger, que surt del nucli."
+  ],
+  [
+   "pal",
+   "arn 120 105 1;rib 120 95 1;pro 150 45 1",
+   "Un ribosoma llegeix la còpia i munta la proteïna."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "Imagina't un llibre de cuina molt valuós que no pot sortir de la biblioteca. Si vols fer una recepta, en copies el full i te l'endús a la cuina. L'ADN és el llibre, el nucli és la biblioteca i l'ARN missatger és el full copiat."
+   ]
+  ],
+  [
+   "Com funciona",
+   [
+    "Primer, la cèl·lula copia un gen en forma d'ARN: és la transcripció. Després, un ribosoma llegeix la còpia de tres lletres en tres lletres. Cada grup indica quin aminoàcid s'ha d'afegir, i la cadena d'aminoàcids forma la proteïna: és la traducció.",
+    "L'ARN missatger dura poc, i això és útil: si la cèl·lula deixa de fer còpies, també deixa de fabricar aquella proteïna."
+   ]
+  ],
+  [
+   "A la medicina",
+   [
+    "Si es fabrica un ARN missatger al laboratori, les cèl·lules poden seguir-ne les instruccions. Així funcionen algunes vacunes contra la covid. Katalin Karikó i Drew Weissman van rebre el premi Nobel de Medicina el 2023 per les descobertes que ho van fer possible. L'ARN missatger no canvia l'ADN de la cèl·lula."
+   ]
+  ]
+ ],
+ "v": [
+  "ARN missatger",
+  "https://ca.wikipedia.org/wiki/ARN_missatger"
+ ],
+ "r": [
+  "VEGF"
+ ]
+}

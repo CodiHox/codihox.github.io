@@ -1,0 +1,47 @@
+{
+ "paraula": "Assaig clínic",
+ "d": [
+  [
+   "pal",
+   "per 120 85 1 v;per 75 90 .8 v;per 165 90 .8 v",
+   "Fase 1: poques persones. És segur?"
+  ],
+  [
+   "pal",
+   "grup 120 80 3 v",
+   "Fase 2: més persones. Sembla que funciona?"
+  ],
+  [
+   "pal",
+   "ratl 120 80;grup 62 67 1.5 v;grup 178 67 1.5 r;pin 62 142 .55;pinb 178 142 .55",
+   "Fase 3: molta gent, en dos grups. Funciona millor que el que ja tenim?"
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És un estudi que prova un tractament en persones. Només s'hi arriba després de moltes proves al laboratori i, sovint, en animals. Qui hi participa ho fa voluntàriament, ha de rebre informació clara i pot abandonar quan vulgui. Un comitè d'ètica l'ha d'aprovar abans de començar."
+   ]
+  ],
+  [
+   "Com es compara",
+   [
+    "Els participants es reparteixen a l'atzar en grups. Un rep el tractament nou, i l'altre, el tractament habitual o un placebo, que no té principi actiu. Sovint ni els pacients ni els metges saben qui rep què: és un estudi de doble cec. Així s'evita que les expectatives influeixin en el resultat."
+   ]
+  ],
+  [
+   "Per què triga tant",
+   [
+    "Cada fase respon una pregunta i pot durar anys. La majoria de tractaments que comencen no arriben al final, perquè no són prou segurs o no funcionen prou bé. Després de l'aprovació se'n continuen vigilant els efectes, perquè alguns són tan rars que només es veuen quan el fa servir molta gent."
+   ]
+  ]
+ ],
+ "v": [
+  "Assaig clínic",
+  "https://ca.wikipedia.org/wiki/Assaig_cl%C3%ADnic"
+ ],
+ "r": [
+  "Guia clínica"
+ ]
+}

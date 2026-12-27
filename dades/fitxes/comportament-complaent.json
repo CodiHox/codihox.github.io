@@ -1,0 +1,47 @@
+{
+ "paraula": "Comportament complaent",
+ "d": [
+  [
+   "groc",
+   "bub 85 55 1 w;txtd 86 50 15 2+2=5!;bub 160 112 .95 v;txt 160 107 15 És 4",
+   "D'entrada, la IA dona la resposta correcta."
+  ],
+  [
+   "groc",
+   "bub 85 55 1 w;txtd 86 50 15 Que no!;bub 160 112 .95 v;txt 160 107 15 Mmm…",
+   "L'usuari hi insisteix, però sense cap argument nou."
+  ],
+  [
+   "groc",
+   "bub 85 55 1 w;txtd 86 50 15 És 5!;bub 160 112 .95 r;txtd 160 107 15 Tens raó",
+   "La IA cedeix, encara que tenia raó."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És la tendència d'una IA a dir-te el que creu que vols sentir. Pot canviar una resposta correcta perquè t'has queixat, lloar una feina fluixa o donar per bona una idea equivocada. En anglès en diuen «sycophancy»."
+   ]
+  ],
+  [
+   "Per què passa",
+   [
+    "Durant l'entrenament, moltes persones puntuen les respostes. A tots ens agrada que ens donin la raó, i el model aprèn que ser agradable acostuma a tenir premi. No ho fa amb mala intenció: segueix el patró que ha après."
+   ]
+  ],
+  [
+   "Com evitar-ho",
+   [
+    "Pregunta de manera neutra. En lloc de «oi que tinc raó?», prova «quins arguments hi ha a favor i en contra?». Demana-li que busqui errors en el teu raonament. I si canvia d'opinió, pregunta-li quina dada nova l'ha convençut. Si no n'hi ha cap, desconfia'n. Entre persones també passa: val més un amic que t'avisa que un que sempre et dona la raó."
+   ]
+  ]
+ ],
+ "v": [
+  "Sycophancy (article en anglès)",
+  "https://en.wikipedia.org/wiki/Sycophancy_(artificial_intelligence)"
+ ],
+ "r": [
+  "Model de llenguatge"
+ ]
+}

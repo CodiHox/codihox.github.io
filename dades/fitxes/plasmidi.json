@@ -1,0 +1,50 @@
+{
+ "paraula": "Plasmidi",
+ "d": [
+  [
+   "pal",
+   "bac 120 80 1.5 v;pla 160 92 .7 g",
+   "El bacteri té un cromosoma gran i, a part, un plasmidi petit."
+  ],
+  [
+   "pal",
+   "bac 62 80 .85 v;bac 180 80 .85 r;lin 105 80 138 80;pla 121 80 .55 g",
+   "Un bacteri en toca un altre i li passa una còpia del plasmidi."
+  ],
+  [
+   "pal",
+   "bac 62 80 .85 v;pla 80 84 .5 g;bac 180 80 .85 r;pla 198 84 .5 g",
+   "Ara tots dos tenen el plasmidi i els gens que porta."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "Gairebé tot l'ADN d'un bacteri és en un cromosoma, que conté el que necessita per viure. Els plasmidis són anells d'ADN molt més petits, que van a part i es copien pel seu compte. Un bacteri pot no tenir-ne cap, tenir-ne un o tenir-ne moltes còpies."
+   ]
+  ],
+  [
+   "Per a què serveix",
+   [
+    "Un bacteri pot viure sense plasmidis, però sovint porten gens que li donen avantatge en un moment concret: resistir un antibiòtic, produir una toxina o aprofitar un aliment poc habitual.",
+    "A més, molts plasmidis poden passar d'un bacteri a un altre quan es toquen. D'aquest procés se'n diu conjugació. Per això una resistència es pot escampar molt de pressa, fins i tot entre espècies diferents."
+   ]
+  ],
+  [
+   "Com els fem servir",
+   [
+    "Al laboratori, els plasmidis són com un servei de missatgeria. S'hi posa un gen, s'introdueix el plasmidi en un bacteri, i el bacteri en fabrica la proteïna. Així es produeix, per exemple, bona part de la insulina que fan servir les persones amb diabetis."
+   ]
+  ]
+ ],
+ "v": [
+  "Plasmidi",
+  "https://ca.wikipedia.org/wiki/Plasmidi"
+ ],
+ "r": [
+  "Resistència",
+  "Fag",
+  "CRISPR"
+ ]
+}

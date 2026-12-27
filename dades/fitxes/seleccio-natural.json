@@ -1,0 +1,48 @@
+{
+ "paraula": "Selecció natural",
+ "d": [
+  [
+   "pal",
+   "esc 55 55 .8 g;esc 120 100 .8 d;esc 185 55 .8 g;esc 60 125 .8 d;esc 180 120 .8 g",
+   "Els individus d'una població no són tots iguals."
+  ],
+  [
+   "fos",
+   "esc 55 55 .8 h;esc 120 100 .8 l;esc 185 55 .8 h;esc 60 125 .8 l;esc 180 120 .8 h;creu 55 55 .8;creu 185 55 .8",
+   "En un ambient fosc, els clars es veuen més i són més depredats."
+  ],
+  [
+   "fos",
+   "esc 55 55 .8 l;esc 120 100 .8 l;esc 185 55 .8 l;esc 60 125 .8 l;esc 180 120 .8 h",
+   "Els foscos tenen més descendència, i cada cop n'hi ha més."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És el mecanisme principal que explica com els éssers vius s'adapten al seu ambient. Charles Darwin el va donar a conèixer el 1859, i Alfred Russel Wallace hi va arribar pel seu compte."
+   ]
+  ],
+  [
+   "Els ingredients",
+   [
+    "Calen tres coses. Primer, que els individus siguin diferents. Segon, que algunes diferències es puguin heretar. I tercer, que algunes ajudin a sobreviure o a tenir més descendents en aquell ambient. Si es compleixen, amb les generacions les característiques útils es fan més freqüents."
+   ]
+  ],
+  [
+   "Tres errors habituals",
+   [
+    "Els individus no s'adapten perquè ho vulguin: les diferències apareixen per atzar. No evoluciona un individu, sinó la població. I no guanya sempre el més fort, sinó el que deixa més descendents en aquell lloc i moment. Si l'ambient canvia, el que abans era un avantatge pot deixar de ser-ho."
+   ]
+  ]
+ ],
+ "v": [
+  "Selecció natural",
+  "https://ca.wikipedia.org/wiki/Selecci%C3%B3_natural"
+ ],
+ "r": [
+  "Resistència",
+  "Variant genètica"
+ ]
+}

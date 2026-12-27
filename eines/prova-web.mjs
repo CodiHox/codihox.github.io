@@ -1,0 +1,45 @@
+// Obre el web en un navegador de debò, en mida de mòbil i d'ordinador, i visita totes les adreces internes.
+// Ús: node eines/prova-web.mjs [AAAA-MM-DD] [carpeta per a les captures]
+// Amb una data, visita sencera aquella edició i només una mostra de les antigues. Sense data, ho visita tot.
+import {createServer} from 'node:http';
+import {createRequire} from 'node:module';
+import {execSync} from 'node:child_process';
+import {readFileSync,mkdirSync} from 'node:fs';
+import {extname,join,normalize} from 'node:path';
+import {ARREL,llegeix} from './lib.mjs';
+import {slug} from '../dibuixos.js';
+const {chromium}=createRequire(join(execSync('npm root -g',{encoding:'utf8'}).trim(),'x.js'))('playwright');
+const [ed,fotos]=[process.argv[2]&&/^\d{4}-/.test(process.argv[2])?process.argv[2]:null,process.argv.find((a,i)=>i>1&&!/^\d{4}-/.test(a))];
+const T={'.html':'text/html','.js':'text/javascript','.json':'application/json'};
+const srv=createServer((q,r)=>{try{const p=normalize(decodeURIComponent(q.url.split('?')[0]));const b=readFileSync(join(ARREL,p==='/'?'index.html':p));r.writeHead(200,{'content-type':T[extname(p)||'.html']||'application/octet-stream'});r.end(b)}catch{r.writeHead(404);r.end()}});
+await new Promise(r=>srv.listen(0,'127.0.0.1',r));
+const U=`http://127.0.0.1:${srv.address().port}/`,I=llegeix('dades/index.json'),P=[];
+const rutes=['inici','noticies','debat','joc','glossari','sobre'];
+I.edicions.forEach((d,i)=>{if(ed&&d.id!==ed&&i%10)return;rutes.push('debat-'+d.id,...d.noticies.map((_,j)=>`n-${d.id}-${j+1}`))});
+const seves=ed&&new Set(I.edicions.find(d=>d.id===ed)?.noticies.flatMap(n=>n.glossari.map(g=>g[0])));
+I.fitxes.forEach((w,i)=>{if(!ed||seves.has(w)||!(i%10))rutes.push('paraula-'+slug(w))});
+if(fotos)mkdirSync(fotos,{recursive:true});
+const b=await chromium.launch();
+for(const [nom,o] of [['mobil',{viewport:{width:390,height:844},isMobile:true,hasTouch:true}],['ordinador',{viewport:{width:1280,height:900}}]]){
+ const c=await b.newContext(o),p=await c.newPage();let on='';
+ await c.route(/^https:\/\/fonts\./,r=>r.continue());
+ p.on('pageerror',x=>P.push(`${nom} ${on}: ${x.message}`));
+ p.on('console',m=>{if(m.type()==='error'&&!/fonts\.g/.test(m.location().url))P.push(`${nom} ${on}: ${m.text()}`)});
+ for(const h of rutes){on='#'+h;
+  await p.goto('about:blank');await p.goto(U+on);
+  await p.waitForFunction(()=>!document.querySelector('main').hasAttribute('aria-busy'),null,{timeout:15000}).catch(()=>P.push(`${nom} ${on}: no acaba de carregar`));
+  const vol=h.startsWith('n-')?'p-noticia':h.startsWith('debat-')?'p-debat':h.startsWith('paraula-')?'p-paraula':'p-'+h;
+  const s=await p.evaluate(()=>({v:[...document.querySelectorAll('main>[id^=p-]')].filter(x=>!x.hidden).map(x=>x.id).join(),ample:document.documentElement.scrollWidth-innerWidth,brut:/undefined|\[object|NaN/.test(document.querySelector('main').innerText),buits:[...document.querySelectorAll('.dib svg')].filter(x=>x.children.length<2).length}));
+  if(s.v!==vol)P.push(`${nom} ${on}: s'obre ${s.v||'res'} en lloc de ${vol}`);
+  if(s.ample>1)P.push(`${nom} ${on}: la pàgina surt ${s.ample} píxels per la dreta`);
+  if(s.brut)P.push(`${nom} ${on}: hi ha text que no toca (undefined)`);
+  if(s.buits)P.push(`${nom} ${on}: hi ha dibuixos buits`);
+  if(fotos&&(!ed||h==='inici'||h.includes(ed)||h.startsWith('paraula-')))await p.screenshot({path:join(fotos,`${nom}-${h}.jpg`),type:'jpeg',quality:70,fullPage:true})}
+ // El joc: s'escriu una paraula i la cerca troba text de dins d'una notícia
+ on='#joc';await p.goto(U+on);await p.waitForSelector('#tec button');
+ for(let i=0;i<8;i++)await p.click('#tec [data-k=A]');await p.click('#tec [data-k=Enter]');
+ if(await p.locator('#tau .fila').first().locator('.r0,.r1,.r2').count()<5)P.push(`${nom}: el joc no respon`);
+ await c.close()}
+await b.close();srv.close();
+if(P.length){console.log(`EL WEB TÉ ${P.length} PROBLEMES:\n- `+[...new Set(P)].join('\n- '));process.exitCode=1}
+else console.log(`Web correcte: ${rutes.length} pàgines provades al mòbil i a l'ordinador, sense errors.`);

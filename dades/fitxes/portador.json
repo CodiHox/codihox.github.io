@@ -1,0 +1,49 @@
+{
+ "paraula": "Portador",
+ "d": [
+  [
+   "pal",
+   "per 120 68 1 v;al 95 135 A;al 145 135 a",
+   "Un portador està sa, però té una còpia alterada (a)."
+  ],
+  [
+   "pal",
+   "per 70 68 .95 v;per 170 68 .95 r;al 50 132 A;al 88 132 a;al 150 132 A;al 188 132 a",
+   "Dos portadors poden tenir fills junts sense saber que ho són."
+  ],
+  [
+   "pal",
+   "dos 42 80 A A 0;dos 94 80 A a 0;dos 146 80 a A 0;dos 198 80 a a 1",
+   "De cada quatre possibilitats, una dona un fill malalt (aa)."
+  ]
+ ],
+ "e": [
+  [
+   "Què vol dir",
+   [
+    "Un portador té una còpia d'un gen que funciona i una altra que no. Com que amb una n'hi ha prou, normalment no té cap símptoma i sovint no ho sap. Tots som portadors d'alguna variant d'aquest tipus."
+   ]
+  ],
+  [
+   "Quina probabilitat hi ha",
+   [
+    "Si només un dels pares és portador, normalment cap fill tindrà la malaltia recessiva, però cadascun té un 50 % de probabilitats de ser portador. Si ho són tots dos, en cada embaràs hi ha un 25 % de probabilitats de tenir la malaltia, un 50 % de ser portador i un 25 % de no heretar cap còpia alterada.",
+    "És com tirar una moneda: que surti cara una vegada no canvia la tirada següent. Cada fill torna a començar de zero."
+   ]
+  ],
+  [
+   "Per què és útil saber-ho",
+   [
+    "Hi ha proves genètiques que ho detecten. Si a la família hi ha una malaltia hereditària, un servei d'assessorament genètic pot explicar les opcions. No és culpa de ningú ser portador. En els gossos de raça, conèixer els portadors permet evitar creuaments de risc sense haver-los de descartar tots."
+   ]
+  ]
+ ],
+ "v": [
+  "Autosòmica recessiva",
+  "https://ca.wikipedia.org/wiki/Autos%C3%B2mica_recessiva"
+ ],
+ "r": [
+  "Recessiu",
+  "Lligat al cromosoma X"
+ ]
+}

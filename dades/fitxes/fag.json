@@ -1,0 +1,49 @@
+{
+ "paraula": "Fag",
+ "d": [
+  [
+   "pal",
+   "fag 120 50 1.15;bac 120 128 1.1 v",
+   "El fag s'enganxa a la superfície del bacteri i hi injecta el seu ADN."
+  ],
+  [
+   "pal",
+   "bac 120 80 1.6 v;hex 85 68 .6;hex 120 92 .6;hex 152 66 .6;hex 165 96 .6",
+   "El bacteri, enganyat, fabrica les peces de molts fags nous."
+  ],
+  [
+   "pal",
+   "frag 120 84;fag 52 50 .6;fag 120 40 .6;fag 190 52 .6;fag 150 112 .6",
+   "El bacteri es trenca i els fags surten a buscar-ne d'altres."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "Fag és la forma curta de bacteriòfag, que vol dir «menjador de bacteris». És un virus que només infecta bacteris i altres microbis sense nucli. No ataca les cèl·lules humanes. Molts tenen una forma sorprenent: un cap amb l'ADN a dins, una cua i unes potes per agafar-se."
+   ]
+  ],
+  [
+   "On n'hi ha",
+   [
+    "A tot arreu on hi ha bacteris: al mar, al sòl i també dins del teu intestí. Es calcula que són les entitats biològiques més abundants del planeta. Cada dia destrueixen una quantitat immensa de bacteris i ajuden a mantenir l'equilibri dels ecosistemes."
+   ]
+  ],
+  [
+   "Per què interessen a la medicina",
+   [
+    "Es van descobrir a principis del segle XX, i aviat es va pensar a fer-los servir com a medicament. Quan van arribar els antibiòtics, gairebé es van oblidar a molts països. Ara, amb tants bacteris resistents, han tornat a despertar interès. El repte és trobar el fag adequat per a cada infecció, perquè cadascun ataca només uns bacteris concrets."
+   ]
+  ]
+ ],
+ "v": [
+  "Bacteriòfag",
+  "https://ca.wikipedia.org/wiki/Bacteri%C3%B2fag"
+ ],
+ "r": [
+  "Plasmidi",
+  "CRISPR",
+  "Resistència"
+ ]
+}
