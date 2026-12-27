@@ -11,7 +11,7 @@ Es prepara el diumenge al matí i es publica dilluns a les 2:00 (hora de Madrid)
 5. **Comprova**, i repeteix només el que falli:
    - `node eines/joc.mjs AAAA-MM-DD` i `node eines/index.mjs`
    - `node eines/comprova.mjs AAAA-MM-DD`
-   - `node eines/enllacos.mjs AAAA-MM-DD`. Els que surtin «sense resposta clara», obre'ls amb WebFetch.
+   - `node eines/enllacos.mjs AAAA-MM-DD`. Els que surtin «sense resposta clara», obre'ls amb WebFetch. Si el DOI d'un estudi encara no funciona, tria'n un altre o deixa'l per a la setmana següent.
    - `node eines/prova-web.mjs AAAA-MM-DD /tmp/captures`. Mira les captures de la portada, de cada notícia i de cada fitxa nova: els dibuixos s'han d'entendre.
    - Torna a llegir cada notícia al costat del full de revisió, com si l'hagués escrit una altra persona.
 6. **Desa** en una branca `claude/edicio-AAAA-MM-DD`. No toquis `main`.

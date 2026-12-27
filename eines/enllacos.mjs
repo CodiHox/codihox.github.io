@@ -12,8 +12,8 @@ const curl=async(u,...o)=>{try{const {stdout}=await run('curl',['-sL','-m','25',
 const prova=async u=>{const m=/^https:\/\/doi\.org\/(10\..+)$/.exec(u);
  // Els DOI es comproven al registre oficial, perquè moltes revistes bloquegen els programes
  if(m){const [c,t]=await curl('https://doi.org/api/handles/'+m[1]);if(/"responseCode":\s*1\b/.test(t))return 'BÉ';if(/"responseCode":\s*100\b/.test(t))return 'TRENCAT';return c===404?'TRENCAT':'SENSE RESPOSTA CLARA'}
- const [c]=await curl(u,'-o','/dev/null');return c>=200&&c<300?'BÉ':c===404||c===410?'TRENCAT':'SENSE RESPOSTA CLARA'};
+ let c;for(let i=0;i<4;i++){[c]=await curl(u,'-o','/dev/null');if(c!==429)break;await new Promise(r=>setTimeout(r,3000*(i+1)))}return c>=200&&c<300?'BÉ':c===404||c===410?'TRENCAT':'SENSE RESPOSTA CLARA'};
 const R={'BÉ':[],'TRENCAT':[],'SENSE RESPOSTA CLARA':[]},cua=[...L];
-await Promise.all(Array.from({length:6},async()=>{for(let x;x=cua.shift();)R[await prova(x[0])].push(`${x[0]} (${[...new Set(x[1])].join(', ')})`)}));
+await Promise.all(Array.from({length:3},async()=>{for(let x;x=cua.shift();){const q=await prova(x[0]);R[q].push(`${x[0]}${q==='TRENCAT'&&x[0].includes('//doi.org/')?' [el DOI no està registrat, o l\'estudi és tan nou que encara no funciona]':''} (${[...new Set(x[1])].join(', ')})`)}}));
 console.log(`BÉ: ${R['BÉ'].length} de ${L.size}`);for(const k of ['TRENCAT','SENSE RESPOSTA CLARA'])if(R[k].length)console.log(`\n${k} (${R[k].length})\n- ${R[k].join('\n- ')}`);
 process.exitCode=R.TRENCAT.length?1:0;
