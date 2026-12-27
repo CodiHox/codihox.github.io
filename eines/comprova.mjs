@@ -53,8 +53,8 @@ for(const d of [...E].reverse()){const nova=d.id===ID,q=nova?err:av;
  if(d.data!==L.dataText(d.id))err(d.id,`la data escrita hauria de ser «${L.dataText(d.id)}»`);
  if(nova){if(L.dilluns(d.id)!==d.id)err(d.id,'la data ha de ser un dilluns');if(E[0].id!==d.id)err(d.id,'no és l\'edició més recent');if(!d.mite)err(d.id,'falta el mite');if(!d.dilema)err(d.id,'falta el dilema');
   entre(d.id,'notícies',d.noticies.length,1,4);if(d.noticies.length<4)mirar.push(`Només hi ha ${d.noticies.length} notícies.`);if(new Set(d.noticies.map(n=>n.tema)).size<d.noticies.length)av(d.id,'hi ha dues notícies del mateix bloc')}
- if(d.mite){const o=`${d.id} mite`,m=d.mite;camps(o,m,['frase','cert','text','fonts']);net(o,[m.frase,m.text]);if(typeof m.cert!=='boolean')err(o,'«cert» ha de ser true o false');if(!llista(m.text,txt))err(o,'el text ha de ser una llista de paràgrafs');fonts(o,m.fonts,1);repe('mite',m.frase,o)}
- if(d.dilema){const o=`${d.id} dilema`,m=d.dilema;camps(o,m,['titol','text','favor','contra','preguntes','fonts']);net(o,{...m,fonts:[]});for(const k of ['text','favor','contra','preguntes'])if(!llista(m[k],txt))err(o,`«${k}» ha de ser una llista de textos`);else if(k!=='text')entre(o,k,m[k].length,2,4,q);fonts(o,m.fonts,1);repe('dilema',m.titol,o)}
+ if(d.mite){const o=`${d.id} mite`,m=d.mite;camps(o,m,['frase','cert','text','fonts']);net(o,[m.frase,m.text]);if(typeof m.cert!=='boolean')err(o,'«cert» ha de ser true o false');if(!llista(m.text,txt))err(o,'el text ha de ser una llista de paràgrafs');fonts(o,m.fonts,nova?2:1);repe('mite',m.frase,o)}
+ if(d.dilema){const o=`${d.id} dilema`,m=d.dilema;camps(o,m,['titol','text','favor','contra','preguntes','fonts']);net(o,{...m,fonts:[]});for(const k of ['text','favor','contra','preguntes'])if(!llista(m[k],txt))err(o,`«${k}» ha de ser una llista de textos`);else if(k!=='text')entre(o,k,m[k].length,2,4,q);fonts(o,m.fonts,nova?2:1);repe('dilema',m.titol,o)}
  d.noticies.forEach((n,i)=>{const o=`${d.id} notícia ${i+1}`;
   camps(o,n,['tema','titol','entrada','dibuix','context','pausa','noticia','importa','prova','compte','preguntes','glossari','fonts']);
   if(!llista(n.context,seccio)||!llista(n.noticia,seccio))return err(o,'«context» i «noticia» han de ser llistes de ["subtítol", ["paràgraf"]]');
@@ -84,11 +84,16 @@ if(nova){const p=`revisio/${ID}.json`;
   if(!r||r.titol!==n.titol)return err(o,'el full de revisió no té aquesta notícia en la mateixa posició');
   if(r.doi?.toLowerCase()!==L.doi(n))err(o,'el DOI del full de revisió no coincideix amb el de la notícia');
   if(!['estudi','resum','nota'].includes(r.llegit))err(o,'«llegit» ha de ser estudi, resum o nota');else if(r.llegit!=='estudi')mirar.push(`${r.llegit==='nota'?'Només s\'ha pogut llegir la nota de premsa':'S\'ha llegit el resum, no l\'estudi sencer'}: «${n.titol}»`);
+  for(const k of ['llegit_a','segona_font'])if(!/^https:\/\/\S+$/.test(r[k]||''))err(o,`al full de revisió falta «${k}» (una adreça https)`);
+  if(!txt(r.interessos))err(o,'al full de revisió falta «interessos»: conflictes d\'interès, o que no se n\'han trobat');
+  if(!llista(r.context,x=>txt(x?.diu)&&/^https:\/\//.test(x.font||''))||!r.context.length)err(o,'al full de revisió falta «context», amb la frase i la font de cada afirmació');
+  if(r.dubtes)mirar.push(`Dubte a «${n.titol}»: ${r.dubtes}`);
   const X=r.xifres||[];for(const x of X)if(!txt(x.text)||!txt(x.diu)||!/^https:\/\//.test(x.font||''))err(o,`xifra sense frase o sense font: «${x.text}»`);
   const te=new Set(X.flatMap(x=>nums(x.text))),falta=t=>[...new Set(nums(t))].filter(x=>!te.has(x));
   const a=falta([n.titol,n.entrada,n.importa,n.compte,...n.noticia.flatMap(x=>[x[0],...x[1]])].join(' ')),b=falta(n.context.flatMap(x=>[x[0],...x[1]]).join(' ')).filter(x=>!a.includes(x));
   if(a.length)err(o,`xifres sense comprovar al full de revisió: ${a.join(' | ')}`);if(b.length)av(o,`xifres del context sense font al full de revisió: ${b.join(' | ')}`)});
-  for(const t of R.revisar_primer||[])mirar.push(t)}}
+  const notes=(R.noticies||[]).filter(r=>r.llegit==='nota').length;if(notes>1)av(ID,`${notes} notícies només tenen llegida la nota de premsa, i el protocol n'accepta una`);
+  mirar.unshift(...(R.revisar_primer||[]))}}
 
 // Joc
 const J=L.llegeix('dades/joc.json'),pj=new Map(J.paraules.map(p=>[p[0],p]));

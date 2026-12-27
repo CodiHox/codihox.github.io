@@ -65,11 +65,13 @@ Una edició setmanal només toca `dades/` i `revisio/`. Els enllaços `#n-AAAA-M
 ```
 {"id":"2027-01-04",
  "noticies":[{"titol", "doi", "llegit":"estudi" | "resum" | "nota",
-   "xifres":[{"text":"82,6 %","diu":"frase curta de la font","font":"https://..."}]}],
+   "llegit_a":"https://...", "segona_font":"https://...",
+   "xifres":[{"text":"82,6 %","diu":"frase curta de la font","font":"https://..."}],
+   "context":[{"diu","font"}], "interessos", "dubtes" (només si n'hi ha)}],
  "revisar_primer":["Què convé que el professor miri primer"]}
 ```
 
-Mateix ordre que les notícies. Hi va cada xifra de la notícia, també les escrites en lletra («un terç»), que el programa no pot detectar. `PROTOCOL.md` hi pot demanar més camps.
+Mateix ordre que les notícies. Hi va cada xifra de la notícia, també les escrites en lletra («un terç»), que el programa no pot detectar. Què va a cada camp és a l'apartat 4 de `PROTOCOL.md`.
 
 ## Joc
 
@@ -84,7 +86,7 @@ node eines/index.mjs                     refà l'índex i la cerca
 node eines/comprova.mjs AAAA-MM-DD       revisa les dades
 node eines/prova-web.mjs AAAA-MM-DD DIR  obre el web en mòbil i ordinador i en desa captures a DIR
 node eines/prova-web.mjs AAAA-MM-DD --public   el mateix, amb el web ja publicat
-node eines/enllacos.mjs AAAA-MM-DD       prova els enllaços
+node eines/enllacos.mjs AAAA-MM-DD       prova els enllaços i mira si algun estudi s'ha retirat
 node eines/empaqueta.mjs SORTIDA AAAA-MM-DD   vista prèvia en un sol fitxer
 ```
 

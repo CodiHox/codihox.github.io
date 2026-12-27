@@ -1,4 +1,4 @@
-// Prova els enllaços. Ús: node eines/enllacos.mjs AAAA-MM-DD (una edició i les seves fitxes) o --tots
+// Prova els enllaços i mira si algun estudi s'ha retirat. Ús: node eines/enllacos.mjs AAAA-MM-DD (una edició i les seves fitxes) o --tots
 // BÉ: respon. TRENCAT: la pàgina no existeix. SENSE RESPOSTA CLARA: el lloc o la xarxa no deixen entrar un programa; obre'l amb WebFetch.
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
@@ -16,4 +16,12 @@ const prova=async u=>{const m=/^https:\/\/doi\.org\/(10\..+)$/.exec(u);
 const R={'BÉ':[],'TRENCAT':[],'SENSE RESPOSTA CLARA':[]},cua=[...L];
 await Promise.all(Array.from({length:3},async()=>{for(let x;x=cua.shift();){const q=await prova(x[0]);R[q].push(`${x[0]}${q==='TRENCAT'&&x[0].includes('//doi.org/')?' [el DOI no està registrat, o l\'estudi és tan nou que encara no funciona]':''} (${[...new Set(x[1])].join(', ')})`)}}));
 console.log(`BÉ: ${R['BÉ'].length} de ${L.size}`);for(const k of ['TRENCAT','SENSE RESPOSTA CLARA'])if(R[k].length)console.log(`\n${k} (${R[k].length})\n- ${R[k].join('\n- ')}`);
-process.exitCode=R.TRENCAT.length?1:0;
+// Estudis retirats, segons PubMed (com a màxim 3 consultes per segon)
+const PM='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/',espera=()=>new Promise(r=>setTimeout(r,500)),pubmed=async u=>{for(let i=0;i<3;i++){await espera();const [c,t]=await curl(PM+u);if(c===200&&!t.includes('rate limit'))try{return JSON.parse(t)}catch{}}return null};
+const retirats=[],senseMirar=[];
+for(const n of E.flatMap(d=>d.noticies)){const D=doi(n),q=await pubmed('esearch.fcgi?db=pubmed&retmode=json&term='+encodeURIComponent(`"${D}"[doi]`)),id=q?.esearchresult?.idlist?.[0];
+ const x=id&&(await pubmed('esummary.fcgi?db=pubmed&retmode=json&id='+id))?.result?.[id];
+ if(!x)senseMirar.push(`${n.titol} (${D})`);else if(x.pubtype?.some(t=>/retract/i.test(t))||/^(retracted|withdrawn)/i.test(x.title))retirats.push(`${n.titol} (${D}): ${x.title}`)}
+if(retirats.length)console.log(`\nESTUDI RETIRAT: no es pot publicar\n- ${retirats.join('\n- ')}`);
+if(senseMirar.length)console.log(`\nNO SURT A PUBMED: comprova a la web de la revista que l'estudi no s'hagi retirat\n- ${senseMirar.join('\n- ')}`);
+process.exitCode=R.TRENCAT.length||retirats.length?1:0;
