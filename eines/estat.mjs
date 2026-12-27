@@ -2,10 +2,22 @@
 import {edicions,fitxes,BLOCS,proximDilluns,llegeix,doi,git} from './lib.mjs';
 import {D,H} from '../dibuixos.js';
 const E=edicions(),N=E.flatMap(d=>d.noticies.map(n=>({...n,ed:d.id}))),C=llegeix('configuracio.json'),id=proximDilluns(),x=llegeix('dades/dibuixos.json');
-let espera;try{espera=git('ls-remote','--heads','origin','claude/edicio-*').split('\n').map(l=>l.split('claude/edicio-')[1]).filter(x=>x&&!E.some(d=>d.id===x))}catch{espera=['no s\'ha pogut mirar al repositori']}
+// Branques amb una edició pendent. Des d'aquí no es poden esborrar branques, així que se'n salten tres menes:
+// les que porten el fitxer DESCARTADA, les que tenen les notícies ja publicades i les que s'han tornat a fer amb una data nova.
+const pendents=()=>{git('fetch','-q','origin','+refs/heads/claude/edicio-*:refs/remotes/origin/claude/edicio-*');
+ const vistos=new Set(N.map(doi)),r=[];
+ for(const b of git('for-each-ref','--format=%(refname:short)','refs/remotes/origin/claude/edicio-*').split('\n').filter(Boolean).sort().reverse()){
+  const x=b.split('claude/edicio-')[1];let ds;
+  if(E.some(d=>d.id===x))continue;
+  try{git('cat-file','-e',b+':DESCARTADA');continue}catch{}
+  try{ds=JSON.parse(git('show',`${b}:dades/edicions/${x}.json`)).noticies.map(doi)}catch{r.push(x+' (a mig fer)');continue}
+  if(ds.every(d=>vistos.has(d)))continue;
+  ds.forEach(d=>vistos.add(d));r.push(x)}
+ return r};
+let espera;try{espera=pendents()}catch{espera=['no s\'ha pogut mirar al repositori']}
 const pausa=C.pauses.find(p=>id>=p[0]&&id<=p[1]);
 console.log(`PROPERA EDICIÓ: ${id}${E.some(d=>d.id===id)?' (ja hi és)':''}
-EDICIONS PREPARADES I NO PUBLICADES (branques claude/edicio-...): ${espera.join(', ')||'cap'}
+EDICIONS PENDENTS (branques claude/edicio-...): ${espera.join(', ')||'cap'}
 PUBLICACIÓ: ${C.publicacio}
 PREGUNTAR SI PASSA A DIRECTA: ${C.publicacio==='vistiplau'&&id>=C.preguntar_directa?'sí, si encara no ho has fet':'no'}
 PAUSA: ${pausa?`sí, del ${pausa[0]} al ${pausa[1]}. No preparis res.`:'no'}
