@@ -96,7 +96,7 @@ Torna a llegir cada notícia com si fos d'una altra persona i respon:
 2. Hi ha alguna frase més segura que l'estudi?
 3. Si un alumne només llegís el títol i l'entradeta, s'enduria una idea falsa?
 4. S'hi expliquen els límits, els problemes i els interessos?
-5. Els DOI surten a Crossref amb el mateix títol? Els altres enllaços s'obren?
+5. La fitxa de PubMed és la de l'estudi, amb el mateix DOI? Tots els altres enllaços s'obren i porten a la pàgina que diuen?
 
 Un «no» a la 1, la 4 o la 5, o un «sí» a la 2 o la 3, s'ha d'arreglar abans d'ensenyar l'edició.
 
@@ -124,7 +124,7 @@ Va a `revisar_primer`, del més important al menys, amb una frase que digui què
 - SINC i la Viquipèdia en català també responen amb `curl`. EurekAlert i els centres de recerca, amb WebFetch.
 - cell.com, thelancet.com, nature.com i sciencedirect.com no s'obren amb WebFetch. No vol dir que l'enllaç estigui trencat.
 - Per a l'estudi sencer, prova PubMed Central i, si n'hi ha, el navegador integrat.
-- Un estudi publicat fa pocs dies pot tenir un DOI que encara no funciona. Deixa'l per a la setmana següent.
+- Un estudi publicat fa pocs dies pot tenir un DOI que encara no funciona i no ser a PubMed. Deixa'l per a la setmana següent.
 - No passis mai cap verificació de «no soc un robot», ni cap pagament.
 - WebFetch diu de vegades que un article de la Viquipèdia en català no existeix, i sí que existeix. Comprova-ho amb `curl` abans d'enllaçar l'anglès.
 - Si no te'n surts, tria un altre estudi. Si el mantens, escriu `resum` o `nota` i avisa'n el professor.

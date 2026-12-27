@@ -19,6 +19,7 @@ Web en català amb notícies científiques per a 3r d'ESO. GitHub Pages publica 
 | `dades/dibuixos.json` | Dibuixos i formes nous | Només s'hi afegeix |
 | `dades/index.json`, `dades/cerca.json` | Resum i cerca | **Mai a mà.** Els fa `eines/index.mjs` |
 | `revisio/AAAA-MM-DD.json` | Full de revisió de cada edició | S'escriu un cop |
+| `revisio/enllacos.json` | Quan es va obrir cada enllaç per última vegada i què hi sortia | **Mai a mà.** El fa `eines/enllacos.mjs` |
 | `configuracio.json` | Adreça del web, tipus de publicació i pauses | Només si el professor ho demana |
 | `index.html`, `web.js`, `dibuixos.js`, `eines/` | El disseny i el codi | Només si el professor ho demana |
 
@@ -41,7 +42,7 @@ Una edició setmanal només toca `dades/` i `revisio/`. Els enllaços `#n-AAAA-M
 
 - `tema`: el nom exacte del bloc. Són Cèl·lula i genètica, El cos per dins, Defenses i infeccions, Viure amb salut, Ciència amb lupa.
 - `prova`: 0 ordinador, 1 cèl·lules, 2 animals, 3 persones. `compte`: els límits de l'estudi.
-- `fonts`: la primera és l'estudi original, `https://doi.org/...`. Com a mínim n'hi ha una altra de divulgativa o institucional.
+- `fonts`: la primera és l'estudi original, amb l'enllaç a la fitxa de PubMed i el DOI escrit al text: `["Estudi original a PubMed, Science (en anglès). DOI 10.1126/...","https://pubmed.ncbi.nlm.nih.gov/NÚMERO/"]`. No enllacis `doi.org`: porta a webs de revistes que sovint no s'obren. Si l'estudi és sencer a PubMed Central, afegeix-hi l'enllaç. Com a mínim n'hi ha una altra de divulgativa o institucional.
 - De 800 a 1.100 paraules, comptant entradeta, context, pausa, notícia, importa i compte.
 - Text net: sense HTML ni Markdown. Cometes «així».
 
@@ -88,9 +89,12 @@ node eines/index.mjs                     refà l'índex i la cerca
 node eines/comprova.mjs AAAA-MM-DD       revisa les dades
 node eines/prova-web.mjs AAAA-MM-DD DIR  obre el web en mòbil i ordinador i en desa captures a DIR
 node eines/prova-web.mjs AAAA-MM-DD --public   el mateix, amb el web ja publicat
-node eines/enllacos.mjs AAAA-MM-DD       prova els enllaços i mira si algun estudi s'ha retirat
+node eines/enllacos.mjs AAAA-MM-DD       obre els enllaços i mira si algun estudi s'ha retirat (--tots, tot el web)
+node eines/enllacos.mjs --vist ADREÇA "què hi surt"   apunta un enllaç que has obert amb WebFetch
 node eines/empaqueta.mjs SORTIDA AAAA-MM-DD   vista prèvia en un sol fitxer
 ```
+
+**Cap enllaç trencat.** `comprova.mjs` no deixa passar cap edició si algun enllaç, també els de les fitxes, no s'ha obert durant l'última setmana. Que un lloc bloquegi els programes no vol dir ni que funcioni ni que no: obre'l amb una altra eina i llegeix què hi surt. `--vist` només és per a pàgines que has vist de debò.
 
 `comprova.mjs` separa els **errors** (no es pot publicar), els **avisos** (mira-ho i decideix) i el que s'ha de dir al professor. Si dona un error, corregeix el text. No canviïs l'eina perquè passi.
 

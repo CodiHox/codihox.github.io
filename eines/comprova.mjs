@@ -63,7 +63,8 @@ for(const d of [...E].reverse()){const nova=d.id===ID,q=nova?err:av;
   if(!llista(n.prova,p=>[0,1,2,3].includes(p))||!n.prova.length)err(o,'«prova» ha de portar números del 0 al 3');
   entre(o,'paraules',L.paraulesDe(n),800,1100,q);entre(o,'apartats de context',n.context.length,3,4,q);entre(o,'apartats de notícia',n.noticia.length,3,5,q);entre(o,'preguntes',n.preguntes.length,2,2,q);entre(o,'paraules clau',n.glossari.length,3,5,q);
   if(!n.pausa.trim().endsWith('?')&&!n.pausa.includes('?'))err(o,'«Abans de continuar» ha de ser una pregunta');
-  fonts(o,n.fonts,2);if(!L.doi(n))err(o,'falta l\'enllaç a l\'estudi original (https://doi.org/...)');
+  fonts(o,n.fonts,2);if(!L.doi(n))err(o,'falta el DOI de l\'estudi original al text d\'una font («... DOI 10.1126/abc»)');
+  if(q===err&&!/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/\d+\/$/.test(n.fonts?.[0]?.[1]))av(o,'la primera font no és la fitxa de PubMed de l\'estudi');
   repe('titol',n.titol,o);repe('doi',L.doi(n),o);
   for(const g of n.glossari){if(!Array.isArray(g)||g.length!==2||!g.every(txt)){err(o,'paraula clau mal escrita');continue}
    if(!noms.has(g[0])){const s=Object.values(F).find(f=>slug(f.paraula)===slug(g[0]));err(o,s?`«${g[0]}» s'ha d'escriure igual que la fitxa: «${s.paraula}»`:`«${g[0]}» no té fitxa`)}}
@@ -95,6 +96,12 @@ if(nova){const p=`revisio/${ID}.json`;
   const notes=(R.noticies||[]).filter(r=>r.llegit==='nota').length;if(notes>1)av(ID,`${notes} notícies només tenen llegida la nota de premsa, i el protocol n'accepta una`);
   mirar.unshift(...(R.revisar_primer||[]))}}
 
+// Enllaços: cap edició no surt amb un enllaç que ningú hagi obert fa poc
+{const R=L.registre(),limit=L.mes(L.avui(),-7),fets=new Set;
+ for(const d of E)for(const x of L.enllacosDe(d,Object.values(F))){const r=R[x.url];if(fets.has(x.url)||d.id!==ID&&r)continue;fets.add(x.url);
+  if(!r)(d.id===ID?err:av)(x.on,`enllaç sense confirmar: ${x.url}. Executa eines/enllacos.mjs`);
+  else if(r.data<limit)err(x.on,`fa més d'una setmana que no s'ha obert ${x.url}. Executa eines/enllacos.mjs`)}}
+
 // Joc
 const J=L.llegeix('dades/joc.json'),pj=new Map(J.paraules.map(p=>[p[0],p]));
 {const v=new Set;for(const p of J.paraules){const o=`joc «${p[0]}»`,w=norm(p[0]);
@@ -117,6 +124,7 @@ if(comparat){
  const abans=p=>{try{return JSON.parse(L.git('show',B+':'+p))}catch{return null}};
  for(const p of canvis){
   if(!/^(dades|revisio)\//.test(p)){if(!DIS)err(p,'una edició setmanal només pot canviar dades')}
+  else if(p==='revisio/enllacos.json')continue;
   else if(/^dades\/(edicions|fitxes)\/|^revisio\//.test(p)&&abans(p)&&!CORR)err(p,'ja estava publicat i ha canviat');
   else if(/^dades\/fitxes\//.test(p)&&!abans(p)&&!teves.has(p))av(p,'fitxa nova que no surt a cap notícia d\'aquesta edició')}
  const V=abans('dades/joc.json'),ara=L.dilluns(L.avui());if(V)for(const [k,s] of Object.entries(V.setmanes))if(k<=ara&&!igual(s,J.setmanes[k]))err('joc',`han canviat les paraules de la setmana ${k}, que ja s'hi juga`)}

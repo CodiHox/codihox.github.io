@@ -18,7 +18,18 @@ export const fitxes=()=>Object.fromEntries(llistaJson('dades/fitxes').map(f=>[f.
 export const cos=n=>[...n.context,...n.noticia].flatMap(x=>[x[0],...x[1]]);
 export const paraulesDe=n=>[n.entrada,n.pausa,n.importa,n.compte,...cos(n)].join(' ').split(/\s+/).length;
 export const minuts=n=>Math.max(1,Math.round(paraulesDe(n)/160));
-export const doi=n=>n.fonts.map(f=>/^https:\/\/doi\.org\/(10\..+)$/.exec(f[1])?.[1]).find(Boolean)?.toLowerCase();
+// El DOI de l'estudi: escrit al text d'una font («... DOI 10.1126/abc») o, en edicions antigues, dins d'un enllaç a doi.org
+export const doi=n=>n.fonts.map(f=>(/\bDOI (10\.\d+\/[^\s)]+)/.exec(f[0])||/^https:\/\/doi\.org\/(10\..+)$/.exec(f[1]))?.[1].replace(/[.,;]+$/,'')).find(Boolean)?.toLowerCase();
+
+// Tots els enllaços que veu un alumne en una edició, també els de les fitxes de les seves paraules clau
+export const enllacosDe=(d,F=Object.values(fitxes()))=>[
+ ...['mite','dilema'].flatMap(k=>(d[k]?.fonts||[]).map(f=>({url:f[1],titol:f[0],on:`${d.id} ${k}`}))),
+ ...d.noticies.flatMap((n,i)=>[...n.fonts.map(f=>({url:f[1],titol:f[0],on:`${d.id} notícia ${i+1}`})),
+  ...n.glossari.flatMap(g=>F.filter(f=>f.paraula===g[0]).map(f=>({url:f.v[1],titol:f.v[0],on:`fitxa ${f.paraula}`})))])];
+// Registre d'enllaços confirmats: {adreça:{data, com:"obert"|"vist", titol}}
+const REGISTRE='revisio/enllacos.json';
+export const registre=()=>existsSync(cami(REGISTRE))?llegeix(REGISTRE):{};
+export const desaRegistre=r=>desa(REGISTRE,'{\n'+Object.keys(r).sort().map(u=>JSON.stringify(u)+':'+JSON.stringify(r[u])).join(',\n')+'\n}\n');
 
 // Dates, sempre com a text AAAA-MM-DD i a l'hora de Madrid
 export const avui=()=>process.env.CODIHOX_AVUI||new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date());

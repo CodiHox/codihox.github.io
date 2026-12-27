@@ -15,7 +15,7 @@
    ],
    [
     "Nota del Ministeri de Sanitat (en castellà)",
-    "https://www.sanidad.gob.es/eu/gabinete/notasPrensa.do?id=4235"
+    "https://www.sanidad.gob.es/gabinete/notasPrensa.do?id=4235"
    ]
   ]
  },
@@ -155,11 +155,7 @@
    ],
    "fonts": [
     [
-     "Estudi original, Nature Microbiology (en anglès)",
-     "https://doi.org/10.1038/s41564-026-02550-w"
-    ],
-    [
-     "Nota de la Universitat de Copenhaguen a EurekAlert",
+     "Nota de la Universitat de Copenhaguen sobre l'estudi, a EurekAlert (en anglès). Nature Microbiology, DOI 10.1038/s41564-026-02550-w",
      "https://www.eurekalert.org/news-releases/1157027"
     ],
     [
@@ -269,8 +265,8 @@
    ],
    "fonts": [
     [
-     "Estudi original, Science (en anglès)",
-     "https://doi.org/10.1126/science.ael6556"
+     "Estudi original a PubMed, Science (en anglès). DOI 10.1126/science.ael6556",
+     "https://pubmed.ncbi.nlm.nih.gov/43239884/"
     ],
     [
      "Nota de l'AAAS a EurekAlert",
@@ -379,8 +375,8 @@
    ],
    "fonts": [
     [
-     "Estudi original, Nature Biomedical Engineering (en anglès)",
-     "https://doi.org/10.1038/s41551-026-01835-z"
+     "Estudi original a PubMed, Nature Biomedical Engineering (en anglès). DOI 10.1038/s41551-026-01835-z",
+     "https://pubmed.ncbi.nlm.nih.gov/43224010/"
     ],
     [
      "Resum a News-Medical",
@@ -492,8 +488,8 @@
    ],
    "fonts": [
     [
-     "Estudi original, G3: Genes, Genomes, Genetics (en anglès)",
-     "https://doi.org/10.1093/g3journal/jkag296"
+     "Estudi original a PubMed, G3: Genes, Genomes, Genetics (en anglès). DOI 10.1093/g3journal/jkag296",
+     "https://pubmed.ncbi.nlm.nih.gov/42958933/"
     ],
     [
      "Resum a News-Medical",
