@@ -1,0 +1,48 @@
+{
+ "paraula": "Pòlip",
+ "d": [
+  [
+   "pal",
+   "roca 120 118 1.1;pol 120 78 1.3",
+   "Viu enganxat a una superfície, amb la boca i els tentacles cap amunt."
+  ],
+  [
+   "pal",
+   "roca 120 124 1.1;pol 66 90 1;lin 100 76 132 62;med 178 56 .95",
+   "En moltes espècies, el pòlip fa brotar meduses petites."
+  ],
+  [
+   "pal",
+   "roca 120 134 1.1;med 60 60 1;lin 100 72 138 82;pol 184 96 1.05",
+   "La medusa Turritopsis pot fer el camí al revés i tornar a ser pòlip."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És una de les dues formes que poden tenir els cnidaris, el grup de les meduses, els coralls i les anemones. Sembla un tubet: per baix s'enganxa a una roca i per dalt té la boca, envoltada de tentacles que capturen l'aliment."
+   ]
+  ],
+  [
+   "Pòlip o medusa",
+   [
+    "Moltes meduses passen per totes dues formes. De l'ou en surt una larva, que s'enganxa i es converteix en pòlip. El pòlip fa brotar meduses, que neden i es reprodueixen. Les anemones i els coralls, en canvi, són pòlips tota la vida. Un corall gran és, en realitat, una colònia de milers de pòlips molt petits."
+   ]
+  ],
+  [
+   "No el confonguis",
+   [
+    "En medicina també es parla de pòlips, però són una altra cosa: uns bonyets que poden créixer, per exemple, a l'intestí o al nas. Es diuen igual perquè la forma recorda la de l'animal."
+   ]
+  ]
+ ],
+ "v": [
+  "Pòlip",
+  "https://ca.wikipedia.org/wiki/P%C3%B2lip"
+ ],
+ "r": [
+  "Cèl·lula mare",
+  "Diferenciació cel·lular"
+ ]
+}

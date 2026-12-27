@@ -1,0 +1,49 @@
+{
+ "paraula": "Jet lag social",
+ "d": [
+  [
+   "pal",
+   "txtd 120 18 15 dies de classe;hor 120 80 1;txtd 120 138 15 cap de setmana",
+   "La franja és l'estona de son. No es dorm a les mateixes hores."
+  ],
+  [
+   "pal",
+   "relset 62 74 1;lin 104 74 134 74;relonze 178 74 1;txtd 62 132 15 divendres;txtd 178 132 15 dissabte",
+   "Llevar-se a les 7 un dia i a les 11 l'altre és com canviar de país."
+  ],
+  [
+   "groc",
+   "badall 78 80 1.1;txtd 176 66 20 dilluns;txtd 176 94 20 8:00",
+   "Dilluns, el rellotge del cos encara va amb l'hora de dissabte."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "Quan vas en avió a un país llunyà, el teu cos continua uns dies amb l'hora de casa. Això és el jet lag. El jet lag social és el mateix, però sense avió: passa quan dormes amb un horari entre setmana i amb un altre els dies de festa."
+   ]
+  ],
+  [
+   "Com es calcula",
+   [
+    "Es mira el punt mig de la son. Si dorms de dotze a vuit, és a les quatre. Si el cap de setmana dorms de tres a onze, és a les set. La diferència, tres hores, és el teu jet lag social. Alguns estudis l'anomenen així a partir de dues hores."
+   ]
+  ],
+  [
+   "Per què passa",
+   [
+    "No és només culpa de les pantalles. El rellotge dels adolescents va més tard, però l'horari de l'institut no. Durant la setmana es va acumulant son, i el cap de setmana es recupera. Mantenir horaris una mica més semblants ajuda el cos a no perdre's."
+   ]
+  ]
+ ],
+ "v": [
+  "Social jetlag (en anglès)",
+  "https://en.wikipedia.org/wiki/Social_jetlag"
+ ],
+ "r": [
+  "Ritme circadiari",
+  "Melatonina",
+  "Correlació"
+ ]
+}

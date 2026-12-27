@@ -1,0 +1,48 @@
+{
+ "paraula": "Osteoblast",
+ "d": [
+  [
+   "pal",
+   "mur 120 100 1;ocl 104 88 .8",
+   "Primer, els osteoclasts desfan un tros d'os vell."
+  ],
+  [
+   "pal",
+   "murp 120 100 1;obl 74 78 .8;obl 104 74 .8;obl 134 78 .8",
+   "Després arriben els osteoblasts i omplen el forat amb os nou."
+  ],
+  [
+   "pal",
+   "ostr 120 34 .75;osc 120 82 .75;os 120 130 .75",
+   "En una fractura fan el mateix: primer un pont i després os dur."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És la cèl·lula que construeix l'os. Fabrica una xarxa de col·lagen, una proteïna resistent, i hi fa dipositar minerals amb calci. El col·lagen dona flexibilitat i els minerals donen duresa."
+   ]
+  ],
+  [
+   "Un equip de dos",
+   [
+    "Treballa coordinat amb l'osteoclast, que fa la feina contrària: desfà os vell. L'esquelet es va renovant tota la vida. Quan guanya l'osteoclast, com passa en l'osteoporosi, els ossos es tornen fràgils. En els nens i adolescents guanya l'osteoblast, i l'esquelet creix."
+   ]
+  ],
+  [
+   "Què els ajuda",
+   [
+    "Als ossos els va bé que els facis treballar: caminar, saltar o fer esport envia senyals perquè es reforcin. També necessiten calci i vitamina D. Quan un osteoblast acaba la feina, pot quedar envoltat pel mateix os que ha fabricat i es converteix en osteòcit, una cèl·lula que en controla l'estat."
+   ]
+  ]
+ ],
+ "v": [
+  "Osteoblast",
+  "https://ca.wikipedia.org/wiki/Osteoblast"
+ ],
+ "r": [
+  "Inflamació",
+  "Diferenciació cel·lular"
+ ]
+}

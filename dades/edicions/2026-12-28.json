@@ -1,0 +1,509 @@
+{
+ "id": "2026-12-28",
+ "data": "28 de desembre de 2026",
+ "mite": {
+  "frase": "Només fem servir el 10 % del cervell.",
+  "cert": false,
+  "text": [
+   "El fem servir tot. No totes les zones treballen alhora ni amb la mateixa força, però les imatges del cervell mostren que, per a qualsevol activitat, se n'activen unes quantes. Fins i tot quan dorms, el cervell continua treballant.",
+   "Hi ha una altra pista: el cervell és només un 2 % del pes del cos, però gasta al voltant del 20 % de l'energia. Seria estrany que el cos mantingués un òrgan tan car per no fer-ne servir gairebé res.",
+   "La idea agrada perquè promet un poder amagat. Desconfia si algú te'l vol vendre. El que sí que ajuda el cervell és dormir, moure't i aprendre coses noves."
+  ],
+  "fonts": [
+   [
+    "Desmuntant mites sobre el cervell, UOC",
+    "https://www.uoc.edu/ca/news/2016/204-desmuntant-mites-cervell"
+   ],
+   [
+    "Fem servir només el 10 % del cervell?, Institut McGovern del MIT (en anglès)",
+    "https://mcgovern.mit.edu/2024/01/26/do-we-use-only-10-percent-of-our-brain/"
+   ],
+   [
+    "El mite del 10 %, BrainFacts (en anglès)",
+    "https://www.brainfacts.org/thinking-sensing-and-behaving/thinking-and-awareness/2010/10-percent-myth"
+   ]
+  ]
+ },
+ "dilema": {
+  "titol": "Es pot provar un medicament en animals?",
+  "text": [
+   "Dues notícies d'aquesta setmana s'han fet amb animals: porcs i ratolins. Abans de donar un tractament nou a una persona, normalment es comprova en animals si és segur. Molts en moren o han de ser sacrificats.",
+   "A Europa la llei no permet fer-los servir si hi ha un altre mètode reconegut que doni el mateix resultat. A més, cada projecte ha de passar una avaluació ètica i seguir tres normes, les tres erres: reemplaçar els animals quan es pugui, reduir-ne el nombre i refinar els mètodes perquè pateixin menys."
+  ],
+  "favor": [
+   "Permet descobrir efectes perillosos abans que els pateixi una persona.",
+   "Un cos sencer és molt complex, i unes cèl·lules o un ordinador encara no el poden imitar del tot.",
+   "També serveix per trobar tractaments per als mateixos animals."
+  ],
+  "contra": [
+   "Els animals senten dolor i por, i no poden dir si hi estan d'acord.",
+   "Molts tractaments que funcionen en animals després fallen en persones.",
+   "Hi ha alternatives que milloren cada any, com els teixits fets al laboratori o els models d'ordinador."
+  ],
+  "preguntes": [
+   "Canviaria la teva resposta si fos per provar un cosmètic i no un medicament? I si l'animal fos un gos i no un ratolí?",
+   "Si haguessis de triar una de les tres erres per posar-hi més diners, quina triaries?"
+  ],
+  "fonts": [
+   [
+    "Llei sobre protecció dels animals en la recerca, BOE en català (2013)",
+    "https://boe.es/boe_catalan/dias/2013/02/08/pdfs/BOE-A-2013-1337-C.pdf"
+   ],
+   [
+    "Experimentació amb animals i les tres erres, UAB",
+    "https://www.uab.cat/ca/etica-recerca/experimentacio-animal"
+   ],
+   [
+    "Animals i ciència, Comissió Europea (en anglès)",
+    "https://environment.ec.europa.eu/topics/chemicals/animals-science/statistics-and-non-technical-project-summaries_en"
+   ]
+  ]
+ },
+ "noticies": [
+  {
+   "tema": "Viure amb salut",
+   "titol": "Fins a quina hora mirem el mòbil quan l'endemà hi ha classe?",
+   "entrada": "Un estudi ha mesurat amb una aplicació què fan 626 adolescents amb el mòbil a la nit. Els que el fan servir més dormen menys, però encara no se sap què causa què.",
+   "context": [
+    [
+     "Un rellotge dins del cos",
+     [
+      "Encara que no miris l'hora, el teu cos sap si és de dia o de nit. Al cervell hi ha un rellotge biològic que fa voltes d'unes 24 hores. Decideix quan tens gana, quan et puja la temperatura i quan t'agafa son. D'aquest cicle se'n diu ritme circadiari.",
+      "El rellotge es posa a l'hora sobretot amb la llum. Quan es fa fosc, el cervell allibera melatonina, una hormona que avisa el cos que s'acosta l'hora de dormir. Si al vespre hi ha molta llum, l'avís arriba més tard i més fluix."
+     ]
+    ],
+    [
+     "Per què als quinze anys costa anar a dormir",
+     [
+      "Durant la pubertat, aquest rellotge s'endarrereix. La son arriba més tard a la nit i al matí costa més llevar-se. No és mandra: és un canvi normal del cos, i li passa a la majoria d'adolescents.",
+      "El problema és que l'institut comença a la mateixa hora per a tothom. Els experts recomanen dormir entre 8 i 10 hores a la teva edat. Si t'adorms tard i el despertador sona d'hora, els comptes no surten."
+     ]
+    ],
+    [
+     "Un canvi d'hora cada cap de setmana",
+     [
+      "Imagina't algú que els dies de classe dorm de dotze a set, i el cap de setmana, de tres a onze. És un exemple inventat, però segur que et sona. El seu rellotge canvia d'hora cada divendres i torna a canviar cada diumenge, com si viatgés a un altre país sense sortir de casa.",
+      "D'aquest desajust se'n diu jet lag social. Dilluns al matí, el cos encara viu amb l'horari de dissabte."
+     ]
+    ]
+   ],
+   "pausa": "Si et preguntessin quants minuts vas fer servir el mòbil ahir a la nit, què respondries? Com podries comprovar si l'has encertat?",
+   "noticia": [
+    [
+     "Preguntar no és el mateix que mesurar",
+     [
+      "Ja hi havia molts estudis sobre pantalles i son, però gairebé tots tenien un punt feble: preguntaven als adolescents quanta estona feien servir el mòbil. I la memòria falla. De vegades no ens n'adonem i de vegades ens fa vergonya dir-ho.",
+      "Un equip de la Universitat de Califòrnia a San Francisco i altres centres ha fet una altra cosa. Amb el permís dels participants, una aplicació instal·lada al mòbil anotava sola quines aplicacions s'obrien i durant quanta estona."
+     ]
+    ],
+    [
+     "Com ho han fet",
+     [
+      "Han estudiat 626 adolescents dels Estats Units, de 15 anys de mitjana. S'han fixat només en les nits abans d'un dia de classe, des de les deu del vespre fins a les sis del matí.",
+      "Els mateixos adolescents van explicar quantes hores dormien i a quines hores. Els pares, mares o tutors van respondre si els veien dormir malament o amb son durant el dia. Després, els investigadors van mirar si les dues coses anaven juntes. També van tenir en compte a quina hora començava l'institut de cadascú."
+     ]
+    ],
+    [
+     "Què han trobat",
+     [
+      "De mitjana, passaven 49,7 minuts amb el mòbil a partir de les deu. Gairebé 20 d'aquests minuts eren entre mitjanit i les quatre de la matinada. Unes dues terceres parts del temps eren per a les xarxes socials, comptant-hi YouTube.",
+      "Dormien 7,3 hores de mitjana, menys de les 8 recomanades. I gairebé la meitat, el 49,4 %, tenien més de dues hores de jet lag social.",
+      "Els que passaven més estona amb el mòbil a la nit tendien a dormir menys i més tard, i a tenir més jet lag social. La relació existeix, però és més aviat petita: el mòbil no ho explica tot, ni de bon tros."
+     ]
+    ],
+    [
+     "Compte amb la mitjana",
+     [
+      "Vol dir això que tots els adolescents hi passen 50 minuts? No. La meitat n'hi passaven 33 o menys. I de matinada, la meitat no arribaven als 4 minuts. Uns quants que s'hi estaven moltíssima estona feien pujar la mitjana de tots.",
+      "Passa el mateix amb les notes o amb els diners. Quan llegeixis una mitjana, pregunta't sempre com es reparteixen les dades."
+     ]
+    ],
+    [
+     "Què falta per saber",
+     [
+      "Els investigadors ho van mesurar tot en un mateix període. Per això no poden dir què va primer. Potser el mòbil treu son. O potser qui no pot dormir agafa el mòbil per distreure's. També pot ser que alguns estiguin desperts fins més tard per un altre motiu i, ja que hi són, mirin el mòbil.",
+      "Per aclarir-ho caldria un experiment: demanar a uns quants voluntaris que deixin el mòbil fora de l'habitació, a uns altres que no canviïn res, i comparar com dormen."
+     ]
+    ]
+   ],
+   "importa": "Dormir bé ajuda a aprendre, a recordar i a estar de bon humor. Els autors no demanen prohibir els mòbils. Proposen coses senzilles, com deixar-lo fora de l'habitació, treure les notificacions o reservar una estona sense pantalles abans d'anar a dormir. Si fa temps que dorms malament, parla'n amb un adult de confiança o amb un professional sanitari.",
+   "prova": [
+    3
+   ],
+   "compte": "Són persones reals, però és una observació, no un experiment: no demostra que el mòbil sigui la causa. Només hi havia mòbils Android i adolescents dels Estats Units. Les hores de son les deien ells mateixos. Dos dels autors han cobrat com a experts en judicis sobre xarxes socials, i l'estudi ho declara.",
+   "glossari": [
+    [
+     "Ritme circadiari",
+     "Cicle d'unes 24 hores que regula la son, la gana i altres funcions del cos."
+    ],
+    [
+     "Melatonina",
+     "Hormona que el cervell allibera quan es fa fosc i que prepara el cos per dormir."
+    ],
+    [
+     "Jet lag social",
+     "Diferència entre l'horari de son dels dies de classe i el del cap de setmana."
+    ],
+    [
+     "Correlació",
+     "Relació entre dues coses que varien juntes, encara que una no causi l'altra."
+    ]
+   ],
+   "preguntes": [
+    "Quines altres coses, a part del mòbil, poden fer que un adolescent dormi poc?",
+    "Un titular diu «El mòbil roba una hora de son als joves». Què hi canviaries, i per què?"
+   ],
+   "fonts": [
+    [
+     "Estudi original, Sleep Health (en anglès)",
+     "https://doi.org/10.1016/j.sleh.2026.10.015"
+    ],
+    [
+     "Nota de la National Sleep Foundation (en anglès)",
+     "https://www.thensf.org/teens-late-night-smartphone-use-effects-on-sleep/"
+    ],
+    [
+     "El son dels 12 als 16 anys, Govern de les Illes Balears",
+     "https://einasalut.caib.es/documents/4307018/4804508/EL%20SON%2012-16%20ANYS.pdf/9f500da3-74ee-bb13-8f5d-dd1cb4ba1469"
+    ],
+    [
+     "La llum del vespre i la melatonina en adolescents (en anglès)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC4702443"
+    ]
+   ],
+   "dibuix": "nit"
+  },
+  {
+   "tema": "Cèl·lula i genètica",
+   "titol": "La medusa que torna a començar canvia l'ofici de les seves cèl·lules",
+   "entrada": "Quan les coses van mal dades, una medusa minúscula es converteix en una versió jove d'ella mateixa. Un estudi ha mirat, cèl·lula a cèl·lula, com s'ho fa.",
+   "context": [
+    [
+     "Totes les cèl·lules tenen el mateix llibre",
+     [
+      "Una neurona és llarga i envia senyals. Una cèl·lula del múscul s'encongeix i s'estira. Una de la pell fa de barrera. No s'assemblen gens, però gairebé totes les cèl·lules del teu cos porten el mateix ADN.",
+      "Pensa en un llibre de receptes molt gruixut. Totes les cèl·lules en tenen un exemplar sencer, però cadascuna només obre unes quantes pàgines. La neurona llegeix les receptes de neurona i deixa les altres tancades. En biologia diem que té uns gens activats i uns altres d'apagats."
+     ]
+    ],
+    [
+     "Triar ofici",
+     [
+      "Al principi, un embrió està fet de cèl·lules que encara no tenen cap ofici. A mesura que creix, es van especialitzant: unes seran de múscul, d'altres d'os. D'aquest procés se'n diu diferenciació cel·lular.",
+      "Normalment, és un camí d'anada. Una cèl·lula de la pell no es desperta un dia convertida en neurona. Només les cèl·lules mare conserven la capacitat de triar, i en un adult n'hi ha poques i solen fer només uns quants tipus de cèl·lula."
+     ]
+    ],
+    [
+     "Una vida en dues parts",
+     [
+      "Moltes meduses viuen dues vides. De joves són pòlips: tubets enganxats a una roca, amb una boca envoltada de tentacles. Els pòlips fan brotar meduses petites, que se'n van nedant, creixen, es reprodueixen i moren.",
+      "La Turritopsis dohrnii viu al Mediterrani i fa uns 4,5 mil·límetres, com l'ungla del dit petit. Als anys vuitanta, dos estudiants en tenien en un pot i hi van trobar una sorpresa: les meduses adultes havien tornat a ser pòlips. És com si una papallona es tornés a convertir en eruga. Per això se l'ha anomenat la medusa immortal."
+     ]
+    ]
+   ],
+   "pausa": "Si una cèl·lula de múscul té tot el llibre de receptes, què hauria de passar perquè es convertís en una altra mena de cèl·lula?",
+   "noticia": [
+    [
+     "Vuit anys cuidant meduses",
+     [
+      "Aquesta medusa és molt delicada i costa de mantenir viva fora del mar. L'equip, dirigit per Evgeny Rogaev, de la Universitat Sirius, a Rússia, en va recollir a Itàlia i en va criar durant vuit anys al laboratori.",
+      "Els investigadors volien saber què passa dins de les cèl·lules durant el viatge de tornada. Es desfan i se'n fabriquen de noves? O són les mateixes, que canvien d'ofici?"
+     ]
+    ],
+    [
+     "Llegir cèl·lula per cèl·lula",
+     [
+      "Van llegir l'ADN de la medusa i després van analitzar desenes de milers de cèl·lules, una per una, en cada etapa: medusa, bola, quist i pòlip.",
+      "En cada cèl·lula miraven quins gens estaven activats. És com passar per totes les cuines d'una ciutat i apuntar quina pàgina del receptari tenen oberta. Comparant les etapes, van poder deduir quin camí havia seguit cada tipus de cèl·lula."
+     ]
+    ],
+    [
+     "Cèl·lules que es reinventen",
+     [
+      "El més sorprenent és el que no van veure. Les cèl·lules adultes no tornaven primer a ser cèl·lules mare. Passaven directament d'un ofici a un altre, i pel camí apareixien tipus de cèl·lules que no hi ha ni a la medusa ni al pòlip. Els autors en diuen transmorfosi.",
+      "També van trobar un interruptor. La medusa té més còpies dels gens RAS que cap altre animal estudiat. Aquests gens donen a les cèl·lules l'ordre de créixer i dividir-se. Quan els investigadors van frenar aquesta ordre amb fàrmacs que es fan servir contra el càncer, les meduses van començar a tornar enrere en unes hores. En pocs dies ja hi havia pòlips nous."
+     ]
+    ],
+    [
+     "Immortal? No ben bé",
+     [
+      "El sobrenom enganya. Aquesta medusa potser no mor de vella, però se la pot menjar un peix o la pot matar una infecció. I ningú no n'ha seguit cap durant segles per comprovar-ho. En una altra medusa, la medusa comuna, també s'ha vist un retorn semblant, però només el completaven entre el 2 i el 4 % dels exemplars, i trigaven fins a dos mesos.",
+      "L'estudi també té límits. El camí de les cèl·lules s'ha deduït amb ordinador, sense seguir-ne cap de viva pas a pas. Els autors ho volen fer més endavant, i també volen saber si passa una cosa semblant en altres animals."
+     ]
+    ],
+    [
+     "I les persones?",
+     [
+      "Nosaltres també tenim gens RAS. Quan s'espatllen, poden fer que les cèl·lules es divideixin sense control, i per això estan relacionats amb molts càncers. Però una persona no és una medusa de mig centímetre. María Pascual-Torner, una experta de l'Institut de Ciències del Mar que no ha participat en l'estudi, avisa que aquests resultats no són un camí directe per rejovenir persones."
+     ]
+    ]
+   ],
+   "importa": "Durant molt de temps s'ha pensat que l'ofici d'una cèl·lula era gairebé definitiu. Entendre com el canvien altres animals pot donar pistes per reparar teixits o per saber per què envellim. De moment són això, pistes: primer cal comprovar si en els mamífers passa res de semblant.",
+   "prova": [
+    2
+   ],
+   "compte": "L'estudi s'ha fet amb meduses. No diu res de tractaments per a persones, i no serveix per justificar cap producte «antiedat».",
+   "glossari": [
+    [
+     "Diferenciació cel·lular",
+     "Procés pel qual una cèl·lula s'especialitza en una funció concreta."
+    ],
+    [
+     "Cèl·lula mare",
+     "Cèl·lula sense especialitzar que es pot dividir i donar lloc a altres tipus de cèl·lules."
+    ],
+    [
+     "Pòlip",
+     "Etapa de la vida de moltes meduses en què viuen enganxades a una superfície."
+    ]
+   ],
+   "preguntes": [
+    "Un anunci diu «Crema antiedat amb el secret de la medusa immortal». Què hi respondries?",
+    "Si es pogués allargar molt la vida humana, seria bo per a tothom?"
+   ],
+   "fonts": [
+    [
+     "Estudi original, Cell (en anglès)",
+     "https://doi.org/10.1016/j.cell.2026.10.048"
+    ],
+    [
+     "El secreto de la medusa inmortal, Agència SINC (en castellà)",
+     "https://www.agenciasinc.es/Noticias/el-secreto-de-la-medusa-inmortal-celulas-que-se-reinventan"
+    ],
+    [
+     "Nota de Cell Press a EurekAlert (en anglès)",
+     "https://www.eurekalert.org/news-releases/1154428"
+    ],
+    [
+     "La medusa immortal, Museu d'Història Natural de Londres (en anglès)",
+     "https://nhm.ac.uk/discover/immortal-jellyfish-secret-to-cheating-death.html"
+    ],
+    [
+     "La medusa immortal, Institut de Ciències del Mar (en anglès)",
+     "https://icm.csic.es/en/news/immortal-jellyfish-tiny-creature-infinite-power"
+    ]
+   ],
+   "dibuix": "medusa"
+  },
+  {
+   "tema": "Defenses i infeccions",
+   "titol": "Un bacteri modificat lluita contra un altre als pulmons de porcs",
+   "entrada": "Investigadors de Barcelona proven una «medicina viva» contra una infecció difícil de tractar. Els animals tractats tenien menys bacteris, però un va morir i cal aclarir per què.",
+   "context": [
+    [
+     "Una ciutat enganxosa",
+     [
+      "Passa't la llengua per les dents abans de rentar-te-les. Aquella capa una mica rugosa està plena de bacteris. Els bacteris sovint no viuen sols: s'enganxen a una superfície, es multipliquen i fabriquen una mena de cola feta sobretot de sucres. D'aquesta comunitat enganxosa se'n diu biofilm.",
+      "N'hi ha a les pedres relliscoses d'un riu, a les canonades i a les dents. Viure així té avantatges: la cola els manté junts, evita que l'aigua se'ls emporti i els protegeix del que ve de fora. És com passar de dormir al ras a viure en una ciutat amb muralla. Raspallar-te les dents serveix, precisament, per trencar aquesta muralla cada dia."
+     ]
+    ],
+    [
+     "Per què costa tant eliminar-los",
+     [
+      "Quan un biofilm es forma dins del cos, és un problema. Els antibiòtics hi penetren malament i les cèl·lules de defensa no arriben als bacteris del fons. Els bacteris d'un biofilm poden ser fins a mil vegades més resistents que els que van sols.",
+      "Si, a més, porten gens de resistència, als metges els queden poques opcions. I encara que el tractament en mati molts, els que sobreviuen a sota poden tornar a créixer. Per això algunes infeccions desapareixen uns dies i després tornen."
+     ]
+    ],
+    [
+     "Quan una màquina t'ajuda a respirar",
+     [
+      "Hi ha malalts molt greus que no poden respirar sols. A l'hospital els posen un tub per la boca fins a la tràquea, connectat a un respirador. Els salva la vida, però el tub també és una superfície nova on els bacteris es poden enganxar.",
+      "En pocs dies s'hi pot formar un biofilm. Si els bacteris baixen als pulmons, causen una pneumònia. Un dels culpables habituals és Pseudomonas aeruginosa, responsable d'aproximadament una de cada quatre d'aquestes pneumònies."
+     ]
+    ]
+   ],
+   "pausa": "Els antibiòtics no travessen bé la capa enganxosa. Què enviaries tu per arribar fins als bacteris de dins?",
+   "noticia": [
+    [
+     "Un bacteri contra un altre",
+     [
+      "Equips del Centre de Regulació Genòmica i de l'Hospital Clínic-IDIBAPS han triat una solució curiosa: un altre bacteri. Es diu Mycoplasma pneumoniae, és molt petit i, en estat natural, pot causar infeccions als pulmons.",
+      "Primer li van treure la capacitat de fer mal. Després li van afegir gens amb instruccions per fabricar unes substàncies que dissolen els sucres de la cola i una altra que ataca Pseudomonas. És com el cavall de Troia: sembla un bacteri qualsevol, però a dins hi porta les eines per obrir la muralla."
+     ]
+    ],
+    [
+     "Com ho han provat",
+     [
+      "El mateix equip ja ho havia provat en ratolins. Però el pulmó d'un porc s'assembla molt més al nostre en la mida, l'estructura i la manera de defensar-se.",
+      "Van estudiar 21 porcs intubats i infectats amb Pseudomonas. Uns van rebre la medicina viva. D'altres, el bacteri sense les eines noves. I uns altres, només un líquid sense efecte, per poder comparar. En alguns animals el tractament es posava directament als pulmons amb un tub, i en d'altres el respiraven en forma de boirina."
+     ]
+    ],
+    [
+     "Què han trobat",
+     [
+      "Els porcs tractats tenien menys Pseudomonas als pulmons que els que no havien rebut res. És el resultat més clar.",
+      "També van mesurar el biofilm dels tubs. Quan el tractament es respirava, la capa feia 3,67 micròmetres de gruix. Quan es posava amb un tub, 6,08. Un micròmetre és la mil·lèsima part d'un mil·límetre."
+     ]
+    ],
+    [
+     "Un 40 % menys... que què?",
+     [
+      "De 6,08 a 3,67 hi ha gairebé un 40 % menys. Les notes de premsa destacaven aquesta xifra, i sembla que compari tractar amb no tractar. Però, si mires la taula de l'estudi, compara dues maneres de donar el mateix tractament.",
+      "I els porcs sense tractar? La seva capa feia 8,18 micròmetres, però variava molt d'un tub a l'altre. Per això no es pot descartar que la diferència amb els tractats sigui casualitat. Quan llegeixis un percentatge, pregunta sempre amb què es compara."
+     ]
+    ],
+    [
+     "Un porc va morir",
+     [
+      "Un dels animals que respiraven el tractament va morir, amb una reacció semblant a una al·lèrgia molt greu. Podria ser pel bacteri modificat o perquè va respirar la boirina massa estona. Els autors escriuen que això s'ha d'aclarir abans de provar-ho en persones.",
+      "A més, el teixit dels pulmons encara no havia millorat, potser perquè només havien passat 12 hores. El pas següent és provar-ho juntament amb antibiòtics."
+     ]
+    ]
+   ],
+   "importa": "Cada cop hi ha més bacteris resistents, i fan falta maneres noves de combatre'ls. Aquesta idea podria ajudar els antibiòtics a arribar on ara no arriben. Però un tractament ha de complir dues condicions, funcionar i ser segur, i aquí la segona encara està pendent.",
+   "prova": [
+    2
+   ],
+   "compte": "Només s'ha provat en animals, amb grups petits que no es van repartir a l'atzar. Un dels autors principals té accions d'una empresa que treballa amb aquests bacteris. La mort del porc surt a l'estudi, però no a les notes de premsa.",
+   "glossari": [
+    [
+     "Biofilm",
+     "Comunitat de bacteris enganxats a una superfície i coberts d'una capa que els protegeix."
+    ],
+    [
+     "Enginyeria genètica",
+     "Conjunt de tècniques per canviar els gens d'un ésser viu."
+    ],
+    [
+     "Resistència",
+     "Capacitat d'un bacteri de sobreviure a un tractament."
+    ]
+   ],
+   "preguntes": [
+    "Les notes de premsa no deien que un porc havia mort. Per què creus que és important explicar-ho?",
+    "Et deixaries tractar amb un bacteri modificat? Què voldries saber abans?"
+   ],
+   "fonts": [
+    [
+     "Estudi original, eBioMedicine (en anglès)",
+     "https://doi.org/10.1016/j.ebiom.2026.106537"
+    ],
+    [
+     "Una medicina viva redueix els biofilms, Clínic Barcelona",
+     "https://www.clinicbarcelona.org/ca/noticies/una-medicina-viva-redueix-en-model-porci-els-biofilms-resistents-als-farmacs-que-creixen-en-els-tubs-de-ventilacio"
+    ],
+    [
+     "Nota del Centre de Regulació Genòmica (en anglès)",
+     "https://www.crg.eu/en/news/living-medicine-tackles-drug-resistant-biofilms-growing-ventilation-tubes"
+    ],
+    [
+     "La primera «píndola viva», El·lipse, PRBB (en anglès)",
+     "https://ellipse.prbb.org/the-first-living-pill-to-treat-antibiotic-resistant-infections/"
+    ]
+   ],
+   "dibuix": "biofilm"
+  },
+  {
+   "tema": "El cos per dins",
+   "titol": "Un gel que calma les defenses ajuda a refer ossos de ratolí",
+   "entrada": "En lloc de posar-hi cèl·lules de fora, el gel convenç les del mateix cos perquè deixin de barallar-se i ajudin a reparar.",
+   "context": [
+    [
+     "Els ossos són vius",
+     [
+      "Quan veus un esquelet al laboratori, sembla fet de pedra. Però dins del teu cos els ossos són teixit viu, amb vasos sanguinis, nervis i cèl·lules que hi treballen cada dia.",
+      "Hi ha dues brigades. Els osteoclasts desfan os vell. Els osteoblasts en fabriquen de nou. Gràcies a aquest equilibri, els teus ossos es renoven i s'adapten a l'esforç que fas. És com una carretera que es repara tram a tram sense tancar-la mai del tot. A la teva edat, a més, guanya la brigada que construeix, i per això creixes."
+     ]
+    ],
+    [
+     "Com es cura una fractura",
+     [
+      "Quan et trenques un os, primer hi surt sang i es forma un coàgul. Hi arriben cèl·lules de defensa, que netegen la zona i demanen ajuda: és la inflamació. En un parell de setmanes es forma un pont tou, fet en part de cartílag. Després, els osteoblasts el converteixen en os dur, que s'anirà polint durant mesos o anys.",
+      "El guix no cura l'os. Només el manté quiet mentre el cos fa la feina."
+     ]
+    ],
+    [
+     "Quan el forat és massa gran",
+     [
+      "De vegades el cos no se'n surt. Passa quan falta un tros d'os massa gran, per exemple després d'un accident molt fort o d'una operació per treure un tumor.",
+      "Els cirurgians poden posar-hi os d'una altra part del cos, però això vol dir una altra ferida. Per això es busquen maneres d'ajudar l'os a créixer sol."
+     ]
+    ],
+    [
+     "Defenses que diuen prou",
+     [
+      "La inflamació és útil al principi, però si dura massa fa nosa. El cos té cèl·lules especialitzades a posar pau: les cèl·lules T reguladores. Van ser protagonistes del premi Nobel de Medicina del 2025.",
+      "Pensa en un partit amb molta tensió. Les altres cèl·lules de defensa són les jugadores, i les reguladores fan d'àrbitre: no ataquen ningú, però eviten que el joc acabi en baralla. Gràcies a elles, les defenses no ataquen el mateix cos. I s'ha vist que també ajuden els teixits a reparar-se."
+     ]
+    ]
+   ],
+   "pausa": "Podríem donar un medicament que calmés les defenses de tot el cos. Quin problema hi veus?",
+   "noticia": [
+    [
+     "Un missatge només per a la ferida",
+     [
+      "Un equip de la Universitat Harvard, als Estats Units, i de la KU Leuven, a Bèlgica, volia tenir més cèl·lules T reguladores, però només on calien.",
+      "Van preparar un gel de col·lagen, la proteïna que dona estructura a la pell i als ossos. Hi van posar una molècula que transforma cèl·lules T corrents en reguladores. Així no cal treure cèl·lules del pacient, fer-les créixer al laboratori i tornar-les a injectar."
+     ]
+    ],
+    [
+     "El truc és anar a poc a poc",
+     [
+      "Al laboratori van veure que la pressa no funciona. Si les cèl·lules rebien la molècula només dos dies, després se n'oblidaven i deixaven de ser reguladores. Amb sis dies, el canvi es mantenia.",
+      "El gel, doncs, l'havia de deixar anar a poc a poc. Ho van aconseguir afegint-hi partícules minúscules d'argila, que retenen la molècula. És com la diferència entre buidar una galleda d'aigua sobre una planta i posar-hi un degoteig. Amb l'argila, el gel va anar alliberant la molècula durant 15 dies."
+     ]
+    ],
+    [
+     "Què han trobat",
+     [
+      "Van provar-ho en ratolins amb un forat al crani massa gran per tancar-se sol. Al cap de set dies, amb la dosi més alta, les cèl·lules reguladores de la ferida havien passat d'un 5 % a un 17 % d'un grup de cèl·lules T, les anomenades CD4. A la sang no havien canviat, que és el que volien.",
+      "Quatre setmanes després, amb el gel d'argila, el forat havia passat d'uns 12 mil·límetres quadrats a uns 5. En 2 dels 5 animals s'havia tancat del tot. Amb el gel sense la molècula, l'os no es refeia. Aquesta comparació és important: demostra que el mèrit no és només del gel."
+     ]
+    ],
+    [
+     "Dos de cinc: és molt o és poc?",
+     [
+      "Depèn de com ho miris. Aquests forats no es tanquen mai sols, i per això dos ja són una bona notícia. Però cinc animals són molt pocs. En un grup tan petit, un sol ratolí que reaccioni diferent ja canvia el resultat.",
+      "Per això cal repetir la prova amb més animals. Els mateixos autors diuen que ara toca estudiar la dosi en animals més grans, i només després fer les primeres proves amb persones."
+     ]
+    ]
+   ],
+   "importa": "Fins ara, moltes idees per reparar ossos consistien a afegir peces: os, metall o cèl·lules. Aquesta canvia l'ambient de la ferida perquè el cos treballi millor. Si funciona en animals grans, podria servir per a fractures greus i, potser, per a altres teixits.",
+   "prova": [
+    1,
+    2
+   ],
+   "compte": "S'ha provat en cèl·lules i en ratolins, amb grups molt petits. L'os del crani d'un ratolí no aguanta pes, com sí que ho fa el d'una cama. Dos dels autors han demanat una patent del gel. No hi ha cap tractament disponible per a persones.",
+   "glossari": [
+    [
+     "Osteoblast",
+     "Cèl·lula que fabrica os nou."
+    ],
+    [
+     "Inflamació",
+     "Resposta de les defenses davant d'una ferida o una infecció, amb calor, envermelliment i inflor."
+    ],
+    [
+     "Cèl·lula T reguladora",
+     "Cèl·lula de defensa que frena les altres perquè no ataquin el mateix cos."
+    ]
+   ],
+   "preguntes": [
+    "Per què no es pot passar directament dels ratolins a les persones?",
+    "Si volguessis convèncer algú que el gel funciona, quin experiment faries ara?"
+   ],
+   "fonts": [
+    [
+     "Estudi original, Nature Biomedical Engineering (en anglès)",
+     "https://doi.org/10.1038/s41551-026-01817-1"
+    ],
+    [
+     "Resum fet pels autors, Centre de Supercomputació de Flandes (en anglès)",
+     "https://www.vscentrum.be/post/using-a-hydrogel-to-call-the-body-s-own-immune-cells-to-heal-bone"
+    ],
+    [
+     "Notícia d'Europa Press a Infobae (en castellà)",
+     "https://www.infobae.com/america/agencias/2026/11/23/un-estudio-aprovecha-la-capacidad-de-las-celulas-t-reguladoras-para-favorecer-la-regeneracion-de-hueso/"
+    ],
+    [
+     "Com es cura una fractura, StatPearls (en anglès)",
+     "https://www.ncbi.nlm.nih.gov/books/NBK551678/"
+    ],
+    [
+     "Premi Nobel de Medicina 2025 (en anglès)",
+     "https://www.nobelprize.org/prizes/medicine/2025/press-release/"
+    ]
+   ],
+   "dibuix": "os"
+  }
+ ]
+}

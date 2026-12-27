@@ -1,0 +1,48 @@
+{
+ "paraula": "Cèl·lula mare",
+ "d": [
+  [
+   "pal",
+   "cm 60 80 1;lin 94 80 122 80;cm 156 50 .85;cm 156 112 .85",
+   "Es pot dividir i fer còpies d'ella mateixa."
+  ],
+  [
+   "pal",
+   "cm 52 80 .95;lin 84 66 128 42;lin 86 80 128 80;lin 84 94 128 118;neu 160 36 .65;mus 172 80 .8;glo 164 126 .8",
+   "També pot donar lloc a cèl·lules amb un ofici concret."
+  ],
+  [
+   "pal",
+   "os 120 60 1.1;cm 90 122 .6;lin 114 122 136 122;glo 164 122 .7;glo 200 122 .7",
+   "Als teus ossos n'hi ha que fabriquen cèl·lules de la sang cada dia."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És una cèl·lula que encara no té un ofici. Té dues habilitats especials: es pot dividir moltes vegades i pot donar lloc a cèl·lules especialitzades."
+   ]
+  ],
+  [
+   "On n'hi ha",
+   [
+    "Les d'un embrió dels primers dies poden formar qualsevol tipus de cèl·lula del cos. En un adult també n'hi ha, però solen fer només uns quants tipus. Les del moll de l'os, per exemple, fabriquen les cèl·lules de la sang."
+   ]
+  ],
+  [
+   "Per a què serveixen",
+   [
+    "El trasplantament de moll de l'os fa dècades que es fa servir contra algunes malalties de la sang, com les leucèmies. També es pot agafar una cèl·lula adulta i fer-la tornar enrere al laboratori, per estudiar malalties. Compte, però: hi ha clíniques que venen tractaments amb cèl·lules mare que ningú no ha demostrat que funcionin."
+   ]
+  ]
+ ],
+ "v": [
+  "Cèl·lula mare",
+  "https://ca.wikipedia.org/wiki/C%C3%A8l%C2%B7lula_mare"
+ ],
+ "r": [
+  "Diferenciació cel·lular",
+  "Pòlip"
+ ]
+}

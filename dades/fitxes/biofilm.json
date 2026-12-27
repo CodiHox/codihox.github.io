@@ -1,0 +1,48 @@
+{
+ "paraula": "Biofilm",
+ "d": [
+  [
+   "pal",
+   "terra 120 124 1;bac 70 100 .7 r;bac 160 60 .7 r;lin 160 82 160 108",
+   "Uns quants bacteris arriben a una superfície i s'hi enganxen."
+  ],
+  [
+   "pal",
+   "terra 120 124 1;cola 120 90 1.05",
+   "Es multipliquen i fabriquen una capa enganxosa que els cobreix."
+  ],
+  [
+   "pal",
+   "terra 120 134 1;cola 120 104 .9;pin 52 30 .7;pin 190 30 .7;lin 68 44 86 62;lin 176 46 160 64",
+   "Els antibiòtics hi entren malament i els del fons sobreviuen."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És una comunitat de microbis enganxats a una superfície i coberts per una capa que fabriquen ells mateixos, feta sobretot de sucres, proteïnes i aigua. Hi poden conviure espècies diferents. Un cop format, alguns bacteris se'n deslliguen i van a colonitzar altres llocs."
+   ]
+  ],
+  [
+   "On n'hi ha",
+   [
+    "A les roques d'un riu, a les canonades, a les lents de contacte brutes o a les dents: la placa dental és un biofilm. No tots són dolents. N'hi ha que ajuden a netejar l'aigua a les depuradores."
+   ]
+  ],
+  [
+   "Per què preocupa als hospitals",
+   [
+    "Es poden formar en tubs, catèters o pròtesis. La capa frena els antibiòtics i les defenses, i les infeccions poden tornar un cop i un altre. De vegades l'única solució és canviar la peça. Per això es busquen maneres de dissoldre la capa, i no només de matar els bacteris."
+   ]
+  ]
+ ],
+ "v": [
+  "Biofilm",
+  "https://ca.wikipedia.org/wiki/Biofilm"
+ ],
+ "r": [
+  "Resistència",
+  "Enginyeria genètica"
+ ]
+}

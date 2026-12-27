@@ -1,0 +1,48 @@
+{
+ "paraula": "Correlació",
+ "d": [
+  [
+   "pal",
+   "punts 120 82 1.25",
+   "Cada punt és una persona. Quan una cosa puja, l'altra també."
+  ],
+  [
+   "pal",
+   "gel 58 36 .9;cremat 184 46 1;sol 120 122 .8;lin 98 108 74 88;lin 142 108 162 80",
+   "A l'estiu hi ha més gelats i més pells cremades. La causa de tot és el sol."
+  ],
+  [
+   "pal",
+   "mob 58 80 1;lin 88 66 138 66;lin 138 96 88 96;dorm 188 84 .55;int 113 32 .55",
+   "El mòbil treu la son, o qui no dorm agafa el mòbil?"
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "Dues coses estan correlacionades quan varien juntes: si una puja, l'altra acostuma a pujar, o a baixar. És una pista molt útil, però només és una pista."
+   ]
+  ],
+  [
+   "El parany",
+   [
+    "A l'estiu es venen més gelats i també hi ha més cremades solars. Els gelats cremen la pell? No. Hi ha una tercera cosa, el sol, que fa pujar totes dues. També pot passar que la causa vagi al revés del que sembla, o que tot sigui casualitat."
+   ]
+  ],
+  [
+   "Com es busca la causa",
+   [
+    "La millor manera és fer un experiment. Es fan dos grups a l'atzar, es canvia una sola cosa en un d'ells i es comparen. Quan no es pot fer, els científics reuneixen molts estudis diferents i miren si tots apunten cap al mateix lloc. Quan llegeixis «està relacionat amb», recorda que no vol dir «és causat per»."
+   ]
+  ]
+ ],
+ "v": [
+  "Correlació",
+  "https://ca.wikipedia.org/wiki/Correlaci%C3%B3"
+ ],
+ "r": [
+  "Assaig clínic",
+  "Jet lag social"
+ ]
+}

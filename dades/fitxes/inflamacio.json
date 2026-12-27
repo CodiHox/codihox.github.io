@@ -1,0 +1,48 @@
+{
+ "paraula": "Inflamació",
+ "d": [
+  [
+   "pal",
+   "ditv 126 94 1.05;bac 72 36 .45 x;bac 136 28 .45 x;lin 82 48 92 60",
+   "Una ferida obre la porta als microbis."
+  ],
+  [
+   "pal",
+   "ditv 126 104 .9;def 60 40 .7;def 110 34 .7;def 160 40 .7;lin 110 54 110 70",
+   "S'hi acosten cèl·lules de defensa. La zona s'escalfa i s'infla."
+  ],
+  [
+   "pal",
+   "dit 126 84 1.05;ok 100 36 .8",
+   "Quan la ferida està neta, la inflamació s'ha d'apagar."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És la resposta del cos quan hi ha una ferida o una infecció. La zona es posa vermella i calenta, s'infla i fa mal. Passa perquè els vasos sanguinis s'eixamplen i deixen sortir líquid i cèl·lules de defensa."
+   ]
+  ],
+  [
+   "Per què és bona",
+   [
+    "Encara que molesti, és el primer pas per curar-se. Les cèl·lules que hi arriben eliminen microbis, netegen les restes i criden les que han de reparar el teixit. Per això una ferida petita que es posa una mica vermella no és cap mal senyal."
+   ]
+  ],
+  [
+   "Quan fa nosa",
+   [
+    "S'ha d'apagar a temps. Si dura mesos o anys, pot fer malbé teixits sans, com passa en alguns tipus d'artritis. No és el mateix que una infecció: et pots torçar el turmell i tenir-lo ben inflamat sense que hi hagi cap microbi."
+   ]
+  ]
+ ],
+ "v": [
+  "Inflamació",
+  "https://ca.wikipedia.org/wiki/Inflamaci%C3%B3"
+ ],
+ "r": [
+  "Cèl·lula T reguladora",
+  "Osteoblast"
+ ]
+}

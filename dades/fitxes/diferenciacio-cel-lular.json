@@ -1,0 +1,48 @@
+{
+ "paraula": "Diferenciació cel·lular",
+ "d": [
+  [
+   "pal",
+   "llib 120 80 1.5",
+   "Gairebé totes les cèl·lules porten el mateix ADN, com un mateix receptari."
+  ],
+  [
+   "pal",
+   "cm 50 80 .95;lin 82 80 110 80;llib 170 80 1.1",
+   "Cadascuna en llegeix només algunes pàgines: activa uns gens i no uns altres."
+  ],
+  [
+   "pal",
+   "neu 62 48 .95;mus 178 48 .95;glo 72 116 1;obl 178 116 1.1",
+   "Per això una neurona, un múscul i un glòbul vermell són tan diferents."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És el procés pel qual una cèl·lula s'especialitza. Al principi, les cèl·lules d'un embrió s'assemblen molt. Després, unes es fan llargues per enviar senyals, i d'altres s'omplen de fibres per contraure's."
+   ]
+  ],
+  [
+   "Com passa",
+   [
+    "No es perden gens pel camí. El que canvia és quins estan activats. Les cèl·lules veïnes i les hormones envien senyals, i cada cèl·lula acaba llegint unes instruccions diferents del mateix ADN. És com si tots els músics d'una orquestra tinguessin la partitura completa, però cadascú toqués només la seva part."
+   ]
+  ],
+  [
+   "Té marxa enrere?",
+   [
+    "En el nostre cos, gairebé mai. Però el 2006 es va descobrir que, activant uns quants gens al laboratori, una cèl·lula de la pell pot tornar a un estat semblant al d'una cèl·lula mare. I alguns animals ho fan sols, com la medusa Turritopsis o les salamandres quan refan una pota."
+   ]
+  ]
+ ],
+ "v": [
+  "Diferenciació cel·lular",
+  "https://ca.wikipedia.org/wiki/Diferenciaci%C3%B3_cel%C2%B7lular"
+ ],
+ "r": [
+  "Cèl·lula mare",
+  "Osteoblast"
+ ]
+}
