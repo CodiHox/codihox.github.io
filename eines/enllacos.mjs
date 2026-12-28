@@ -1,7 +1,8 @@
 // Obre tots els enllaços en un navegador de debò, apunta els que funcionen i mira si algun estudi s'ha retirat.
 // Ús: node eines/enllacos.mjs AAAA-MM-DD        una edició i les seves fitxes
 //     node eines/enllacos.mjs --tots            tot el web
-//     node eines/enllacos.mjs --vist ADREÇA "què hi surt"   apunta un enllaç que has obert tu amb una altra eina
+//     node eines/enllacos.mjs --vist ADREÇA "què hi surt" [AAAA-MM-DD]   apunta un enllaç que has obert tu amb una altra eina
+//       Si l'eina t'ha donat una còpia desada, posa-hi la data de la còpia, no la d'avui. Sense data, no compta.
 // El registre és revisio/enllacos.json. comprova.mjs no deixa passar cap edició amb un enllaç que no hi sigui.
 import {execFile,execSync} from 'node:child_process';
 import {createRequire} from 'node:module';
@@ -11,9 +12,11 @@ import {edicions,fitxes,doi,avui,enllacosDe,registre,desaRegistre} from './lib.m
 const run=promisify(execFile),args=process.argv.slice(2),a=args[0],REG=registre(),dorm=ms=>new Promise(r=>setTimeout(r,ms));
 
 if(a==='--vist'){
- const [,u,t]=args,hi=edicions().some(d=>enllacosDe(d).some(x=>x.url===u));
+ const [,u,t,quan=avui()]=args,hi=edicions().some(d=>enllacosDe(d).some(x=>x.url===u));
  if(!hi||!t?.trim()){console.log(hi?'Falta dir què hi surt':'Aquesta adreça no és a cap edició');process.exit(2)}
- REG[u]={data:avui(),com:'vist',titol:t.trim()};desaRegistre(REG);console.log('Apuntat: '+u);process.exit(0)}
+ if(!/^\d{4}-\d\d-\d\d$/.test(quan)||quan>avui()){console.log('La data ha de ser AAAA-MM-DD i no pot ser futura');process.exit(2)}
+ if(REG[u]?.data>quan){console.log(`Ja s'havia vist més tard, el ${REG[u].data}. No canvia res.`);process.exit(0)}
+ REG[u]={data:quan,com:'vist',titol:t.trim()};desaRegistre(REG);console.log(`Apuntat, vist el ${quan}: ${u}`);process.exit(0)}
 
 const E=edicions().filter(d=>a==='--tots'||d.id===a);
 if(!E.length){console.log('Digues una edició (AAAA-MM-DD) o --tots');process.exit(2)}
@@ -42,6 +45,10 @@ const prova=async({url,titol})=>{
  if(m){const x=await fitxaNcbi(m[1]?'pubmed':'pmc',m[1]||m[2]);if(!x)return ['A MÀ','PubMed no contesta'];if(x.error||!x.title)return ['FALLA','aquest número no existeix a PubMed'];
   const D=doi({fonts:[[titol,url]]});if(D&&!doisDe(x).includes(D))return ['FALLA',`és un altre estudi: ${x.title}`];
   return ['BÉ',x.title]}
+ // Els llibres de l'NCBI, com StatPearls, també es comproven al servei de dades
+ const nbk=/^https:\/\/www\.ncbi\.nlm\.nih\.gov\/books\/(NBK\d+)\/?$/.exec(url)?.[1];
+ if(nbk){const q=await ncbi('esearch.fcgi?db=books&retmode=json&retmax=50&term='+nbk),ids=q?.esearchresult?.idlist;if(!ids)return ['A MÀ','l\'NCBI no contesta'];if(!ids.length)return ['FALLA','aquest llibre no existeix a l\'NCBI'];
+  const s=await ncbi(`esummary.fcgi?db=books&retmode=json&id=${ids.join(',')}`),x=Object.values(s?.result||{}).find(x=>x.rid===nbk);return x?.title?['BÉ',x.title]:['A MÀ','l\'NCBI no en diu el títol']}
  let r;for(let i=0;i<4;i++){if(i)await dorm(4000*i);r=await obre(url);
   if(/download is starting/i.test(r.error||'')){const c=await curl(url,'-r','0-1023');return (c.codi===200||c.codi===206)&&/pdf/i.test(c.tipus)&&c.text.startsWith('%PDF')?['BÉ','Document PDF']:['A MÀ','és un fitxer i no s\'ha pogut llegir']}
   if(r.codi&&r.codi!==429&&r.codi<500)break}
