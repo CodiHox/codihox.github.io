@@ -90,11 +90,11 @@ node eines/comprova.mjs AAAA-MM-DD       revisa les dades
 node eines/prova-web.mjs AAAA-MM-DD DIR  obre el web en mòbil i ordinador i en desa captures a DIR
 node eines/prova-web.mjs AAAA-MM-DD --public   el mateix, amb el web ja publicat
 node eines/enllacos.mjs AAAA-MM-DD       obre els enllaços i mira si algun estudi s'ha retirat (--tots, tot el web)
-node eines/enllacos.mjs --vist ADREÇA "què hi surt"   apunta un enllaç que has obert amb WebFetch
+node eines/enllacos.mjs --vist ADREÇA "què hi surt" [DATA]   apunta un enllaç que has obert amb WebFetch
 node eines/empaqueta.mjs SORTIDA AAAA-MM-DD   vista prèvia en un sol fitxer
 ```
 
-**Cap enllaç trencat.** `comprova.mjs` no deixa passar cap edició si algun enllaç, també els de les fitxes, no s'ha obert durant l'última setmana. Que un lloc bloquegi els programes no vol dir ni que funcioni ni que no: obre'l amb una altra eina i llegeix què hi surt. `--vist` només és per a pàgines que has vist de debò.
+**Cap enllaç trencat.** `comprova.mjs` no deixa passar cap edició si algun enllaç, també els de les fitxes, no s'ha obert durant l'última setmana. Que un lloc bloquegi els programes no vol dir ni que funcioni ni que no: obre'l amb una altra eina i llegeix què hi surt. `--vist` només és per a pàgines que has vist de debò. Si WebFetch diu «stored copy», és una còpia: apunta-la amb la data que diu (`retrieved_at`) i, si no en diu cap, no l'apuntis.
 
 `comprova.mjs` separa els **errors** (no es pot publicar), els **avisos** (mira-ho i decideix) i el que s'ha de dir al professor. Si dona un error, corregeix el text. No canviïs l'eina perquè passi.
 

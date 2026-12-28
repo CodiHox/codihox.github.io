@@ -5,7 +5,7 @@ Es prepara el diumenge al matí i es publica dilluns a les 2:00 (hora de Madrid)
 ## Diumenge: preparar
 
 0. **Revisa tots els enllaços del web**, també si hi ha pausa o ja hi ha una edició pendent: `node eines/enllacos.mjs --tots`.
-   - Els que demani obrir a mà, obre'ls amb WebFetch. Si surt la pàgina bona, apunta-ho amb `--vist`. Si la còpia que llegeixes és de fa més d'una setmana, no compta: busca una altra manera de veure-la.
+   - Els que demani obrir a mà, obre'ls amb WebFetch. Si surt la pàgina bona, apunta-ho amb `--vist`. Si WebFetch diu «stored copy», afegeix-hi la data de la còpia (`retrieved_at`). Una còpia sense data, o de fa més d'una setmana, no compta: prova el navegador integrat i, si no, canvia l'enllaç per una pàgina que sí que es pugui comprovar.
    - Els que no funcionin en una edició publicada, busca'ls substitut (la mateixa pàgina en una adreça nova o una font equivalent), ensenya'n la vista prèvia a en David i demana-li permís per canviar-los. No esperis la propera edició.
    - Si algun estudi s'ha retirat, avisa'l el primer.
    - Puja `revisio/enllacos.json` a `main`: no es veu al web.
