@@ -17,7 +17,7 @@ Web en català amb notícies científiques per a 3r d'ESO. GitHub Pages publica 
 | `dades/fitxes/paraula.json` | Una fitxa del glossari. Nom en minúscules, sense accents i amb guions | S'escriu un cop. No es toca més |
 | `dades/joc.json` | Paraules del joc i calendari | Tu afegeixes paraules al final. El calendari el fa `eines/joc.mjs` |
 | `dades/dibuixos.json` | Dibuixos i formes nous | Només s'hi afegeix |
-| `dades/sinapsi.json`, `logos/` | L'apartat Sinapsi: canals, pòdcasts, llibres i articles, amb els seus logos i portades | Només si el professor ho demana |
+| `dades/sinapsi.json`, `logos/` | L'apartat Sinapsi: canals, pòdcasts, llibres, articles i revistes, amb els seus logos i portades | Només si el professor ho demana |
 | `dades/index.json`, `dades/cerca.json` | Resum i cerca | **Mai a mà.** Els fa `eines/index.mjs` |
 | `revisio/AAAA-MM-DD.json` | Full de revisió de cada edició | S'escriu un cop |
 | `revisio/enllacos.json` | Quan es va obrir cada enllaç per última vegada i què hi sortia | **Mai a mà.** El fa `eines/enllacos.mjs` |
@@ -67,17 +67,17 @@ Una edició setmanal només toca `dades/` i `revisio/`. Els enllaços `#n-AAAA-M
 
 ## Sinapsi
 
-`dades/sinapsi.json` té quatre llistes. L'ordre és el que es veu al web.
+`dades/sinapsi.json` té cinc llistes. L'ordre és el que es veu al web.
 
 ```
 "creadors": {"nom","logo","dibuix","intro":[paràgrafs],"video":{"id","mini","titol","que","data","lloc":"youtube"|"3cat","web"},"boto","canal"}
-"podcasts", "llibres" i "articles": {"nom","logo","fitxa","intro":[paràgrafs],"enllacos":[["text del botó","https://..."]]}
+"podcasts", "llibres", "articles" i "revistes": {"nom","logo","fitxa","intro":[paràgrafs],"enllacos":[["text del botó","https://..."]]}
 ```
 
 - El vídeo no es carrega fins que l'alumne el toca. No hi posis res que connecti abans amb YouTube, 3Cat o un altre servei.
 - `mini` és la miniatura original del vídeo, desada a `logos/`. Sense `mini`, surt el dibuix.
 - Si un canal necessita més d'un botó, en lloc de `boto` i `canal` porta `enllacos`, com els pòdcasts.
-- A `articles`, la foto de cada persona ha de tenir llicència lliure (Wikimedia Commons, SINC) i es desa a `logos/`. `foto` porta `autor`, `web`, `llicencia` i `url` de la llicència, i surt al peu de la pàgina: és obligatori. Els enllaços van a la pàgina que recull els seus articles a cada mitjà.
+- A `articles`, la foto de cada persona ha de tenir llicència lliure (Wikimedia Commons, SINC) i es desa a `logos/`. `foto` porta `autor`, `web`, `llicencia` i `url` de la llicència, i surt a «El projecte»: les llicències hi obliguen. Els enllaços van a la pàgina que recull els seus articles a cada mitjà.
 - `logos/` és l'única excepció a la norma de no fer servir imatges d'internet, demanada pel professor: logos, portades, miniatures i retrats per identificar cada recomanació, desats aquí i mai enllaçats a fora.
 - Aquest apartat l'actualitza en David quan vol. No entra a la tasca del diumenge i `enllacos.mjs` no en revisa els enllaços: obre'ls a mà quan en canviïs cap.
 
