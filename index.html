@@ -87,7 +87,7 @@ p{margin:0 0 14px;max-width:66ch}a{color:var(--link)}a,button{touch-action:manip
 @media(max-width:620px){.fil{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 26px}.fil button{padding:6px 4px;font-size:15px;line-height:1.2}.fil input{grid-column:1/-1}}
 .ed{margin-bottom:44px}.ed>h2{font-size:22px;border-top:3px solid var(--ink);padding-top:10px;margin-bottom:18px}
 </style>
-<div id="p-noticies" hidden><section class="band"><div class="in"><h1 class="pt" tabindex="-1">Notícies</h1>
+<div id="p-noticies" hidden><section class="band"><div class="in"><h1 class="pt" tabindex="-1">Notícies</h1><p id="npa" style="margin:12px 0 0" hidden></p>
 <div class="fil"><button type="button" data-t="" aria-pressed="true">Totes</button><button type="button" data-t="Cèl·lula i genètica" aria-pressed="false">Cèl·lula i genètica</button><button type="button" data-t="El cos per dins" aria-pressed="false">El cos per dins</button><button type="button" data-t="Defenses i infeccions" aria-pressed="false">Defenses i infeccions</button><button type="button" data-t="Viure amb salut" aria-pressed="false">Viure amb salut</button><button type="button" data-t="Ciència amb lupa" aria-pressed="false">Ciència amb lupa</button><input id="cerca" type="search" placeholder="Cerca una notícia" aria-label="Cerca una notícia"></div>
 <div id="llista" aria-live="polite"></div></div></section></div>
 
@@ -152,7 +152,7 @@ dl{margin:0}dt{font-weight:700}dd{margin:0 0 12px}.q{margin:0;padding-left:22px}
 .da{background:var(--pal)}.da h2{font-size:clamp(26px,3.8vw,36px);margin-bottom:18px}.da ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:4px}.da p{margin:0}
 .da li a{display:block;height:100%;background:var(--bg);color:var(--ink);text-decoration:none;padding:18px 20px;line-height:1.4}.da li b{display:block;color:var(--link);font-size:15px}.da strong{display:block;font:700 21px/1.15 Gabarito,"Trebuchet MS",sans-serif;margin:4px 0 8px}.da li a:hover strong{text-decoration:underline}.da span{color:var(--soft)}.da .bt{margin-top:22px}
 .pag{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}#gll{margin:22px 0 0}.pag a,.pag span{display:inline-flex;align-items:center;justify-content:center;min-width:46px;min-height:46px;padding:4px 10px}.pag a{border:2px solid var(--ink);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:700}.pag span{min-width:0;padding:4px 2px}.pag a:hover,.pag a[aria-current]{background:var(--groc);color:#2a1446;border-color:#2a1446}
-@media(max-width:620px){.pag{gap:6px}.pag .pv{order:2;flex:1 1 40%}#dto .pag::after,#ato .pag::after{content:"";order:1;flex:0 0 100%}.pag a{min-width:44px;padding:4px 8px}#gll{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}}
+@media(max-width:620px){.pag{gap:6px}.pag .pv{order:2;flex:1 1 40%}#llista .pag::after,#dto .pag::after,#ato .pag::after{content:"";order:1;flex:0 0 100%}.pag a{min-width:44px;padding:4px 8px}#gll{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}}
 </style>
 <section class="band da"><div class="in"><h2>Últims debats</h2><div id="dar"></div></div></section></div>
 <div id="p-debats" hidden><section class="band" style="padding-bottom:28px"><div class="in"><a class="tor" href="#debat">El debat d'aquesta setmana</a><h1 class="pt" tabindex="-1">Debats anteriors</h1><p id="dpa" style="margin:12px 0 0"></p></div></section><section class="band da"><div class="in" id="dto"></div></section></div>
@@ -252,6 +252,6 @@ dl{margin:0}dt{font-weight:700}dd{margin:0 0 12px}.q{margin:0;padding-left:22px}
 <style>.fi{background:var(--rosa);padding-block:26px}.fi .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 28px}.fi p{margin:0}.fi a{color:inherit}@media(pointer:coarse){.fi a{display:inline-block;padding:10px 0}.fi .in{align-items:center}}</style>
 <footer class="band fi"><div class="in"><p><b>Codi Hox</b></p><p><a href="#sobre">El projecte</a></p></div></footer>
 
-<script type="module" src="web.js?v=e386d748"></script>
+<script type="module" src="web.js?v=48198da8"></script>
 </body>
 </html>

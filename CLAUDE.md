@@ -29,6 +29,7 @@ Web en català amb notícies científiques per a 3r d'ESO. GitHub Pages publica 
 Una edició setmanal només toca `dades/` i `revisio/`. Els enllaços `#n-AAAA-MM-DD-1`, `#debat-AAAA-MM-DD` i `#paraula-nom` surten del nom dels fitxers i de l'ordre de les notícies: no canviïs cap de les dues coses en una edició publicada.
 
 **Pàgines que surten soles.** El web les fa a partir de les dades. No cal fer res cada setmana. Els números són a `web.js`.
+- Notícies: 4 setmanes per pàgina (`#noticies`, `#noticies-2`...). A partir de 5 surten els números i el botó «Notícies anteriors». Els blocs i el cercador busquen a totes les setmanes, amb un màxim de 24 notícies per pàgina. Ho va demanar en David.
 - Debat: a la franja rosa hi ha els tres últims, a part del de la setmana. A partir de 5 debats en total surt el botó «Debats anteriors» (`#debats`), amb 12 per pàgina (`#debats-2`).
 - Jocs anteriors (`#jocs-anteriors`): els jocs de cada setmana passada, amb 12 setmanes per pàgina. Surten del calendari de `joc.json` i `jocs.json`, i s'obren amb `#joc-AAAA-MM-DD`, `#connexions-AAAA-MM-DD` i `#ordena-AAAA-MM-DD`. Per això **no s'esborra mai cap joc, cap paraula ni cap setmana del calendari**. La setmana del 21 de desembre de 2026 surt amb la data del 27, la de la primera edició: ho va demanar en David.
 - Glossari: fins a 50 paraules surt sencer. A partir de 51, una pàgina per lletra (`#glossari-c`). Només surten les lletres que tenen alguna paraula: no n'afegeixis cap per omplir-les.
