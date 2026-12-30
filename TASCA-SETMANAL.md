@@ -1,6 +1,6 @@
 # Tasca setmanal
 
-Es prepara divendres a la 1:00, perquè en David tingui el cap de setmana per revisar-la, i es publica dilluns a les 2:00 (hora de Madrid), només si l'ha acceptada. Si no, el web es queda amb l'edició anterior.
+Es prepara divendres a les 13:05, perquè en David tingui el cap de setmana per revisar-la, i es publica dilluns a les 2:00 (hora de Madrid), només si l'ha acceptada. Si no, el web es queda amb l'edició anterior.
 
 ## Divendres: preparar
 
@@ -57,7 +57,7 @@ Només es canvien si en David ho demana.
 
 ## Com es programa
 
-- Quan: cada divendres a la 1:00. Cron: `CRON_TZ=Europe/Madrid 0 1 * * 5`. Canvia sola entre l'hora d'estiu i la d'hivern.
+- Quan: cada divendres a les 13:05, just després que es renovi el límit setmanal de Claude. Cron: `CRON_TZ=Europe/Madrid 5 13 * * 5`. Canvia sola entre l'hora d'estiu i la d'hivern.
 - On: al projecte «Codi Hox (Web)», amb aquest repositori i una conversa nova cada setmana.
 - Text de la tasca:
 
