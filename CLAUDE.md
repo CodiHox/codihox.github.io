@@ -120,7 +120,7 @@ En David vol que aquests textos estiguin **sempre justificats, també al mòbil*
 
 ## Portada sense forats
 
-Ho va demanar en David: la primera notícia surt destacada i la resta omplen sempre tot l'ample, sense cap forat a la dreta. El web ho fa sol amb qualsevol nombre de notícies: a l'ordinador, amb sis, dues i tres; amb quatre, una fila de tres. A la tauleta van de dues en dues i, si en queda una de sola, ocupa tota la fila. Al mòbil, una sota l'altra. La regla és a `index.html` (`#port`) i `prova-web.mjs` avisa si es perd.
+Ho va demanar en David: **només una notícia en gran**, la primera, i la resta amb el dibuix de la mateixa mida, sense cap forat a la dreta. El web ho fa sol amb qualsevol nombre de notícies. A l'ordinador, amb sis, la gran ocupa dues columnes i dues files, amb dues notícies al costat i tres a sota; amb quatre, la gran a dalt i una fila de tres; amb cinc, la gran a dalt i quatre de petites amb el text al costat. A la tauleta van de dues en dues i, si en queda una de sola, ocupa tota la fila. Al mòbil, una sota l'altra. La regla és a `index.html` (`#port`) i `prova-web.mjs` avisa si hi ha forats o si els dibuixos no fan la mateixa mida.
 
 ## Full de revisió
 
