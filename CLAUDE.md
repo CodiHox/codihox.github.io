@@ -123,7 +123,7 @@ Mateix ordre que les notícies. Hi va cada xifra de la notícia, també les escr
 
 ## Jocs
 
-`#jocs` té tres capses, com Sinapsi, una per joc: `#joc` (Paraules de la setmana), `#connexions` i `#ordena`. A sobre hi ha la frase dels gens Hox amb el dibuix de la mosca i, a cada capsa, una línia que explica el joc. Dins de cada joc hi ha un menú per anar als altres dos. Ho va demanar en David: no ho treguis. Tots canvien sols cada dilluns.
+`#jocs` té tres capses, com Sinapsi, una per joc: `#joc` (Paraules de la setmana), `#connexions` i `#ordena`. A sobre hi ha la frase dels gens Hox amb el dibuix de la mosca (el mateix que surt a la portada, a la capsa «Jocs») i, a cada capsa, una línia que explica el joc. Dins de cada joc hi ha un menú per anar als altres dos. Ho va demanar en David: no ho treguis. Tots canvien sols cada dilluns.
 
 ### Connexions i Ordena el procés
 

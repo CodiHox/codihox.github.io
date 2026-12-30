@@ -16,7 +16,7 @@ const card=(n,big)=>`<a class="c${big?' big':''}" href="#${e(n.id)}">${pic(n)}<d
 $('data').textContent='Edició del '+E[0].data;
 $('port').innerHTML=N.filter(n=>n.ed===E[0].id).map((n,i)=>card(n,!i)).join('');
 const fo=f=>`<div class="fo"><b>Fonts</b><br>${f.map(x=>`<a href="${url(x[1])}" target="_blank" rel="noopener">${e(x[0])}</a>`).join('<br>')}</div>`,ps=t=>t.map(x=>`<p>${e(x)}</p>`).join('');
-$('duo').innerHTML=(E[0].mite?`<a href="#debat">${icona(E[0].mite)}<b>Cert o fals?</b><h2>«${e(E[0].mite.frase)}»</h2><span>Comprova-ho</span></a>`:'')+(E[0].dilema?`<a href="#debat"><b>El dilema</b><h2>${e(E[0].dilema.titol)}</h2><span>Pensa-hi i debat</span></a>`:'')+'<a href="#jocs"><b>Jocs</b><h2>Paraules, connexions i processos</h2><span>Juga als tres d\'aquesta setmana</span></a>';
+$('duo').innerHTML=(E[0].mite?`<a href="#debat">${icona(E[0].mite)}<b>Cert o fals?</b><h2>«${e(E[0].mite.frase)}»</h2><span>Comprova-ho</span></a>`:'')+(E[0].dilema?`<a href="#debat"><b>El dilema</b><h2>${e(E[0].dilema.titol)}</h2><span>Pensa-hi i debat</span></a>`:'')+'<a href="#jocs">'+document.querySelector('.mos').outerHTML.replace(/class="mos"/,'class="ico"').replace(/role="img" aria-label="[^"]*"/,'aria-hidden="true"')+'<b>Jocs</b><h2>Paraules, connexions i processos</h2><span>Juga als tres d\'aquesta setmana</span></a>';
 // Debats: a la pàgina del debat hi ha els tres últims. Quan n'hi ha més, surt l'enllaç a la llista sencera, que va per pàgines de 12.
 const PER=12,Q=E.filter(x=>x.mite||x.dilema);
 const ldeb=o=>`<ul>${o.map(x=>`<li><a href="#debat-${e(x.id)}"><b>${e(x.data)}</b>${x.dilema?`<strong>${e(x.dilema.titol)}</strong>`:''}${x.mite?`<span>Cert o fals? «${e(x.mite.frase)}»</span>`:''}</a></li>`).join('')}</ul>`;
