@@ -52,7 +52,7 @@ for(const d of [...E].reverse()){const nova=d.id===ID,q=nova?err:av;
  if(!existsSync(L.cami(`dades/edicions/${d.id}.json`)))err(d.id,'el nom del fitxer i la data (id) no coincideixen');
  if(d.data!==L.dataText(d.id))err(d.id,`la data escrita hauria de ser «${L.dataText(d.id)}»`);
  if(nova){if(L.dilluns(d.id)!==d.id)err(d.id,'la data ha de ser un dilluns');if(E[0].id!==d.id)err(d.id,'no és l\'edició més recent');if(!d.mite)err(d.id,'falta el mite');if(!d.dilema)err(d.id,'falta el dilema');
-  entre(d.id,'notícies',d.noticies.length,1,4);if(d.noticies.length<4)mirar.push(`Només hi ha ${d.noticies.length} notícies.`);if(new Set(d.noticies.map(n=>n.tema)).size<d.noticies.length)av(d.id,'hi ha dues notícies del mateix bloc')}
+  entre(d.id,'notícies',d.noticies.length,1,6);if(d.noticies.length<4)mirar.push(`Només hi ha ${d.noticies.length} notícies.`);if(new Set(d.noticies.map(n=>n.tema)).size<d.noticies.length)av(d.id,'hi ha dues notícies del mateix bloc')}
  if(d.mite){const o=`${d.id} mite`,m=d.mite;camps(o,m,['frase','cert','text','fonts']);net(o,[m.frase,m.text]);if(typeof m.cert!=='boolean')err(o,'«cert» ha de ser true o false');if(!llista(m.text,txt))err(o,'el text ha de ser una llista de paràgrafs');fonts(o,m.fonts,nova?2:1);repe('mite',m.frase,o)}
  if(d.dilema){const o=`${d.id} dilema`,m=d.dilema;camps(o,m,['titol','text','favor','contra','preguntes','fonts']);net(o,{...m,fonts:[]});for(const k of ['text','favor','contra','preguntes'])if(!llista(m[k],txt))err(o,`«${k}» ha de ser una llista de textos`);else if(k!=='text')entre(o,k,m[k].length,2,4,q);fonts(o,m.fonts,nova?2:1);repe('dilema',m.titol,o)}
  d.noticies.forEach((n,i)=>{const o=`${d.id} notícia ${i+1}`;
