@@ -21,6 +21,7 @@ Web en català amb notícies científiques per a 3r d'ESO. GitHub Pages publica 
 | `revisio/AAAA-MM-DD.json` | Full de revisió de cada edició | S'escriu un cop |
 | `revisio/enllacos.json` | Quan es va obrir cada enllaç per última vegada i què hi sortia | **Mai a mà.** El fa `eines/enllacos.mjs` |
 | `configuracio.json` | Adreça del web, tipus de publicació i pauses | Només si el professor ho demana |
+| `icona.svg`, `icona.png`, `icona-mobil.png` | El logo de la pestanya del navegador i de la pantalla d'inici del mòbil | Només si el professor ho demana |
 | `index.html`, `web.js`, `dibuixos.js`, `eines/` | El disseny i el codi | Només si el professor ho demana |
 
 Una edició setmanal només toca `dades/` i `revisio/`. Els enllaços `#n-AAAA-MM-DD-1`, `#debat-AAAA-MM-DD` i `#paraula-nom` surten del nom dels fitxers i de l'ordre de les notícies: no canviïs cap de les dues coses en una edició publicada.
