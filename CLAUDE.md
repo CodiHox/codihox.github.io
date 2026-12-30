@@ -127,7 +127,7 @@ Mateix ordre que les notícies. Hi va cada xifra de la notícia, també les escr
 
 ### Connexions i Ordena el procés
 
-A `dades/jocs.json`. A cada edició **s'afegeixen un Connexions i un «Ordena el procés»**, al final de cada llista, perquè no s'acabin mai. Si cap notícia explica un procés amb passos clars, fes-ne un del temari de 3r d'ESO. No repeteixis cap procés ni cap Connexions: els que hi ha surten amb `estat.mjs`. La reserva cobreix les setmanes sense edició i, si s'esgota, el web torna a posar el joc que fa més temps que no surt.
+A `dades/jocs.json`. A cada edició **s'afegeixen un Connexions i un «Ordena el procés»**, al final de cada llista, perquè no s'acabin mai. Si cap notícia explica un procés amb passos clars, fes-ne un del temari d'institut. No repeteixis cap procés ni cap Connexions: els que hi ha surten amb `estat.mjs`. La reserva cobreix les setmanes sense edició i, si s'esgota, el web torna a posar el joc que fa més temps que no surt.
 
 ```
 "connexions": {"id":"nom-curt","ed":"AAAA-MM-DD","grups":[["nom del grup",["paraula", x4],"explicació"], x4],"mes":["text","#adreça-interna"]}
@@ -136,7 +136,7 @@ A `dades/jocs.json`. A cada edició **s'afegeixen un Connexions i un «Ordena el
 
 - `ed`: la data de l'edició d'on surten. Es juguen la setmana següent, quan ja s'ha llegit la notícia. Sense `ed`, el joc va a la reserva i surt quan toca. `mes` és opcional.
 - **Només hi pot haver una solució.** A Connexions, mira les 16 paraules una per una: hi pot haver trampes (una paraula que sembla d'un altre grup), però mai dues maneres de fer els quatre grups. A «Ordena», cap pas pot anar en dos llocs ni passar alhora que un altre.
-- Paraules que un alumne de 3r conegui o que hagin sortit a les notícies. Màxim dues paraules d'11 lletres per casella, i cada pas, 80 lletres. El nom del grup i l'explicació no surten fins que s'encerta o s'acaba.
+- **Sempre de nivell d'institut**, també les paraules de la setmana: ho va demanar en David. Res que només s'estudiï a la universitat ni res massa infantil. Qui hi juga fa 3r d'ESO: a cada joc, la majoria de paraules han de ser del seu temari o haver sortit a les notícies, i les més difícils s'expliquen al final. Màxim dues paraules d'11 lletres per casella, i cada pas, 80 lletres. El nom del grup i l'explicació no surten fins que s'encerta o s'acaba.
 - La vista prèvia porta un selector, que els alumnes no veuen, per repassar tots els jocs i veure'n la solució.
 - No canviïs mai un joc de la setmana en curs ni el calendari a mà.
 
