@@ -81,6 +81,13 @@ Una edició setmanal només toca `dades/` i `revisio/`. Els enllaços `#n-AAAA-M
 - `logos/` és l'única excepció a la norma de no fer servir imatges d'internet, demanada pel professor: logos, portades, miniatures i retrats per identificar cada recomanació, desats aquí i mai enllaçats a fora.
 - Aquest apartat l'actualitza en David quan vol. No entra a la tasca setmanal i `enllacos.mjs` no en revisa els enllaços: obre'ls a mà quan en canviïs cap.
 
+## Textos justificats
+
+En David vol que aquests textos estiguin **sempre justificats, també al mòbil**: el títol i el resum de les targetes de notícies (portada i «Notícies»), tots els textos d'«El projecte» i les regles del joc. La regla és al principi d'`index.html`, `prova-web.mjs` avisa si es perd, i les edicions noves la segueixen soles. Si afegeixes un text en un d'aquests tres llocs, comprova que també hi entri.
+
+- `sil()`, a `web.js`, marca on es pot partir cada paraula perquè no quedin forats entre paraules. Ho fa en obrir el web: no posis guions a les dades. Els títols no es parteixen.
+- Sinapsi, les notícies obertes, el debat i el glossari van justificats a l'ordinador i sense justificar al mòbil dret. No ho canviïs si no ho demana.
+
 ## Full de revisió
 
 ```

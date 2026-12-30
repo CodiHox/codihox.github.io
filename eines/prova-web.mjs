@@ -30,10 +30,11 @@ for(const [nom,o] of [['mobil',{viewport:{width:390,height:844},isMobile:true,ha
   await p.goto('about:blank');await p.goto(U+on);
   await p.waitForFunction(()=>!document.querySelector('main').hasAttribute('aria-busy'),null,{timeout:15000}).catch(()=>P.push(`${nom} ${on}: no acaba de carregar`));
   const vol=h.startsWith('n-')?'p-noticia':h.startsWith('debat-')?'p-debat':h.startsWith('paraula-')?'p-paraula':'p-'+h;
-  const s=await p.evaluate(()=>({v:[...document.querySelectorAll('main>[id^=p-]')].filter(x=>!x.hidden).map(x=>x.id).join(),ample:document.documentElement.scrollWidth-innerWidth,brut:/undefined|\[object|NaN/.test(document.querySelector('main').innerText),buits:[...document.querySelectorAll('.dib svg')].filter(x=>x.children.length<2).length}));
+  const s=await p.evaluate(()=>({v:[...document.querySelectorAll('main>[id^=p-]')].filter(x=>!x.hidden).map(x=>x.id).join(),ample:document.documentElement.scrollWidth-innerWidth,brut:/undefined|\[object|NaN/.test(document.querySelector('main').innerText),tort:[...document.querySelectorAll('.c h3,.c p,#p-sobre p,#p-sobre li,#p-sobre .blo span,.reg p,.reg li')].filter(x=>{const c=getComputedStyle(x);return c.textAlign!=='justify'||c.display==='inline'}).length,buits:[...document.querySelectorAll('.dib svg')].filter(x=>x.children.length<2).length}));
   if(s.v!==vol)P.push(`${nom} ${on}: s'obre ${s.v||'res'} en lloc de ${vol}`);
   if(s.ample>1)P.push(`${nom} ${on}: la pàgina surt ${s.ample} píxels per la dreta`);
   if(s.brut)P.push(`${nom} ${on}: hi ha text que no toca (undefined)`);
+  if(s.tort)P.push(`${nom} ${on}: hi ha ${s.tort} textos sense justificar (targetes, «El projecte» o regles del joc)`);
   if(s.buits)P.push(`${nom} ${on}: hi ha dibuixos buits`);
   if(fotos&&(!ed||h==='inici'||h.includes(ed)||h.startsWith('paraula-')))await p.screenshot({path:join(fotos,`${nom}-${h}.jpg`),type:'jpeg',quality:70,fullPage:true})}
  // El joc: s'escriu una paraula i la cerca troba text de dins d'una notícia
