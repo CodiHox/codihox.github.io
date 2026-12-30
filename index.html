@@ -144,9 +144,12 @@ dl{margin:0}dt{font-weight:700}dd{margin:0 0 12px}.q{margin:0;padding-left:22px}
 <div id="p-debat" hidden><section class="band" style="padding-bottom:28px"><div class="in"><h1 class="pt" tabindex="-1">Debat</h1><p style="margin:12px 0 0">Cada setmana, un mite per comprovar i un dilema sense resposta única.</p></div></section><div id="deb"></div>
 <style>
 .da{background:var(--pal)}.da h2{font-size:clamp(26px,3.8vw,36px);margin-bottom:18px}.da ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:4px}.da p{margin:0}
-.da li a{display:block;height:100%;background:var(--bg);color:var(--ink);text-decoration:none;padding:18px 20px;line-height:1.4}.da li b{display:block;color:var(--link);font-size:15px}.da strong{display:block;font:700 21px/1.15 Gabarito,"Trebuchet MS",sans-serif;margin:4px 0 8px}.da li a:hover strong{text-decoration:underline}.da span{color:var(--soft)}
+.da li a{display:block;height:100%;background:var(--bg);color:var(--ink);text-decoration:none;padding:18px 20px;line-height:1.4}.da li b{display:block;color:var(--link);font-size:15px}.da strong{display:block;font:700 21px/1.15 Gabarito,"Trebuchet MS",sans-serif;margin:4px 0 8px}.da li a:hover strong{text-decoration:underline}.da span{color:var(--soft)}.da .bt{margin-top:22px}
+.pag{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}#gll{margin:22px 0 0}.pag a,.pag span{display:inline-flex;align-items:center;justify-content:center;min-width:46px;min-height:46px;padding:4px 10px}.pag a{border:2px solid var(--ink);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:700}.pag span{min-width:0;padding:4px 2px}.pag a:hover,.pag a[aria-current]{background:var(--groc);color:#2a1446;border-color:#2a1446}
+@media(max-width:620px){.pag{gap:6px}.pag .pv{order:2;flex:1 1 40%}#dto .pag::after{content:"";order:1;flex:0 0 100%}.pag a{min-width:44px;padding:4px 8px}#gll{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}}
 </style>
 <section class="band da"><div class="in"><h2>Altres debats</h2><div id="dar"></div></div></section></div>
+<div id="p-debats" hidden><section class="band" style="padding-bottom:28px"><div class="in"><a class="tor" href="#debat">El debat d'aquesta setmana</a><h1 class="pt" tabindex="-1">Debats anteriors</h1><p id="dpa" style="margin:12px 0 0"></p></div></section><section class="band da"><div class="in" id="dto"></div></section></div>
 
 <style>
 /* --ca és el costat de cada casella: tan gran com es pugui sense que el teclat surti de la pantalla. --n són les lletres de la paraula. */
@@ -177,7 +180,7 @@ dl{margin:0}dt{font-weight:700}dd{margin:0 0 12px}.q{margin:0;padding-left:22px}
 <ul><li><span class="ca r2">G</span>La lletra hi és i està ben col·locada.</li><li><span class="ca r1">E</span>La lletra hi és, però en un altre lloc.</li><li><span class="ca r0">N</span>La lletra no hi és, o ja no n'hi ha més.</li></ul>
 <p>Escriu sense accents. El joc no comprova si la paraula existeix, així que pots fer proves amb les lletres que vulguis.</p></div></div></div></section></div>
 
-<div id="p-glossari" hidden><section class="band"><div class="in"><h1 class="pt" tabindex="-1">Glossari</h1><p style="margin-top:12px">Les paraules clau de totes les notícies, per ordre alfabètic. Toca'n una per veure'n els dibuixos i una explicació més llarga.</p><dl id="gl"></dl></div></section></div>
+<div id="p-glossari" hidden><section class="band"><div class="in"><h1 class="pt" tabindex="-1" id="glt">Glossari</h1><p style="margin-top:12px" id="gli"></p><nav class="pag" id="gll" aria-label="Lletres del glossari" hidden></nav><dl id="gl"></dl></div></section></div>
 
 <style>
 .blo{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 24px;margin-top:20px}.blo a{grid-column:span 2;color:inherit;text-decoration:none}.blo a:nth-child(n+4){grid-column:span 3}.blo svg{display:block;width:100%;height:auto;aspect-ratio:16/7}.blo b{display:block;font:700 23px/1.1 Gabarito,"Trebuchet MS",sans-serif;margin:12px 0 6px}.blo a:hover b{text-decoration:underline}.blo span{line-height:1.5}
@@ -206,6 +209,6 @@ dl{margin:0}dt{font-weight:700}dd{margin:0 0 12px}.q{margin:0;padding-left:22px}
 <style>.fi{background:var(--rosa);padding-block:26px}.fi .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 28px}.fi p{margin:0}.fi a{color:inherit}@media(pointer:coarse){.fi a{display:inline-block;padding:10px 0}.fi .in{align-items:center}}</style>
 <footer class="band fi"><div class="in"><p><b>Codi Hox</b></p><p><a href="#sobre">El projecte</a></p></div></footer>
 
-<script type="module" src="web.js?v=30563d55"></script>
+<script type="module" src="web.js?v=5fadb611"></script>
 </body>
 </html>

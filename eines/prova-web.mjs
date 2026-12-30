@@ -15,7 +15,7 @@ const T={'.html':'text/html','.js':'text/javascript','.json':'application/json'}
 const srv=createServer((q,r)=>{try{const p=normalize(decodeURIComponent(q.url.split('?')[0]));const b=readFileSync(join(ARREL,p==='/'?'index.html':p));r.writeHead(200,{'content-type':T[extname(p)||'.html']||'application/octet-stream'});r.end(b)}catch{r.writeHead(404);r.end()}});
 await new Promise(r=>srv.listen(0,'127.0.0.1',r));
 const U=PUB?llegeix('configuracio.json').adreca:`http://127.0.0.1:${srv.address().port}/`,I=llegeix('dades/index.json'),P=[];
-const rutes=['inici','noticies','debat','sinapsi','canals','podcasts','llibres','articles','joc','glossari','sobre'];
+const rutes=['inici','noticies','debat','debats','sinapsi','canals','podcasts','llibres','articles','joc','glossari','sobre'];
 I.edicions.forEach((d,i)=>{if(ed&&d.id!==ed&&i%10)return;rutes.push('debat-'+d.id,...d.noticies.map((_,j)=>`n-${d.id}-${j+1}`))});
 const seves=ed&&new Set(I.edicions.find(d=>d.id===ed)?.noticies.flatMap(n=>n.glossari.map(g=>g[0])));
 I.fitxes.forEach((w,i)=>{if(!ed||seves.has(w)||!(i%10))rutes.push('paraula-'+slug(w))});
@@ -29,8 +29,10 @@ for(const [nom,o] of [['mobil',{viewport:{width:390,height:844},isMobile:true,ha
  for(const h of rutes){on='#'+h;
   await p.goto('about:blank');await p.goto(U+on);
   await p.waitForFunction(()=>!document.querySelector('main').hasAttribute('aria-busy'),null,{timeout:15000}).catch(()=>P.push(`${nom} ${on}: no acaba de carregar`));
-  const vol=h.startsWith('n-')?'p-noticia':h.startsWith('debat-')?'p-debat':h.startsWith('paraula-')?'p-paraula':'p-'+h;
+  const vol=h.startsWith('n-')?'p-noticia':h.startsWith('debat-')?'p-debat':h.startsWith('paraula-')?'p-paraula':/^(debats|glossari)-/.test(h)?'p-'+h.split('-')[0]:'p-'+h;
   const s=await p.evaluate(()=>({v:[...document.querySelectorAll('main>[id^=p-]')].filter(x=>!x.hidden).map(x=>x.id).join(),ample:document.documentElement.scrollWidth-innerWidth,brut:/undefined|\[object|NaN/.test(document.querySelector('main').innerText),buits:[...document.querySelectorAll('.dib svg')].filter(x=>x.children.length<2).length}));
+  // Les pàgines de debats i les lletres del glossari surten soles quan n'hi ha prou: se segueixen els seus enllaços
+  if(/^(debats|glossari)/.test(h))for(const x of await p.$$eval('.pag a',a=>a.map(x=>x.hash.slice(1))))if(!rutes.includes(x))rutes.push(x);
   if(s.v!==vol)P.push(`${nom} ${on}: s'obre ${s.v||'res'} en lloc de ${vol}`);
   if(s.ample>1)P.push(`${nom} ${on}: la pàgina surt ${s.ample} píxels per la dreta`);
   if(s.brut)P.push(`${nom} ${on}: hi ha text que no toca (undefined)`);

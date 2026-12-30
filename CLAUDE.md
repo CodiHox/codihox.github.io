@@ -27,6 +27,10 @@ Web en català amb notícies científiques per a 3r d'ESO. GitHub Pages publica 
 
 Una edició setmanal només toca `dades/` i `revisio/`. Els enllaços `#n-AAAA-MM-DD-1`, `#debat-AAAA-MM-DD` i `#paraula-nom` surten del nom dels fitxers i de l'ordre de les notícies: no canviïs cap de les dues coses en una edició publicada.
 
+**Pàgines que surten soles.** El web les fa a partir de les dades. No cal fer res cada setmana. Els números són a `web.js`.
+- Debat: a la franja rosa hi ha els tres últims. Si n'hi ha més, surt l'enllaç «Altres debats anteriors» (`#debats`), amb 12 per pàgina (`#debats-2`).
+- Glossari: fins a 100 paraules surt sencer. A partir de 101, una pàgina per lletra (`#glossari-c`).
+
 ## Edició
 
 ```
