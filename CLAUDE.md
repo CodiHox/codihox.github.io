@@ -17,6 +17,7 @@ Web en català amb notícies científiques per a 3r d'ESO. GitHub Pages publica 
 | `dades/fitxes/paraula.json` | Una fitxa del glossari. Nom en minúscules, sense accents i amb guions | S'escriu un cop. No es toca més |
 | `dades/joc.json` | Paraules del joc i calendari | Tu afegeixes paraules al final. El calendari el fa `eines/joc.mjs` |
 | `dades/dibuixos.json` | Dibuixos i formes nous | Només s'hi afegeix |
+| `dades/sinapsi.json`, `logos/` | L'apartat Sinapsi: canals, pòdcasts i llibres, amb els seus logos i portades | Només si el professor ho demana |
 | `dades/index.json`, `dades/cerca.json` | Resum i cerca | **Mai a mà.** Els fa `eines/index.mjs` |
 | `revisio/AAAA-MM-DD.json` | Full de revisió de cada edició | S'escriu un cop |
 | `revisio/enllacos.json` | Quan es va obrir cada enllaç per última vegada i què hi sortia | **Mai a mà.** El fa `eines/enllacos.mjs` |
@@ -63,6 +64,19 @@ Una edició setmanal només toca `dades/` i `revisio/`. Els enllaços `#n-AAAA-M
 - Colors (opció): `v` lila, `r` rosa, `g` groc, `d` fosc, `t` verd, `x` gris, `w` blanc, `m` vermell, `l` lila clar.
 - Especials: `lin x y x2 y2` (fletxa), `txt x y mida text` (blanc) i `txtd` (fosc), `caix x y text 0|1`. El text no pot portar `;`.
 - Forma nova: `dades/dibuixos.json`, `"formes":{"nom":"<path .../>"}`, dibuixada al voltant del punt 0,0. Dibuix nou de notícia: `"noticies":{"nom":["#color de fons","<g>...</g>"]}`, en 320 x 180. Només formes SVG bàsiques, amb els colors del web.
+
+## Sinapsi
+
+`dades/sinapsi.json` té tres llistes. L'ordre és el que es veu al web.
+
+```
+"creadors": {"nom","logo","dibuix","intro":[paràgrafs],"video":{"id","titol","que","data","lloc":"youtube"|"3cat","web"},"boto","canal"}
+"podcasts" i "llibres": {"nom","logo","fitxa","intro":[paràgrafs],"enllacos":[["text del botó","https://..."]]}
+```
+
+- El vídeo no es carrega fins que l'alumne el toca. No hi posis res que connecti abans amb YouTube, 3Cat o un altre servei.
+- `logos/` és l'única excepció a la norma de no fer servir imatges d'internet, demanada pel professor: logos i portades per identificar cada recomanació, desats aquí i mai enllaçats a fora.
+- `enllacos.mjs` no revisa aquests enllaços: obre'ls a mà quan en canviïs cap.
 
 ## Full de revisió
 
