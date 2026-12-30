@@ -4,12 +4,15 @@ const $=i=>document.getElementById(i),url=u=>/^https:\/\//.test(u)?e(u):'#';
 const DINS=$('tot')&&JSON.parse($('tot').textContent),memo=new Map;
 const carrega=p=>{if(!memo.has(p)){const r=DINS?(DINS[p]?Promise.resolve(DINS[p]):Promise.reject(Error('Falta '+p))):fetch('dades/'+p,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(p+' '+r.status);return r.json()});memo.set(p,r);r.catch(()=>memo.delete(p))}return memo.get(p)};
 const avaria=()=>{for(const x of document.querySelectorAll('main>[id^=p-]'))x.hidden=x.id!=='p-error';document.querySelector('main').removeAttribute('aria-busy')};
+// Talls de síl·laba invisibles: els textos justificats al mòbil queden sense forats, perquè els navegadors no saben partir paraules en català
+const VO='aeiouàèéíïòóúü',sil=t=>t.replace(/[a-zà-ü]{7,}/gi,w=>w.replace(RegExp(`(?<=[${VO}])([^${VO}]+)(?=[${VO}])`,'gi'),(c,_,i)=>{const n=/(ll|ny|[pbcgf][lr]|[td]r)$/i.test(c)?2:1,k=c.length-n,p=i+k;return p<2||w.length-p<3||/^(des|sub|trans|in|ex)$/i.test(w.slice(0,p+n))?c:c.slice(0,k)+'\u00ad'+c.slice(k)}));
+for(const x of document.querySelectorAll('#p-sobre p,#p-sobre li,#p-sobre .blo span,.reg p,.reg li'))for(const n of x.childNodes)if(n.nodeType===3)n.data=sil(n.data);
 const inicia=async()=>{
 const [I,extra,M]=await Promise.all([carrega('index.json'),carrega('dibuixos.json'),carrega('sinapsi.json').catch(()=>({creadors:[],podcasts:[],llibres:[],articles:[]}))]);afegeix(extra);
 const E=I.edicions,P=['Ordinador','Cèl·lules','Animals','Persones'];
 const N=E.flatMap(d=>d.noticies.map((n,i)=>({...n,id:'n-'+d.id+'-'+(i+1),data:d.data,ed:d.id})));
 const sec=a=>a.map(x=>`<h3>${e(x[0])}</h3>${x[1].map(t=>`<p>${e(t)}</p>`).join('')}`).join('');
-const card=(n,big)=>`<a class="c${big?' big':''}" href="#${e(n.id)}">${pic(n)}<div><b>${e(n.tema)}, ${n.mins} min</b><h3>${e(n.titol)}</h3><p>${e(n.entrada)}</p></div></a>`;
+const card=(n,big)=>`<a class="c${big?' big':''}" href="#${e(n.id)}">${pic(n)}<div><b>${e(n.tema)}, ${n.mins} min</b><h3>${e(n.titol)}</h3><p>${sil(e(n.entrada))}</p></div></a>`;
 $('data').textContent='Edició del '+E[0].data;
 $('port').innerHTML=N.filter(n=>n.ed===E[0].id).map((n,i)=>card(n,!i)).join('');
 const fo=f=>`<div class="fo"><b>Fonts</b><br>${f.map(x=>`<a href="${url(x[1])}" target="_blank" rel="noopener">${e(x[0])}</a>`).join('<br>')}</div>`,ps=t=>t.map(x=>`<p>${e(x)}</p>`).join('');
