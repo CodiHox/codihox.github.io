@@ -130,7 +130,8 @@ const JX=L.llegeix('dades/jocs.json');
  const ara=L.dilluns(L.avui());for(const [k,s] of Object.entries(JX.setmanes))if(L.dilluns(k)!==k||s.length!==2||!TIPUS.every((t,i)=>JX[t].some(j=>j.id===s[i])))err('jocs',`la setmana ${k} no és correcta`);
  let n=0;for(let k=ara;JX.setmanes[k];k=L.mes(k,7))n++;if(n<8)(ID?err:av)('jocs',`només estan planificats per a ${n} setmanes. Executa eines/joc.mjs`);
  if(ID&&!igual(planificaJocs(JX,ID>ara?ID:ara),JX))err('jocs','el repartiment no està al dia. Executa eines/joc.mjs');
- if(ID){const nous=TIPUS.flatMap(t=>JX[t].filter(j=>j.ed===ID).map(j=>t==='ordena'?`Ordena el procés «${j.titol}»`:`Connexions: ${j.grups.map(g=>g[0]).join(' / ')}`));if(nous.length)mirar.push(`Jocs nous, que sortiran la setmana següent. ${nous.join('. ')}`);if(!JX.connexions.some(j=>j.ed===ID))av('jocs','aquesta edició no porta cap Connexions nou')}}
+ if(ID){const nous=TIPUS.flatMap(t=>JX[t].filter(j=>j.ed===ID).map(j=>t==='ordena'?`Ordena el procés «${j.titol}»`:`Connexions: ${j.grups.map(g=>g[0]).join(' / ')}`));if(nous.length)mirar.push(`Jocs nous, que sortiran la setmana següent. ${nous.join('. ')}`);for(const [i,t] of TIPUS.entries()){const jugats=new Set(Object.entries(JX.setmanes).filter(([k])=>k<=ID).map(([,s])=>s[i])),queden=JX[t].filter(j=>!jugats.has(j.id)).length;
+   if(!JX[t].some(j=>j.ed===ID))av('jocs',`aquesta edició no porta cap joc nou de «${t}»`);if(queden<4)av('jocs',`només queden ${queden} jocs de «${t}» per estrenar: afegeix-ne més`)}}}
 
 // Índex
 if(!igual(L.llegeix('dades/index.json'),JSON.parse(JSON.stringify(L.ferIndex())))||!igual(L.llegeix('dades/cerca.json'),L.ferCerca()))err('índex','no està al dia. Executa eines/index.mjs');

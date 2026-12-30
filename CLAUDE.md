@@ -126,7 +126,7 @@ Mateix ordre que les notícies. Hi va cada xifra de la notícia, també les escr
 
 ### Connexions i Ordena el procés
 
-A `dades/jocs.json`. A cada edició **s'afegeix un Connexions** al final de la llista i, si alguna notícia explica un procés amb passos clars, també un «Ordena el procés».
+A `dades/jocs.json`. A cada edició **s'afegeixen un Connexions i un «Ordena el procés»**, al final de cada llista, perquè no s'acabin mai. Si cap notícia explica un procés amb passos clars, fes-ne un del temari de 3r d'ESO. No repeteixis cap procés ni cap Connexions: els que hi ha surten amb `estat.mjs`. La reserva cobreix les setmanes sense edició i, si s'esgota, el web torna a posar el joc que fa més temps que no surt.
 
 ```
 "connexions": {"id":"nom-curt","ed":"AAAA-MM-DD","grups":[["nom del grup",["paraula", x4],"explicació"], x4],"mes":["text","#adreça-interna"]}
