@@ -77,7 +77,7 @@ Una edició setmanal només toca `dades/` i `revisio/`. Els enllaços `#n-AAAA-M
 - El vídeo no es carrega fins que l'alumne el toca. No hi posis res que connecti abans amb YouTube, 3Cat o un altre servei.
 - `mini` és la miniatura original del vídeo, desada a `logos/`. Sense `mini`, surt el dibuix.
 - Si un canal necessita més d'un botó, en lloc de `boto` i `canal` porta `enllacos`, com els pòdcasts.
-- A `articles`, la foto de cada persona ha de tenir llicència lliure (Wikimedia Commons, SINC) i es desa a `logos/`. `foto` porta `autor`, `web`, `llicencia` i `url` de la llicència, i surt a «El projecte»: les llicències hi obliguen. Els enllaços van a la pàgina que recull els seus articles a cada mitjà.
+- A `articles`, la foto de cada persona ha de tenir llicència lliure (Wikimedia Commons, SINC) i es desa a `logos/`. `foto` porta `autor`, `web`, `llicencia` i `url` de la llicència. Les llicències obliguen a citar-ne l'autor: per això la foto enllaça amb `web`, on hi ha l'autor i la llicència. No treguis aquest enllaç. Els enllaços van a la pàgina que recull els seus articles a cada mitjà.
 - `logos/` és l'única excepció a la norma de no fer servir imatges d'internet, demanada pel professor: logos, portades, miniatures i retrats per identificar cada recomanació, desats aquí i mai enllaçats a fora.
 - Aquest apartat l'actualitza en David quan vol. No entra a la tasca del diumenge i `enllacos.mjs` no en revisa els enllaços: obre'ls a mà quan en canviïs cap.
 
