@@ -4,6 +4,8 @@ import {cami,llegeix,llistaJson,dataText} from './lib.mjs';
 const out=process.argv[2]||'vista-previa.html',ed=process.argv[3],tot={};
 for(const f of ['index','cerca','joc','dibuixos','sinapsi'])tot[f+'.json']=llegeix(`dades/${f}.json`);
 for(const c of ['edicions','fitxes'])for(const f of llistaJson('dades/'+c))tot[c+'/'+f]=llegeix(`dades/${c}/${f}`);
+// Els logos dels canals també van a dins
+for(const c of tot['sinapsi.json'].creadors)c.logo=`data:image/${c.logo.endsWith('svg')?'svg+xml':'webp'};base64,${readFileSync(cami(c.logo)).toString('base64')}`;
 const js=readFileSync(cami('dibuixos.js'),'utf8').replace(/^export /gm,'')+readFileSync(cami('web.js'),'utf8').replace(/^import .*\n/m,'');
 const avis=`<p style="margin:0;padding:10px max(5vw,16px);background:#ffe14d;color:#2a1446;font-weight:700;max-width:none">Vista prèvia${ed?` de l'edició del ${dataText(ed)}`:''}. Els alumnes encara no la veuen.</p>`;
 // L'app de Claude posaria la seva barra a sobre de la pàgina si la vista prèvia ocupés tota la pantalla
