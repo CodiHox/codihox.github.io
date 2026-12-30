@@ -79,7 +79,7 @@ Una edició setmanal només toca `dades/` i `revisio/`. Els enllaços `#n-AAAA-M
 - Si un canal necessita més d'un botó, en lloc de `boto` i `canal` porta `enllacos`, com els pòdcasts.
 - A `articles`, la foto de cada persona ha de tenir llicència lliure (Wikimedia Commons, SINC) i es desa a `logos/`. `foto` porta `autor`, `web`, `llicencia` i `url` de la llicència. L'autor i la llicència surten en petit sota la foto. La majoria de llicències hi obliguen: no ho treguis. Els enllaços van a la pàgina que recull els seus articles a cada mitjà.
 - `logos/` és l'única excepció a la norma de no fer servir imatges d'internet, demanada pel professor: logos, portades, miniatures i retrats per identificar cada recomanació, desats aquí i mai enllaçats a fora.
-- Aquest apartat l'actualitza en David quan vol. No entra a la tasca del diumenge i `enllacos.mjs` no en revisa els enllaços: obre'ls a mà quan en canviïs cap.
+- Aquest apartat l'actualitza en David quan vol. No entra a la tasca setmanal i `enllacos.mjs` no en revisa els enllaços: obre'ls a mà quan en canviïs cap.
 
 ## Full de revisió
 
