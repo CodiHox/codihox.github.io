@@ -118,9 +118,9 @@ En David vol que aquests textos estiguin **sempre justificats, també al mòbil*
 - `sil()`, a `web.js`, marca on es pot partir cada paraula perquè no quedin forats entre paraules. Ho fa en obrir el web: no posis guions a les dades. Els títols no es parteixen.
 - Sinapsi, les notícies obertes, el debat i el glossari van justificats a l'ordinador i sense justificar al mòbil dret. No ho canviïs si no ho demana.
 
-## Portada sense forats
+## Portada simètrica
 
-Ho va demanar en David: **només una notícia en gran**, la primera, i la resta amb el dibuix de la mateixa mida, sense cap forat a la dreta. El web ho fa sol amb qualsevol nombre de notícies. A l'ordinador, amb sis, la gran ocupa dues columnes i dues files, amb dues notícies al costat i tres a sota; amb quatre, la gran a dalt i una fila de tres; amb cinc, la gran a dalt i quatre de petites amb el text al costat. A la tauleta van de dues en dues i, si en queda una de sola, ocupa tota la fila. Al mòbil, una sota l'altra. La regla és a `index.html` (`#port`) i `prova-web.mjs` avisa si hi ha forats o si els dibuixos no fan la mateixa mida.
+Ho va demanar en David: **només una notícia en gran**, la primera, a dalt i a tot l'ample, i la resta de la mateixa mida. Si l'última fila no és plena, va **centrada**, perquè dreta i esquerra quedin iguals. A l'ordinador, files de tres (amb sis notícies: la gran, tres i dues de centrades); a la tauleta, files de dues; al mòbil, una sota l'altra. El web ho fa sol amb qualsevol nombre de notícies. La regla és a `index.html` (`#port`) i `prova-web.mjs` avisa si es perd. En David ja ha descartat dues alternatives: una fila de dues més grans, i la gran a l'esquerra amb les altres al voltant.
 
 ## Full de revisió
 

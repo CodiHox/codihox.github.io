@@ -43,14 +43,14 @@ await Promise.all([['mobil',{viewport:{width:390,height:844},isMobile:true,hasTo
   if(s.tort)P.push(`${nom} ${on}: hi ha ${s.tort} textos sense justificar (targetes, «El projecte» o regles del joc)`);
   if(s.mite)P.push(`${nom} ${on}: falta la icona de «Cert o fals?»`);
   if(s.dil)P.push(`${nom} ${on}: el dilema no surt en groc o no porta la icona`);
-  // La portada no pot tenir forats, amb qualsevol nombre de notícies ni amplada de pantalla
+  // La portada ha de ser simètrica i, a part de la gran, amb totes les notícies iguals, amb qualsevol nombre de notícies i amplada de pantalla
   if(h==='inici'&&nom==='ordinador'){for(const w of [720,1024,1100,1280]){await p.setViewportSize({width:w,height:900});
-   const f=await p.evaluate(()=>{const g=document.querySelector('#port'),html=g.innerHTML,o=[...g.children].map(x=>x.outerHTML),mal=[];
-    for(let n=1;n<=9;n++){g.innerHTML=Array.from({length:n},(_,i)=>i?o[1+(i-1)%Math.max(1,o.length-1)]||o[0].replace(' big',''):o[0]).join('');const fi={};for(const c of g.children){const r=c.getBoundingClientRect();fi[Math.round(r.top)]=Math.max(fi[Math.round(r.top)]||0,r.right)}
-     if(Object.values(fi).some(d=>d<g.getBoundingClientRect().right-1))mal.push(n);
-     const m=[...g.querySelectorAll('.c:not(.big) svg')].map(x=>x.getBoundingClientRect().width);if(n<7&&Math.max(...m)-Math.min(...m)>2)mal.push(n+' (dibuixos de mides diferents)')}
+   const f=await p.evaluate(()=>{const g=document.querySelector('#port'),html=g.innerHTML,o=[...g.children].map(x=>x.outerHTML),G=g.getBoundingClientRect(),mal=[];
+    for(let n=1;n<=9;n++){g.innerHTML=Array.from({length:n},(_,i)=>i?o[1+(i-1)%Math.max(1,o.length-1)]||o[0].replace(' big',''):o[0]).join('');const fi={},m=new Set;
+     for(const c of g.children){const r=c.getBoundingClientRect();(fi[Math.round(r.top)]??=[]).push(r);if(!c.matches('.big'))m.add(Math.round(r.width))}
+     if(m.size>1||Object.values(fi).some(v=>Math.abs((v[0].left-G.left)-(G.right-v.at(-1).right))>2))mal.push(n)}
     g.innerHTML=html;return mal});
-   if(f.length)P.push(`${nom} ${on}: a ${w} píxels, la portada té forats o mides desiguals amb aquest nombre de notícies: ${f.join(', ')}`)}
+   if(f.length)P.push(`${nom} ${on}: a ${w} píxels, la portada no és simètrica amb aquest nombre de notícies: ${f.join(', ')}`)}
    await p.setViewportSize(o.viewport)}
   if(s.buits)P.push(`${nom} ${on}: hi ha dibuixos buits`);
   if(fotos&&(!ed||h==='inici'||h.includes(ed)||h.startsWith('paraula-')))await p.screenshot({path:join(fotos,`${nom}-${h}.jpg`),type:'jpeg',quality:70,fullPage:true})}
