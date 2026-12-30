@@ -104,7 +104,7 @@ Un «no» a la 1, la 4 o la 5, o un «sí» a la 2 o la 3, s'ha d'arreglar abans
 
 **Fora la notícia** si l'estudi ha estat retirat, no es pot llegir ni el resum ni una nota oficial, una xifra important no es troba, dues fonts es contradiuen i no se sap per què, o només es pot explicar exagerant.
 
-**Edició més curta** si al cap d'una bona cerca no hi ha quatre notícies que compleixin l'apartat 2. És millor publicar-ne dues de bones. Si no n'hi ha cap, no hi ha edició. En tots dos casos s'avisa el professor.
+**Edició més curta** si al cap d'una bona cerca no hi ha sis notícies que compleixin l'apartat 2. És millor publicar-ne tres de bones que sis de fluixes. Si no n'hi ha cap, no hi ha edició. En tots dos casos s'avisa el professor.
 
 ## 8. Què ha de mirar primer el professor
 
