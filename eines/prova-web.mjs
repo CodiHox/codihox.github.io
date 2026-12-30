@@ -15,7 +15,7 @@ const T={'.html':'text/html','.js':'text/javascript','.json':'application/json'}
 const srv=createServer((q,r)=>{try{const p=normalize(decodeURIComponent(q.url.split('?')[0]));const b=readFileSync(join(ARREL,p==='/'?'index.html':p));r.writeHead(200,{'content-type':T[extname(p)||'.html']||'application/octet-stream'});r.end(b)}catch{r.writeHead(404);r.end()}});
 await new Promise(r=>srv.listen(0,'127.0.0.1',r));
 const U=PUB?llegeix('configuracio.json').adreca:`http://127.0.0.1:${srv.address().port}/`,I=llegeix('dades/index.json'),P=[];
-const rutes=['inici','noticies','debat','mira','joc','glossari','sobre'];
+const rutes=['inici','noticies','debat','sinapsi','joc','glossari','sobre'];
 I.edicions.forEach((d,i)=>{if(ed&&d.id!==ed&&i%10)return;rutes.push('debat-'+d.id,...d.noticies.map((_,j)=>`n-${d.id}-${j+1}`))});
 const seves=ed&&new Set(I.edicions.find(d=>d.id===ed)?.noticies.flatMap(n=>n.glossari.map(g=>g[0])));
 I.fitxes.forEach((w,i)=>{if(!ed||seves.has(w)||!(i%10))rutes.push('paraula-'+slug(w))});
