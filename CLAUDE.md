@@ -30,6 +30,7 @@ Una edició setmanal només toca `dades/` i `revisio/`. Els enllaços `#n-AAAA-M
 
 **Pàgines que surten soles.** El web les fa a partir de les dades. No cal fer res cada setmana. Els números són a `web.js`.
 - Debat: a la franja rosa hi ha els tres últims, a part del de la setmana. A partir de 5 debats en total surt el botó «Debats anteriors» (`#debats`), amb 12 per pàgina (`#debats-2`).
+- Jocs anteriors (`#jocs-anteriors`): els jocs de cada setmana passada, amb 12 setmanes per pàgina. Surten del calendari de `joc.json` i `jocs.json`, i s'obren amb `#joc-AAAA-MM-DD`, `#connexions-AAAA-MM-DD` i `#ordena-AAAA-MM-DD`. Per això **no s'esborra mai cap joc, cap paraula ni cap setmana del calendari**.
 - Glossari: fins a 50 paraules surt sencer. A partir de 51, una pàgina per lletra (`#glossari-c`). Només surten les lletres que tenen alguna paraula: no n'afegeixis cap per omplir-les.
 
 ## Edició
