@@ -70,12 +70,13 @@ Una edició setmanal només toca `dades/` i `revisio/`. Els enllaços `#n-AAAA-M
 `dades/sinapsi.json` té tres llistes. L'ordre és el que es veu al web.
 
 ```
-"creadors": {"nom","logo","dibuix","intro":[paràgrafs],"video":{"id","titol","que","data","lloc":"youtube"|"3cat","web"},"boto","canal"}
+"creadors": {"nom","logo","dibuix","intro":[paràgrafs],"video":{"id","mini","titol","que","data","lloc":"youtube"|"3cat","web"},"boto","canal"}
 "podcasts" i "llibres": {"nom","logo","fitxa","intro":[paràgrafs],"enllacos":[["text del botó","https://..."]]}
 ```
 
 - El vídeo no es carrega fins que l'alumne el toca. No hi posis res que connecti abans amb YouTube, 3Cat o un altre servei.
-- `logos/` és l'única excepció a la norma de no fer servir imatges d'internet, demanada pel professor: logos i portades per identificar cada recomanació, desats aquí i mai enllaçats a fora.
+- `mini` és la miniatura original del vídeo, desada a `logos/`. Sense `mini`, surt el dibuix.
+- `logos/` és l'única excepció a la norma de no fer servir imatges d'internet, demanada pel professor: logos, portades i miniatures per identificar cada recomanació, desats aquí i mai enllaçats a fora.
 - `enllacos.mjs` no revisa aquests enllaços: obre'ls a mà quan en canviïs cap.
 
 ## Full de revisió
