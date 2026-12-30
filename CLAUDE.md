@@ -77,7 +77,7 @@ Una edició setmanal només toca `dades/` i `revisio/`. Els enllaços `#n-AAAA-M
 - El vídeo no es carrega fins que l'alumne el toca. No hi posis res que connecti abans amb YouTube, 3Cat o un altre servei.
 - `mini` és la miniatura original del vídeo, desada a `logos/`. Sense `mini`, surt el dibuix.
 - `logos/` és l'única excepció a la norma de no fer servir imatges d'internet, demanada pel professor: logos, portades i miniatures per identificar cada recomanació, desats aquí i mai enllaçats a fora.
-- `enllacos.mjs` no revisa aquests enllaços: obre'ls a mà quan en canviïs cap.
+- Aquest apartat l'actualitza en David quan vol. No entra a la tasca del diumenge i `enllacos.mjs` no en revisa els enllaços: obre'ls a mà quan en canviïs cap.
 
 ## Full de revisió
 
