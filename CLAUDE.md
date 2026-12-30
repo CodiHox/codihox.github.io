@@ -72,7 +72,7 @@ Una edició setmanal només toca `dades/` i `revisio/`. Els enllaços `#n-AAAA-M
 
 ## Icona del mite
 
-En David vol que cada «Cert o fals?» porti una icona que hi tingui a veure. Surt a la portada i a la pàgina del debat. Se'n fa una de nova per a cada mite, a `dades/dibuixos.json`:
+En David vol que cada «Cert o fals?» porti una icona que hi tingui a veure. Surt a la portada i a la pàgina del debat, on l'ordre és sempre icona, frase i «Cert / Fals» d'esquerra a dreta, amb l'explicació a sota quan l'alumne tria (al mòbil, els botons van sota la frase). Això ho fa el web sol. Se'n fa una de nova per a cada mite, a `dades/dibuixos.json`:
 
 ```
 "mites":{"nom":["#color del cercle","<g>...</g>"]}
