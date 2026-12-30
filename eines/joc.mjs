@@ -17,9 +17,9 @@ export const planifica=(J,fixa)=>{
  return {paraules:J.paraules,setmanes:Object.fromEntries(Object.entries(S).sort())}};
 export const text=J=>`{"paraules":[\n${J.paraules.map(p=>JSON.stringify(p)).join(',\n')}\n],\n"setmanes":{\n${Object.entries(J.setmanes).map(([k,v])=>JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n')}\n}}\n`;
 // Connexions i «Ordena el procés» (dades/jocs.json): un de cada per setmana. Els que porten «ed» surten la setmana després d'aquella edició. Després, la reserva en ordre. Quan s'acaba, torna a sortir el que fa més temps que no surt.
-export const TIPUS=['connexions','ordena'],INICI_JOCS='2026-12-28';
+export const TIPUS=['connexions','ordena'];
 export const planificaJocs=(J,fixa)=>{const S=Object.fromEntries(Object.entries(J.setmanes).filter(([k])=>k<=fixa)),us=TIPUS.map(()=>({}));
- for(let k=INICI_JOCS;k<=mes(fixa,7*ENDAVANT);k=mes(k,7)){
+ for(let k=INICI;k<=mes(fixa,7*ENDAVANT);k=mes(k,7)){
   S[k]??=TIPUS.map((t,i)=>{const L=J[t],lliure=j=>!j.ed||us[i][j.id]||j.ed<k,nou=L.find(j=>j.ed&&!us[i][j.id]&&j.ed<k);
    return (nou||L.filter(lliure).sort((a,b)=>(us[i][a.id]||'').localeCompare(us[i][b.id]||'')||L.indexOf(a)-L.indexOf(b))[0]).id});
   S[k].forEach((id,i)=>us[i][id]=k)}
