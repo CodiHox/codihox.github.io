@@ -35,7 +35,7 @@ Una edició setmanal només toca `dades/` i `revisio/`. Els enllaços `#n-AAAA-M
 
 ```
 {"id":"2027-01-04", "data":"4 de gener de 2027",
- "mite":   {"frase", "cert": true o false, "text":[paràgrafs], "fonts"},
+ "mite":   {"frase", "cert": true o false, "dibuix", "text":[paràgrafs], "fonts"},
  "dilema": {"titol", "text":[paràgrafs], "favor":[2-4], "contra":[2-4], "preguntes":[2-4], "fonts"},
  "noticies":[{"tema", "titol", "entrada", "dibuix",
    "context":[["subtítol",["paràgraf"]]],   3 o 4 apartats
@@ -47,6 +47,7 @@ Una edició setmanal només toca `dades/` i `revisio/`. Els enllaços `#n-AAAA-M
 ```
 
 - `tema`: el nom exacte del bloc. Són Cèl·lula i genètica, El cos per dins, Defenses i infeccions, Viure amb salut, Ciència amb lupa.
+- `dibuix` del mite: la icona de «Cert o fals?». **Cada mite en porta una de pròpia**, que tingui a veure amb la frase. Com es fa: apartat «Icona del mite».
 - `prova`: 0 ordinador, 1 cèl·lules, 2 animals, 3 persones. `compte`: els límits de l'estudi.
 - `fonts`: la primera és l'estudi original, amb l'enllaç a la fitxa de PubMed i el DOI escrit al text: `["Estudi original a PubMed, Science (en anglès). DOI 10.1126/...","https://pubmed.ncbi.nlm.nih.gov/NÚMERO/"]`. No enllacis `doi.org`: porta a webs de revistes que sovint no s'obren. Si l'estudi és sencer a PubMed Central, afegeix-hi l'enllaç. Com a mínim n'hi ha una altra de divulgativa o institucional.
 - De 800 a 1.100 paraules, comptant entradeta, context, pausa, notícia, importa i compte.
@@ -68,6 +69,19 @@ Una edició setmanal només toca `dades/` i `revisio/`. Els enllaços `#n-AAAA-M
 - Colors (opció): `v` lila, `r` rosa, `g` groc, `d` fosc, `t` verd, `x` gris, `w` blanc, `m` vermell, `l` lila clar.
 - Especials: `lin x y x2 y2` (fletxa), `txt x y mida text` (blanc) i `txtd` (fosc), `caix x y text 0|1`. El text no pot portar `;`.
 - Forma nova: `dades/dibuixos.json`, `"formes":{"nom":"<path .../>"}`, dibuixada al voltant del punt 0,0. Dibuix nou de notícia: `"noticies":{"nom":["#color de fons","<g>...</g>"]}`, en 320 x 180. Només formes SVG bàsiques, amb els colors del web.
+
+## Icona del mite
+
+En David vol que cada «Cert o fals?» porti una icona que hi tingui a veure. Surt a la portada i a la pàgina del debat. Se'n fa una de nova per a cada mite, a `dades/dibuixos.json`:
+
+```
+"mites":{"nom":["#color del cercle","<g>...</g>"]}
+```
+
+- El llenç fa 160 x 160. El web hi posa el cercle de color al darrere, sobre un fons lila `#6b3fa0`: el cercle ha de ser clar (groc `#ffe14d`, rosa `#f7a9bf`...).
+- **No pot donar cap pista de si és cert o fals.** Dibuixa el tema de la frase (un cervell, una persona amb grip), sense creus, marques de correcte, colors de bé i malament ni res que surti a l'explicació.
+- Una o dues coses grans, amb línia fosca `#2a1446` de gruix 5: a la portada es veu molt petita. Només formes SVG bàsiques. Els textos no hi van: una xifra curta es dibuixa amb línies, com a `cervell`.
+- Mateixos límits que la resta de dibuixos: res de mètodes, cossos ni pesos en temes delicats.
 
 ## Sinapsi
 

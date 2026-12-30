@@ -28,4 +28,4 @@ console.log('\nMITES JA PUBLICATS:');for(const d of E)if(d.mite)console.log(`- $
 console.log('\nDILEMES JA PUBLICATS:');for(const d of E)if(d.dilema)console.log(`- ${d.dilema.titol}`);
 console.log(`\nFITXES QUE JA EXISTEIXEN (escriu-les igual): ${Object.values(fitxes()).map(f=>f.paraula).join(', ')}`);
 console.log(`\nPARAULES DEL JOC: ${llegeix('dades/joc.json').paraules.map(p=>p[0]).join(', ')}`);
-console.log(`\nDIBUIXOS DE NOTÍCIA: ${Object.keys({...D,...x.noticies}).join(', ')}\nFORMES PER A LES FITXES: ${Object.keys({...H,...x.formes}).join(', ')}`);
+console.log(`\nDIBUIXOS DE NOTÍCIA: ${Object.keys({...D,...x.noticies}).join(', ')}\nICONES DE MITE: ${Object.keys(x.mites).join(', ')}\nFORMES PER A LES FITXES: ${Object.keys({...H,...x.formes}).join(', ')}`);

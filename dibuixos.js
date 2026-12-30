@@ -69,4 +69,6 @@ export const BG={pal:'#fff0f4',fos:'#2a1446',groc:'#fff3b0'};
 // Paraules de les fitxes que no són dins de H
 export const ESPECIALS=['lin','txt','txtd','caix','al','dos'];
 export const slug=w=>norm(w).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-export const afegeix=x=>{Object.assign(D,x.noticies);for(const [n,s] of Object.entries(x.formes||{}))H[n]=()=>s};
+// Icones de «Cert o fals?»: [color del cercle, dibuix de 160 x 160]. Totes són a dades/dibuixos.json
+export const MITES={},icona=m=>{const d=MITES[m.dibuix];return d?`<svg class="ico" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="80" fill="${d[0]}"/>${d[1]}</svg>`:''};
+export const afegeix=x=>{Object.assign(D,x.noticies);Object.assign(MITES,x.mites);for(const [n,s] of Object.entries(x.formes||{}))H[n]=()=>s};

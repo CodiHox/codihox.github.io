@@ -4,6 +4,7 @@
  "mite": {
   "frase": "Els antibiòtics curen la grip.",
   "cert": false,
+  "dibuix": "grip",
   "text": [
    "La grip i el refredat els causen virus. Els antibiòtics actuen contra els bacteris, així que no escurcen la grip ni treuen la febre o el dolor.",
    "A més, prendre'n quan no toca afavoreix que apareguin bacteris resistents. S'han de prendre només quan els recepta un professional sanitari, i tal com ho indica."

@@ -41,7 +41,7 @@ const MESOS=['gener','febrer','març','abril','maig','juny','juliol','agost','se
 export const dataText=d=>{const [a,m,x]=d.split('-').map(Number),M=MESOS[m-1];return `${x} ${/^[ao]/.test(M)?"d'":'de '}${M} de ${a}`};
 
 export const ferIndex=()=>{const E=edicions();return {
- edicions:E.map(d=>({id:d.id,data:d.data,mite:d.mite&&{frase:d.mite.frase},dilema:d.dilema&&{titol:d.dilema.titol},
+ edicions:E.map(d=>({id:d.id,data:d.data,mite:d.mite&&{frase:d.mite.frase,dibuix:d.mite.dibuix},dilema:d.dilema&&{titol:d.dilema.titol},
   noticies:d.noticies.map(n=>({tema:n.tema,titol:n.titol,entrada:n.entrada,dibuix:n.dibuix,mins:minuts(n),glossari:n.glossari,doi:doi(n)}))})),
  fitxes:Object.values(fitxes()).map(f=>f.paraula)}};
 export const ferCerca=()=>Object.fromEntries(edicions().flatMap(d=>d.noticies.map((n,i)=>[`n-${d.id}-${i+1}`,norm([n.titol,n.entrada,...cos(n),...n.glossari.flat()].join(' '))])));

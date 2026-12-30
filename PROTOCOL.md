@@ -78,7 +78,7 @@ A més del que demana `CLAUDE.md`, cada notícia de `revisio/AAAA-MM-DD.json` po
 | `interessos` | Conflictes d'interès, o «No se n'han trobat» i on s'ha mirat |
 | `dubtes` | Contradiccions entre fonts i coses que no s'han pogut comprovar |
 
-El mite i el dilema també necessiten dues fonts obertes i llegides. Les lleis es comproven al text oficial.
+El mite i el dilema també necessiten dues fonts obertes i llegides. Les lleis es comproven al text oficial. La icona del mite no pot revelar si és cert o fals.
 
 ## 5. Escriure
 

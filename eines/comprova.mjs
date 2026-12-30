@@ -5,7 +5,7 @@
 import {existsSync,readFileSync} from 'node:fs';
 import {isDeepStrictEqual as igual} from 'node:util';
 import * as L from './lib.mjs';
-import {D,H,BG,ESPECIALS,afegeix,norm,slug} from '../dibuixos.js';
+import {D,H,MITES,BG,ESPECIALS,afegeix,norm,slug} from '../dibuixos.js';
 import {planifica} from './joc.mjs';
 process.on('uncaughtException',x=>{console.log(`ERRORS: no es pot publicar\n- Un fitxer està mal escrit i no s'ha pogut acabar la revisió: ${x.message}`);process.exit(1)});
 const args=process.argv.slice(2),ID=args.find(a=>/^\d{4}-\d\d-\d\d$/.test(a)),CORR=args.includes('--correccio'),DIS=args.includes('--disseny');
@@ -21,6 +21,7 @@ const entre=(o,que,n,a,b,f=err)=>{if(n<a||n>b)f(o,`${que}: n'hi ha ${n} i n'hi h
 const extra=L.llegeix('dades/dibuixos.json');
 const svgBo=(o,s)=>{for(const m of s.matchAll(/<\/?([a-z]+)([^>]*)>/gi)){if(!['g','path','circle','rect','ellipse','line','polyline','polygon'].includes(m[1]))err(o,`etiqueta no permesa: ${m[1]}`);if(/\bon\w+=|href|url\(|style=/i.test(m[2]))err(o,'atribut no permès')}if(!/<\w/.test(s))err(o,'està buit')};
 for(const [n,d] of Object.entries(extra.noticies)){if(D[n])err('dibuixos.json',`«${n}» ja existeix`);if(!/^#[0-9a-f]{3,6}$/i.test(d?.[0])||!txt(d?.[1]))err('dibuixos.json',`«${n}» ha de ser ["#color","<svg>"]`);else svgBo(`dibuix ${n}`,d[1])}
+for(const [n,d] of Object.entries(extra.mites||{})){if(!/^[a-z][a-z0-9-]*$/.test(n))err('dibuixos.json',`nom d'icona no vàlid: «${n}»`);if(!/^#[0-9a-f]{3,6}$/i.test(d?.[0])||!txt(d?.[1]))err('dibuixos.json',`la icona «${n}» ha de ser ["#color","<svg>"]`);else svgBo(`icona ${n}`,d[1])}
 for(const [n,s] of Object.entries(extra.formes)){if(H[n]||ESPECIALS.includes(n))err('dibuixos.json',`la forma «${n}» ja existeix`);if(!/^[a-z][a-z0-9]*$/.test(n))err('dibuixos.json',`nom de forma no vàlid: «${n}»`);svgBo(`forma ${n}`,s)}
 afegeix(extra);
 
@@ -53,7 +54,7 @@ for(const d of [...E].reverse()){const nova=d.id===ID,q=nova?err:av;
  if(d.data!==L.dataText(d.id))err(d.id,`la data escrita hauria de ser «${L.dataText(d.id)}»`);
  if(nova){if(L.dilluns(d.id)!==d.id)err(d.id,'la data ha de ser un dilluns');if(E[0].id!==d.id)err(d.id,'no és l\'edició més recent');if(!d.mite)err(d.id,'falta el mite');if(!d.dilema)err(d.id,'falta el dilema');
   entre(d.id,'notícies',d.noticies.length,1,6);if(d.noticies.length<4)mirar.push(`Només hi ha ${d.noticies.length} notícies.`);if(new Set(d.noticies.map(n=>n.tema)).size<d.noticies.length)av(d.id,'hi ha dues notícies del mateix bloc')}
- if(d.mite){const o=`${d.id} mite`,m=d.mite;camps(o,m,['frase','cert','text','fonts']);net(o,[m.frase,m.text]);if(typeof m.cert!=='boolean')err(o,'«cert» ha de ser true o false');if(!llista(m.text,txt))err(o,'el text ha de ser una llista de paràgrafs');fonts(o,m.fonts,nova?2:1);repe('mite',m.frase,o)}
+ if(d.mite){const o=`${d.id} mite`,m=d.mite;camps(o,m,['frase','cert','dibuix','text','fonts']);if(m.dibuix!==undefined&&!Object.hasOwn(MITES,m.dibuix))err(o,`la icona «${m.dibuix}» no és a «mites» de dades/dibuixos.json`);const rep=E.find(x=>x.id<d.id&&x.mite?.dibuix===m.dibuix);if(nova&&rep)av(o,`fa servir la mateixa icona que el mite del ${rep.id}`);net(o,[m.frase,m.text]);if(typeof m.cert!=='boolean')err(o,'«cert» ha de ser true o false');if(!llista(m.text,txt))err(o,'el text ha de ser una llista de paràgrafs');fonts(o,m.fonts,nova?2:1);repe('mite',m.frase,o)}
  if(d.dilema){const o=`${d.id} dilema`,m=d.dilema;camps(o,m,['titol','text','favor','contra','preguntes','fonts']);net(o,{...m,fonts:[]});for(const k of ['text','favor','contra','preguntes'])if(!llista(m[k],txt))err(o,`«${k}» ha de ser una llista de textos`);else if(k!=='text')entre(o,k,m[k].length,2,4,q);fonts(o,m.fonts,nova?2:1);repe('dilema',m.titol,o)}
  d.noticies.forEach((n,i)=>{const o=`${d.id} notícia ${i+1}`;
   camps(o,n,['tema','titol','entrada','dibuix','context','pausa','noticia','importa','prova','compte','preguntes','glossari','fonts']);
