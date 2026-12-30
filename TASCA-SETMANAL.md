@@ -1,8 +1,8 @@
 # Tasca setmanal
 
-Es prepara el diumenge al matí i es publica dilluns a les 2:00 (hora de Madrid), només si en David l'ha acceptada. Si no, el web es queda amb l'edició anterior.
+Es prepara divendres a la 1:00, perquè en David tingui el cap de setmana per revisar-la, i es publica dilluns a les 2:00 (hora de Madrid), només si l'ha acceptada. Si no, el web es queda amb l'edició anterior.
 
-## Diumenge: preparar
+## Divendres: preparar
 
 0. **Revisa tots els enllaços de les edicions i les fitxes** (els de Sinapsi no: aquest apartat el porta en David), també si hi ha pausa o ja hi ha una edició pendent: `node eines/enllacos.mjs --tots`.
    - Els que demani obrir a mà, obre'ls amb WebFetch. Si surt la pàgina bona, apunta-ho amb `--vist`. Si WebFetch diu «stored copy», afegeix-hi la data de la còpia (`retrieved_at`). Una còpia sense data, o de fa més d'una setmana, no compta: prova el navegador integrat i, si no, canvia l'enllaç per una pàgina que sí que es pugui comprovar.
@@ -42,18 +42,22 @@ Si una comprovació falla i no ho pots arreglar, no demanis el vistiplau: explic
 
 Si l'accepta més tard, fes els passos 3 a 6 en aquell moment.
 
+## Cap de setmana: canvis
+
+Si en David demana canvis, fes-los a la branca, repeteix les comprovacions, torna-li a ensenyar la vista prèvia i demana-li el vistiplau amb una targeta nova. El vistiplau d'una versió no serveix per a la següent.
+
 ## Interruptors (`configuracio.json`)
 
 Només es canvien si en David ho demana.
 
-- `publicacio`: `"vistiplau"` és el que s'ha descrit. Amb `"directa"`, el diumenge envies l'avís sense targeta i dilluns publiques si tot és correcte i en David no ha dit que no. Si l'edició toca un tema delicat, demana-li el vistiplau igualment.
+- `publicacio`: `"vistiplau"` és el que s'ha descrit. Amb `"directa"`, divendres envies l'avís sense targeta i dilluns publiques si tot és correcte i en David no ha dit que no. Si l'edició toca un tema delicat, demana-li el vistiplau igualment.
 - `preguntar_directa`: a partir d'aquesta data, demana-li si vol passar a publicació directa. Desa la resposta en un canvi a part: `"directa"`, o una data nova si s'estima més esperar.
 - `pauses`: vacances, com a `[["2027-06-21","2027-09-10"]]`.
 - `adreca`: l'adreça del web.
 
 ## Com es programa
 
-- Quan: cada diumenge a les 5:07. Cron: `CRON_TZ=Europe/Madrid 7 5 * * 0`. Canvia sola entre l'hora d'estiu i la d'hivern.
+- Quan: cada divendres a la 1:00. Cron: `CRON_TZ=Europe/Madrid 0 1 * * 5`. Canvia sola entre l'hora d'estiu i la d'hivern.
 - On: al projecte «Codi Hox (Web)», amb aquest repositori i una conversa nova cada setmana.
 - Text de la tasca:
 
