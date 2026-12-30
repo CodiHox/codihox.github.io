@@ -30,12 +30,13 @@ await Promise.all([['mobil',{viewport:{width:390,height:844},isMobile:true,hasTo
  for(const h of rutes){on='#'+h;
   await p.goto('about:blank');await p.goto(U+on);
   await p.waitForFunction(()=>!document.querySelector('main').hasAttribute('aria-busy'),null,{timeout:15000}).catch(()=>P.push(`${nom} ${on}: no acaba de carregar`));
-  const vol=/^jocs-anteriors/.test(h)?'p-anteriors':/^(joc|connexions|ordena)-/.test(h)?'p-'+h.split('-')[0]:h.startsWith('n-')?'p-noticia':h.startsWith('debat-')?'p-debat':h.startsWith('paraula-')?'p-paraula':/^(debats|glossari)-/.test(h)?'p-'+h.split('-')[0]:'p-'+h;
+  const vol=/^jocs-anteriors/.test(h)?'p-anteriors':/^(joc|connexions|ordena)-/.test(h)?'p-'+h.split('-')[0]:h.startsWith('n-')?'p-noticia':h.startsWith('debat-')?'p-debat':h.startsWith('paraula-')?'p-paraula':/^(noticies|debats|glossari)-/.test(h)?'p-'+h.split('-')[0]:'p-'+h;
   const s=await p.evaluate(()=>({v:[...document.querySelectorAll('main>[id^=p-]')].filter(x=>!x.hidden).map(x=>x.id).join(),ample:document.documentElement.scrollWidth-innerWidth,brut:/undefined|\[object|NaN/.test(document.querySelector('main').innerText),tort:[...document.querySelectorAll('.c h3,.c p,#p-sobre p,#p-sobre li,#p-sobre .blo span,.reg p,.reg li')].filter(x=>{const c=getComputedStyle(x);return c.textAlign!=='justify'||c.display==='inline'}).length,mite:[...document.querySelectorAll('#duo a:first-child,.mi')].filter(x=>/Cert o fals/.test(x.textContent)&&!x.querySelector('.ico')).length,dil:[...document.querySelectorAll('#duo a,.di')].filter(x=>/El dilema/.test(x.textContent)&&!(x.querySelector('.ico')&&getComputedStyle(x).backgroundColor==='rgb(255, 225, 77)')).length,buits:[...document.querySelectorAll('.dib svg')].filter(x=>x.children.length<2).length}));
-  // Les pàgines de debats i les lletres del glossari surten soles quan n'hi ha prou: se segueixen els seus enllaços
+  // Les pàgines de notícies, les de debats i les lletres del glossari surten soles quan n'hi ha prou: se segueixen els seus enllaços
   // De «Jocs anteriors», també els jocs de les tres setmanes més noves
   if(h==='jocs-anteriors')for(const x of await p.$$eval('#ato li:nth-child(-n+3) a',a=>a.map(x=>x.hash.slice(1))))if(!rutes.includes(x))rutes.push(x);
-  if(/^(debats|glossari|jocs-anteriors)/.test(h))for(const x of await p.$$eval('.pag a',a=>a.map(x=>x.hash.slice(1))))if(!rutes.includes(x))rutes.push(x);
+  if(/^(noticies|debats|glossari|jocs-anteriors)/.test(h))for(const x of await p.$$eval('.pag a',a=>a.map(x=>x.hash.slice(1))))if(!rutes.includes(x))rutes.push(x);
+  if(/^noticies/.test(h)){const x=await p.locator('#llista .ed').count(),t=Math.min(4,I.edicions.length);if(!x||x>4||h==='noticies'&&x!==t)P.push(`${nom} ${on}: surten ${x} setmanes, i n'hi ha d'haver 4 per pàgina`)}
   if(s.v!==vol)P.push(`${nom} ${on}: s'obre ${s.v||'res'} en lloc de ${vol}`);
   if(s.ample>1)P.push(`${nom} ${on}: la pàgina surt ${s.ample} píxels per la dreta`);
   if(s.brut)P.push(`${nom} ${on}: hi ha text que no toca (undefined)`);
