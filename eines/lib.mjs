@@ -1,4 +1,5 @@
 // Funcions compartides per les eines. No cal instal·lar res: només Node.
+import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,readdirSync,existsSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
@@ -48,3 +49,7 @@ export const ferCerca=()=>Object.fromEntries(edicions().flatMap(d=>d.noticies.ma
 // Versió publicada (branca main), per saber què ha canviat
 export const git=(...a)=>execFileSync('git',['-C',ARREL,...a],{encoding:'utf8',stdio:['ignore','pipe','ignore'],maxBuffer:1e8});
 export const base=()=>{for(const b of ['origin/main','main'])try{git('rev-parse','--verify','--quiet',b+'^{commit}');return b}catch{}return null};
+// Segell: el número de versió dels fitxers de codi. Surt del seu contingut i va a l'adreça (web.js?v=...). Sense això, un navegador que ja havia obert el web pot barrejar la pàgina nova amb el codi antic.
+export const segell=()=>{const h=t=>createHash('sha256').update(t).digest('hex').slice(0,8),txt=f=>readFileSync(cami(f),'utf8');
+ const web=txt('web.js').replace(/from '\.\/dibuixos\.js[^']*'/,()=>`from './dibuixos.js?v=${h(txt('dibuixos.js'))}'`);
+ return {'web.js':web,'index.html':txt('index.html').replace(/src="web\.js[^"]*"/,()=>`src="web.js?v=${h(web)}"`)}};

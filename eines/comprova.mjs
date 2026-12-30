@@ -2,7 +2,7 @@
 // Amb una data, aplica també les normes d'una edició nova i mira què ha canviat respecte del web publicat.
 // --correccio: permet canviar edicions ja publicades (només si el professor ho ha demanat).
 // --disseny: permet canviar fitxers que no són dades (només si el professor ho ha demanat).
-import {existsSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {isDeepStrictEqual as igual} from 'node:util';
 import * as L from './lib.mjs';
 import {D,H,BG,ESPECIALS,afegeix,norm,slug} from '../dibuixos.js';
@@ -115,6 +115,7 @@ const J=L.llegeix('dades/joc.json'),pj=new Map(J.paraules.map(p=>[p[0],p]));
 
 // Índex
 if(!igual(L.llegeix('dades/index.json'),JSON.parse(JSON.stringify(L.ferIndex())))||!igual(L.llegeix('dades/cerca.json'),L.ferCerca()))err('índex','no està al dia. Executa eines/index.mjs');
+for(const [f,t] of Object.entries(L.segell()))if(readFileSync(L.cami(f),'utf8')!==t)err(f,'el segell del codi no està al dia. Executa eines/index.mjs');
 
 // Què ha canviat respecte del web publicat
 const B=L.base();let comparat=false;

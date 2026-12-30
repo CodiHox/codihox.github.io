@@ -100,7 +100,7 @@ Afegeix al final de `paraules`: `["paraula","definició","AAAA-MM-DD"]`, amb la 
 ```
 node eines/estat.mjs                     què hi ha publicat i què toca fer
 node eines/joc.mjs AAAA-MM-DD            reparteix les paraules del joc
-node eines/index.mjs                     refà l'índex i la cerca
+node eines/index.mjs                     refà l'índex, la cerca i el segell del codi
 node eines/comprova.mjs AAAA-MM-DD       revisa les dades
 node eines/prova-web.mjs AAAA-MM-DD DIR  obre el web en mòbil i ordinador i en desa captures a DIR
 node eines/prova-web.mjs AAAA-MM-DD --public   el mateix, amb el web ja publicat
@@ -108,6 +108,8 @@ node eines/enllacos.mjs AAAA-MM-DD       obre els enllaços i mira si algun estu
 node eines/enllacos.mjs --vist ADREÇA "què hi surt" [DATA]   apunta un enllaç que has obert amb WebFetch
 node eines/empaqueta.mjs SORTIDA AAAA-MM-DD   vista prèvia en un sol fitxer
 ```
+
+**El segell.** `index.html` demana `web.js?v=...` i `web.js` demana `dibuixos.js?v=...`. El número surt del contingut i el posa `index.mjs`: executa'l sempre que canviïs `web.js` o `dibuixos.js`. Sense això, qui ja havia obert el web pot veure la pàgina nova amb el codi antic durant uns minuts.
 
 **Cap enllaç trencat.** `comprova.mjs` no deixa passar cap edició si algun enllaç, també els de les fitxes, no s'ha obert durant l'última setmana. Que un lloc bloquegi els programes no vol dir ni que funcioni ni que no: obre'l amb una altra eina i llegeix què hi surt. `--vist` només és per a pàgines que has vist de debò. Si WebFetch diu «stored copy», és una còpia: apunta-la amb la data que diu (`retrieved_at`) i, si no en diu cap, no l'apuntis.
 

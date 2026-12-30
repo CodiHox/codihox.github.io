@@ -1,4 +1,4 @@
-import {e,norm,pic,figura,BG,slug,afegeix} from './dibuixos.js';
+import {e,norm,pic,figura,BG,slug,afegeix} from './dibuixos.js?v=26fbd8ac';
 const $=i=>document.getElementById(i),url=u=>/^https:\/\//.test(u)?e(u):'#';
 // Dades: cada fitxer es demana només quan cal. A la vista prèvia ja venen dins de la pàgina (#tot).
 const DINS=$('tot')&&JSON.parse($('tot').textContent),memo=new Map;
