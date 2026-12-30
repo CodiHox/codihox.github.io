@@ -85,6 +85,14 @@ En David vol que cada «Cert o fals?» porti una icona que hi tingui a veure. Su
 - Una o dues coses grans, amb línia fosca `#2a1446` de gruix 5: a la portada es veu molt petita. Només formes SVG bàsiques. Els textos no hi van: una xifra curta es dibuixa amb línies, com a `cervell`.
 - Mateixos límits que la resta de dibuixos: res de mètodes, cossos ni pesos en temes delicats.
 
+## El dilema
+
+Ho va demanar en David i val per a totes les edicions, també les antigues. El web ho fa sol: no cal posar res a les dades.
+
+- **Sempre en groc** (`#ffe14d`), a la portada i a la pàgina del debat, també en mode fosc. Els arguments van en capses blanques.
+- **Sempre la mateixa icona:** una balança amb l'ADN al mig, amb els dos plats a la mateixa altura perquè no afavoreixi cap resposta. És `DILEMA`, a `dibuixos.js`. No se'n fa cap de nova per a cada dilema, a diferència dels mites.
+- `prova-web.mjs` avisa si es perd el groc o la icona.
+
 ## Sinapsi
 
 `dades/sinapsi.json` té cinc llistes. L'ordre és el que es veu al web.

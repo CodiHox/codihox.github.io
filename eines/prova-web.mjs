@@ -31,7 +31,7 @@ await Promise.all([['mobil',{viewport:{width:390,height:844},isMobile:true,hasTo
   await p.goto('about:blank');await p.goto(U+on);
   await p.waitForFunction(()=>!document.querySelector('main').hasAttribute('aria-busy'),null,{timeout:15000}).catch(()=>P.push(`${nom} ${on}: no acaba de carregar`));
   const vol=/^jocs-anteriors/.test(h)?'p-anteriors':/^(joc|connexions|ordena)-/.test(h)?'p-'+h.split('-')[0]:h.startsWith('n-')?'p-noticia':h.startsWith('debat-')?'p-debat':h.startsWith('paraula-')?'p-paraula':/^(debats|glossari)-/.test(h)?'p-'+h.split('-')[0]:'p-'+h;
-  const s=await p.evaluate(()=>({v:[...document.querySelectorAll('main>[id^=p-]')].filter(x=>!x.hidden).map(x=>x.id).join(),ample:document.documentElement.scrollWidth-innerWidth,brut:/undefined|\[object|NaN/.test(document.querySelector('main').innerText),tort:[...document.querySelectorAll('.c h3,.c p,#p-sobre p,#p-sobre li,#p-sobre .blo span,.reg p,.reg li')].filter(x=>{const c=getComputedStyle(x);return c.textAlign!=='justify'||c.display==='inline'}).length,mite:[...document.querySelectorAll('#duo a:first-child,.mi')].filter(x=>/Cert o fals/.test(x.textContent)&&!x.querySelector('.ico')).length,buits:[...document.querySelectorAll('.dib svg')].filter(x=>x.children.length<2).length}));
+  const s=await p.evaluate(()=>({v:[...document.querySelectorAll('main>[id^=p-]')].filter(x=>!x.hidden).map(x=>x.id).join(),ample:document.documentElement.scrollWidth-innerWidth,brut:/undefined|\[object|NaN/.test(document.querySelector('main').innerText),tort:[...document.querySelectorAll('.c h3,.c p,#p-sobre p,#p-sobre li,#p-sobre .blo span,.reg p,.reg li')].filter(x=>{const c=getComputedStyle(x);return c.textAlign!=='justify'||c.display==='inline'}).length,mite:[...document.querySelectorAll('#duo a:first-child,.mi')].filter(x=>/Cert o fals/.test(x.textContent)&&!x.querySelector('.ico')).length,dil:[...document.querySelectorAll('#duo a,.di')].filter(x=>/El dilema/.test(x.textContent)&&!(x.querySelector('.ico')&&getComputedStyle(x).backgroundColor==='rgb(255, 225, 77)')).length,buits:[...document.querySelectorAll('.dib svg')].filter(x=>x.children.length<2).length}));
   // Les pàgines de debats i les lletres del glossari surten soles quan n'hi ha prou: se segueixen els seus enllaços
   // De «Jocs anteriors», també els jocs de les tres setmanes més noves
   if(h==='jocs-anteriors')for(const x of await p.$$eval('#ato li:nth-child(-n+3) a',a=>a.map(x=>x.hash.slice(1))))if(!rutes.includes(x))rutes.push(x);
@@ -41,6 +41,7 @@ await Promise.all([['mobil',{viewport:{width:390,height:844},isMobile:true,hasTo
   if(s.brut)P.push(`${nom} ${on}: hi ha text que no toca (undefined)`);
   if(s.tort)P.push(`${nom} ${on}: hi ha ${s.tort} textos sense justificar (targetes, «El projecte» o regles del joc)`);
   if(s.mite)P.push(`${nom} ${on}: falta la icona de «Cert o fals?»`);
+  if(s.dil)P.push(`${nom} ${on}: el dilema no surt en groc o no porta la icona`);
   if(s.buits)P.push(`${nom} ${on}: hi ha dibuixos buits`);
   if(fotos&&(!ed||h==='inici'||h.includes(ed)||h.startsWith('paraula-')))await p.screenshot({path:join(fotos,`${nom}-${h}.jpg`),type:'jpeg',quality:70,fullPage:true})}
  // El joc: s'escriu una paraula i la cerca troba text de dins d'una notícia
