@@ -1,0 +1,49 @@
+{
+ "paraula": "Atzar",
+ "d": [
+  [
+   "pal",
+   "mond 76 80 1.3;creum 164 80 1.3",
+   "Quan llances una moneda, no pots saber què sortirà."
+  ],
+  [
+   "pal",
+   "dau 78 80 1.1;dau 170 80 1.1",
+   "Els daus no tenen memòria: el que ha sortit abans no compta."
+  ],
+  [
+   "pal",
+   "mond 42 58 .5;mond 73 58 .5;creum 104 58 .5;mond 135 58 .5;mond 166 58 .5;mond 197 58 .5;creum 42 102 .5;mond 73 102 .5;creum 104 102 .5;mond 135 102 .5;mond 166 102 .5;creum 197 102 .5",
+   "Amb 12 monedes n'esperes 6 de cada, però treure'n 8 i 4 és normal."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És allò que passa per casualitat i que no es pot preveure cas per cas. No saps si la pròxima moneda serà cara o creu. Però si en llances mil, sí que pots dir que hi haurà més o menys la meitat de cada."
+   ]
+  ],
+  [
+   "El parany de veure-hi patrons",
+   [
+    "Si surten cinc cares seguides, sembla que ara toca creu. No és així: la probabilitat continua sent la mateixa. El nostre cervell busca explicacions fins i tot on no n'hi ha.",
+    "Per això, davant d'un resultat, els científics calculen si podria haver sortit per casualitat."
+   ]
+  ],
+  [
+   "Un bon aliat",
+   [
+    "L'atzar també ajuda. En un bon experiment, els participants es reparteixen per sorteig. Així els grups s'assemblen, i si al final hi ha diferències, és més probable que siguin pel que s'està provant."
+   ]
+  ]
+ ],
+ "v": [
+  "Atzar",
+  "https://ca.wikipedia.org/wiki/Atzar"
+ ],
+ "r": [
+  "Assaig clínic",
+  "Experiment a cegues"
+ ]
+}

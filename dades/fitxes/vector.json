@@ -1,0 +1,48 @@
+{
+ "paraula": "Vector",
+ "d": [
+  [
+   "pal",
+   "per 34 86 .75 r;lin 60 82 74 82;mosq 121 78 .62;lin 164 82 178 82;per 206 86 .75 v",
+   "El mosquit agafa el paràsit d'una persona i el porta a una altra."
+  ],
+  [
+   "pal",
+   "mosq 116 90 1.3;para 98 96 .45;para 78 102 .35",
+   "El vector no és la malaltia. Només la transporta."
+  ],
+  [
+   "pal",
+   "xarx 120 88 1.1;dorm 120 116 .6;mosq 42 34 .4;mosq 206 34 .4",
+   "Una mosquitera talla el camí entre el vector i la persona."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És un ésser viu que porta un microbi o un paràsit d'un organisme a un altre. Els més coneguts són els mosquits, però també ho poden ser les paparres, les puces i algunes mosques."
+   ]
+  ],
+  [
+   "Quines malalties porten",
+   [
+    "Els mosquits Anopheles transmeten la malària. El mosquit tigre, que ja és habitual a Catalunya, pot transmetre el dengue si abans ha picat una persona infectada. Les paparres poden transmetre la malaltia de Lyme."
+   ]
+  ],
+  [
+   "Com s'aturen",
+   [
+    "Sovint és més fàcil frenar el vector que el microbi. Per això es fan servir mosquiteres i es buiden els recipients amb aigua quieta, com els plats de les torretes, on els mosquits ponen els ous."
+   ]
+  ]
+ ],
+ "v": [
+  "Vector (biologia)",
+  "https://ca.wikipedia.org/wiki/Vector_(epidemiologia)"
+ ],
+ "r": [
+  "Paràsit",
+  "Zoonosi"
+ ]
+}

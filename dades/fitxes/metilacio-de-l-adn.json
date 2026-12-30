@@ -1,0 +1,49 @@
+{
+ "paraula": "Metilació de l'ADN",
+ "d": [
+  [
+   "pal",
+   "adn 120 92 1.1 r;metl 90 48 1;metl 156 48 1",
+   "Cada boleta és un grup metil enganxat a una lletra de l'ADN."
+  ],
+  [
+   "pal",
+   "papa 58 74 .7;adn 172 88 .6 r;metl 172 62 .6;txtd 58 134 15 1 dia",
+   "En la papallona de l'estudi, de jove n'hi ha poques en certs punts."
+  ],
+  [
+   "pal",
+   "papa 58 74 .7;adn 172 88 .6 r;metl 132 62 .6;metl 158 62 .6;metl 184 62 .6;metl 210 62 .6;txtd 58 134 15 30 dies",
+   "De més gran, en aquells punts n'hi sol haver més."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És una marca química molt petita, un carboni amb tres hidrògens, que la cèl·lula enganxa a l'ADN. Normalment es posa sobre la lletra C. La lletra continua sent la mateixa i el gen no canvia."
+   ]
+  ],
+  [
+   "Què fa",
+   [
+    "En molts casos, quan hi ha moltes marques al començament d'un gen, aquell gen queda apagat. Però no és un interruptor perfecte: depèn del lloc i de l'espècie.",
+    "Quan una cèl·lula es divideix, pot copiar també les marques. Així les cèl·lules filles saben quins gens han de fer servir."
+   ]
+  ],
+  [
+   "Un rellotge",
+   [
+    "En alguns punts de l'ADN, la quantitat de marques canvia amb els anys d'una manera força regular. Comparant-les es pot calcular l'edat aproximada d'una persona o d'un animal. És una estimació, amb un marge d'error."
+   ]
+  ]
+ ],
+ "v": [
+  "Metilació de l'ADN",
+  "https://ca.wikipedia.org/wiki/Metilaci%C3%B3_de_l%27ADN"
+ ],
+ "r": [
+  "Epigenètica",
+  "Genoma"
+ ]
+}

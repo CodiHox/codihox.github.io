@@ -1,0 +1,48 @@
+{
+ "paraula": "Genoma",
+ "d": [
+  [
+   "pal",
+   "nuc 50 80 .55;lin 98 80 112 80;cro 136 80 .6 r;lin 158 80 172 80;adn 207 80 .26 g",
+   "Dins del nucli hi ha cromosomes, i cada cromosoma és una molècula d'ADN."
+  ],
+  [
+   "pal",
+   "seq 120 50 ACGTTA 9;llib 120 112 1.1",
+   "És un text llarguíssim escrit només amb quatre lletres."
+  ],
+  [
+   "pal",
+   "per 36 72 .8 v;papa 114 72 .55;bac 198 74 .55 r;txtd 120 134 15 cadascú té el seu",
+   "Tots els éssers vius tenen genoma: persones, papallones i bacteris."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És tot l'ADN d'un ésser viu, amb tots els gens i també les parts que no en són. El de les persones té uns 3.000 milions de parells de lletres. Imprès en llibres, ompliria una biblioteca petita."
+   ]
+  ],
+  [
+   "Gens i genoma no són el mateix",
+   [
+    "Un gen és una recepta. El genoma és el llibre sencer. En les persones, els gens que serveixen per fabricar proteïnes només ocupen al voltant de l'1 o el 2 % del total. Una part de la resta regula quan s'han de fer servir, i d'una altra encara no en sabem la funció."
+   ]
+  ],
+  [
+   "Més gran no vol dir més complex",
+   [
+    "Hi ha plantes, com el vesc, amb un genoma molt més gros que el nostre. Llegir-lo sencer es diu seqüenciar. El primer genoma humà va costar anys de feina, i ara es pot fer en pocs dies."
+   ]
+  ]
+ ],
+ "v": [
+  "Genoma",
+  "https://ca.wikipedia.org/wiki/Genoma"
+ ],
+ "r": [
+  "Epigenètica",
+  "Variant genètica"
+ ]
+}

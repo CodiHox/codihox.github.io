@@ -1,0 +1,49 @@
+{
+ "paraula": "Còclea",
+ "d": [
+  [
+   "pal",
+   "orel 62 80 1.1;lin 108 80 136 80;coc 188 80 .8",
+   "És a dins de l'orella, darrere del timpà, i fa mig dit d'ample."
+  ],
+  [
+   "pal",
+   "cil 120 84 1.2",
+   "A dins hi ha cèl·lules amb pèls molt petits que es mouen amb el so."
+  ],
+  [
+   "pal",
+   "cilb 120 84 1.2",
+   "Un so massa fort en pot trencar els pèls. Les que es moren no tornen."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És un tub enrotllat en espiral, com la closca d'un cargol, i ple de líquid. El seu nom ve precisament d'aquí: en llatí, còclea vol dir cargol. Forma part de l'orella interna, ben protegida dins de l'os del cap."
+   ]
+  ],
+  [
+   "Com funciona",
+   [
+    "El timpà i tres ossos petits fan vibrar el líquid. El moviment doblega els pèls de les cèl·lules ciliades, i elles envien un senyal elèctric al cervell pel nervi auditiu.",
+    "No totes responen al mateix. Les de l'entrada del cargol capten els sons aguts, i les del fons, els greus. És com un piano enrotllat."
+   ]
+  ],
+  [
+   "Quan falla",
+   [
+    "Si una persona té les cèl·lules ciliades molt danyades, de vegades se li pot posar un implant coclear. És un aparell que recull el so i estimula directament el nervi. No torna l'oïda d'abans, però pot ajudar molt a entendre la parla."
+   ]
+  ]
+ ],
+ "v": [
+  "Còclea",
+  "https://ca.wikipedia.org/wiki/C%C3%B2clea"
+ ],
+ "r": [
+  "Decibel",
+  "Tinnitus"
+ ]
+}

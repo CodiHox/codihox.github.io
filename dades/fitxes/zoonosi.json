@@ -1,0 +1,49 @@
+{
+ "paraula": "Zoonosi",
+ "d": [
+  [
+   "pal",
+   "xim 60 80 1;lin 116 80 142 80;per 188 82 1.1 r",
+   "Una zoonosi passa d'un animal a una persona."
+  ],
+  [
+   "pal",
+   "xim 54 84 .85;per 194 86 .9 v;lin 106 66 154 66;lin 154 102 106 102",
+   "De vegades el camí també va al revés, i som nosaltres qui els encomanem."
+  ],
+  [
+   "pal",
+   "per 38 94 .85 v;xim 118 92 .75;arbr 200 90 .9;txtd 120 24 16 una sola salut",
+   "La salut de les persones, dels animals i de la natura va lligada."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És una malaltia que passa dels animals a les persones. La poden causar virus, bacteris, fongs o paràsits. La ràbia, la salmonel·losi i la grip aviària en són exemples."
+   ]
+  ],
+  [
+   "Com arriba fins a nosaltres",
+   [
+    "Hi ha molts camins: una mossegada, un aliment poc cuit, l'aigua o la picada d'un mosquit. Tenir un animal a casa no és un problema si està ben cuidat, vacunat i vigilat per un veterinari.",
+    "El risc creix quan es destrueixen boscos o es comercia amb animals salvatges, perquè entrem en contacte amb microbis que abans no trobàvem."
+   ]
+  ],
+  [
+   "Per què es vigilen",
+   [
+    "La majoria de vegades el microbi no passa d'una persona a una altra, i la història s'acaba aquí. Però alguns s'hi adapten i poden causar una epidèmia. Per això metges, veterinaris i ecòlegs treballen plegats."
+   ]
+  ]
+ ],
+ "v": [
+  "Zoonosi",
+  "https://ca.wikipedia.org/wiki/Zoonosi"
+ ],
+ "r": [
+  "Paràsit",
+  "Vector"
+ ]
+}

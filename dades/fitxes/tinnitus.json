@@ -1,0 +1,49 @@
+{
+ "paraula": "Tinnitus",
+ "d": [
+  [
+   "pal",
+   "cap 78 82 1.1 0;nota 178 56 .9;nota 204 112 .7;creu 190 82 1.3",
+   "La persona sent un so, però a fora no n'hi ha cap."
+  ],
+  [
+   "pal",
+   "altv 56 80 1;lin 118 80 142 80;orel 190 80 1",
+   "Després d'un so molt fort pot aparèixer un xiulet que sol marxar sol."
+  ],
+  [
+   "pal",
+   "orel 66 80 1;lin 108 80 134 80;doc 180 80 1.2",
+   "Si no se'n va, cal explicar-ho a un professional sanitari."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És sentir un xiulet, un brunzit o un altre so que no ve de fora. També se'n diu acúfens. No és cap malaltia, sinó un senyal que pot tenir causes diferents. No és imaginació: qui el té el sent de veritat."
+   ]
+  ],
+  [
+   "Per què passa",
+   [
+    "Una causa freqüent és el soroll. Quan les cèl·lules de l'oïda es fan malbé, el cervell rep menys senyals i sembla que intenti omplir el buit. També pot venir d'un tap de cera, d'una infecció, d'alguns medicaments o de tensió als músculs del coll.",
+    "Molta gent l'ha sentit algun cop després d'un concert. Si marxa sol, sol ser passatger, però avisa que el so era massa fort."
+   ]
+  ],
+  [
+   "Què es pot fer",
+   [
+    "Si dura dies o molesta, cal anar al metge per buscar-ne la causa. No sempre es pot fer desaparèixer, però hi ha tractaments que ajuden a conviure-hi. La millor prevenció és protegir l'oïda."
+   ]
+  ]
+ ],
+ "v": [
+  "Tinnitus",
+  "https://ca.wikipedia.org/wiki/Tinnitus"
+ ],
+ "r": [
+  "Còclea",
+  "Decibel"
+ ]
+}

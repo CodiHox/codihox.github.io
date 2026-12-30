@@ -1,0 +1,49 @@
+{
+ "paraula": "Decibel",
+ "d": [
+  [
+   "pal",
+   "altv 58 84 .7;altv 158 80 1.3",
+   "Com més energia porta el so, més decibels fa."
+  ],
+  [
+   "pal",
+   "txtd 72 32 18 80 dB;caix 72 74 40h 0;txtd 168 32 18 90 dB;caix 168 74 4h 1;txtd 120 126 15 límit per setmana",
+   "Deu decibels més volen dir deu vegades menys temps."
+  ],
+  [
+   "pal",
+   "auri 70 78 1.1;mob 172 76 1.2;txtd 172 134 16 60 %",
+   "Als auriculars, l'OMS recomana no passar del 60 % del volum."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És la unitat que fem servir per dir com de fort és un so. S'escriu dB. El zero no vol dir silenci absolut: és, més o menys, el so més fluix que pot sentir una persona amb bona oïda."
+   ]
+  ],
+  [
+   "Una escala que enganya",
+   [
+    "En un regle, 20 és el doble de 10. En decibels, no. Cada 10 decibels més, l'energia del so es multiplica per deu. Per tant, un so de 90 decibels en porta deu vegades més que un de 80, i cent vegades més que un de 70.",
+    "La nostra oïda no ho nota tant: ens sembla, aproximadament, el doble de fort."
+   ]
+  ],
+  [
+   "Alguns exemples",
+   [
+    "Una conversa normal fa uns 60 decibels. Un assecador de cabells, prop de 100. Una sirena al costat pot arribar a 120, i a aquest nivell n'hi ha prou amb uns segons per fer mal. Allunyar-se de l'altaveu ajuda molt, perquè el so perd força amb la distància."
+   ]
+  ]
+ ],
+ "v": [
+  "Decibel",
+  "https://ca.wikipedia.org/wiki/Decibel"
+ ],
+ "r": [
+  "Còclea",
+  "Tinnitus"
+ ]
+}

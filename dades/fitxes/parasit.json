@@ -1,0 +1,49 @@
+{
+ "paraula": "Paràsit",
+ "d": [
+  [
+   "pal",
+   "glo 74 80 2.2;para 74 80 .8;glo 176 80 2.2",
+   "El paràsit de la malària viu dins dels glòbuls vermells."
+  ],
+  [
+   "pal",
+   "mosq 70 78 1;lin 128 80 152 80;per 192 82 1 r",
+   "Molts paràsits necessiten més d'un animal per completar la vida."
+  ],
+  [
+   "pal",
+   "per 70 82 1.1 v;lin 110 80 134 80;para 186 80 1.4",
+   "L'hoste hi posa el menjar i la casa. El paràsit no dona res a canvi."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És un ésser viu que viu a sobre o a dins d'un altre, n'aprofita l'aliment i li fa mal. L'ésser viu que l'allotja es diu hoste. Al paràsit no li convé matar-lo de pressa, perquè es quedaria sense casa."
+   ]
+  ],
+  [
+   "N'hi ha de moltes menes",
+   [
+    "Els polls, les paparres i les puces viuen a fora del cos. Els cucs intestinals, a dins. I n'hi ha d'una sola cèl·lula, com Plasmodium, que causa la malària. També hi ha plantes paràsites: el vesc xucla la saba dels arbres.",
+    "Els virus també necessiten un hoste, però quan es parla de paràsits normalment ens referim a animals, plantes i protozous."
+   ]
+  ],
+  [
+   "No tota convivència és dolenta",
+   [
+    "De vegades dos éssers vius s'ajuden, i en diem mutualisme. És el cas de les abelles i les flors, o de molts bacteris del teu intestí."
+   ]
+  ]
+ ],
+ "v": [
+  "Paràsit",
+  "https://ca.wikipedia.org/wiki/Par%C3%A0sit"
+ ],
+ "r": [
+  "Vector",
+  "Zoonosi"
+ ]
+}

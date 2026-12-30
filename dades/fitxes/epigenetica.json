@@ -1,0 +1,50 @@
+{
+ "paraula": "Epigenètica",
+ "d": [
+  [
+   "pal",
+   "nenot 120 88 1.7",
+   "Les receptes són les mateixes. Les notes diuen quines cal fer servir."
+  ],
+  [
+   "pal",
+   "adn 120 34 .7 r;lin 92 58 74 82;lin 148 58 166 82;neu 62 112 .8;mus 178 112 .9",
+   "Una neurona i una cèl·lula de múscul tenen el mateix ADN, però en fan servir gens diferents."
+  ],
+  [
+   "pal",
+   "adn 120 92 1.1 g;metl 60 48 1;metl 120 48 1;metl 184 48 1",
+   "Algunes marques són etiquetes químiques enganxades a l'ADN."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És l'estudi dels canvis que regulen quins gens es fan servir, sense modificar les lletres de l'ADN. «Epi» vol dir «a sobre»: són marques que s'hi afegeixen, com notes enganxades en un llibre."
+   ]
+  ],
+  [
+   "Per a què serveix",
+   [
+    "Totes les teves cèl·lules tenen gairebé els mateixos gens, però una neurona no es comporta com una cèl·lula de la pell. Les marques ajuden que cadascuna recordi el seu ofici.",
+    "Algunes canvien amb l'edat o amb l'ambient, per exemple amb el fum del tabac. Per això dos bessons idèntics tenen marques cada cop més diferents."
+   ]
+  ],
+  [
+   "Compte amb les promeses",
+   [
+    "És un camp jove i s'hi venen moltes exageracions. Encara no sabem quines marques són causa i quines són conseqüència, i ningú no pot «reprogramar els teus gens» amb un suplement."
+   ]
+  ]
+ ],
+ "v": [
+  "Epigenètica",
+  "https://ca.wikipedia.org/wiki/Epigen%C3%A8tica"
+ ],
+ "r": [
+  "Metilació de l'ADN",
+  "Genoma",
+  "Diferenciació cel·lular"
+ ]
+}

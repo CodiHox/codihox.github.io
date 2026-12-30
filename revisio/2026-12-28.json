@@ -282,9 +282,181 @@
    ],
    "interessos": "Gabriele Nasello i David Mooney han demanat una patent basada en aquest estudi (US 63/660,392). Ho declara l'estudi.",
    "dubtes": "El resum de l'estudi, a PubMed, confirma el disseny i que «en alguns casos» el forat es va tancar, però no porta xifres. Les xifres només surten del text dels autors al web del VSC. La web de la revista no s'obria. Europa Press confirma el disseny i que alguns forats es van tancar del tot, sense xifres."
+  },
+  {
+   "titol": "Futbol a cegues: sabries dir si juguen dones o homes?",
+   "doi": "10.1371/journal.pone.0362054",
+   "llegit": "estudi",
+   "llegit_a": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13851014/",
+   "segona_font": "https://www.agenciasinc.es/Noticias/ni-los-expertos-distinguen-el-futbol-femenino-del-masculino-cuando-se-oculta-el-genero-de-los-jugadores",
+   "xifres": [
+    {
+     "text": "223 persones de 18 a 71 anys",
+     "diu": "223 data sets were available for analysis. The age ... ranged from 18 to 71 years",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13851014/"
+    },
+    {
+     "text": "24 vídeos de 20 segons",
+     "diu": "We derived six video sequences of 20 seconds from each match ... presented with 24 video sequences",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13851014/"
+    },
+    {
+     "text": "quatre partits, dos de dones i dos d'homes",
+     "diu": "The video sequences were derived from four football matches",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13851014/"
+    },
+    {
+     "text": "55,1 %",
+     "diu": "Overall, the presented video sequences were correctly identified in 55.1% of the trials",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13851014/"
+    },
+    {
+     "text": "50 %",
+     "diu": "chance probability of .50",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13851014/"
+    },
+    {
+     "text": "56,5 % i 55,1 %",
+     "diu": "Taula 3: Active professional (n = 34) 56.5%; Active novice (n = 37) 55.1%",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13851014/"
+    },
+    {
+     "text": "els experts, més segurs",
+     "diu": "Taula 3, confiança abans: Active professional 3.21; Active novice 2.35",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13851014/"
+    },
+    {
+     "text": "la confiança va baixar",
+     "diu": "confidence was higher before (M = 2.61) than after (M = 2.28) completing the task",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13851014/"
+    },
+    {
+     "text": "la pista més triada, la velocitat",
+     "diu": "Taula 2: Speed of the players, 136 (83.4%) before",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13851014/"
+    },
+    {
+     "text": "cap pista no servia",
+     "diu": "none of the individual identification criteria remained significant after Holm correction",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13851014/"
+    },
+    {
+     "text": "les notes eren iguals si no se sabia qui jugava",
+     "diu": "When gender information was not available, ratings for female and male athletes did not differ",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13851014/"
+    }
+   ],
+   "context": [
+    {
+     "diu": "Què és un experiment a cegues i per què evita biaixos",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8308085/"
+    },
+    {
+     "diu": "Algunes orquestres amaguen els candidats darrere d'una pantalla",
+     "font": "https://en.wikipedia.org/wiki/Blind_audition"
+    },
+    {
+     "diu": "Els homes recorren més distància a alta velocitat",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13851014/"
+    }
+   ],
+   "interessos": "Els autors declaren que no en tenen (PubMed 43159345).",
+   "dubtes": "El 55,1 % és una mica superior a l'atzar, i la diferència no sembla casualitat (p = 0,037). La notícia diu «poc més que l'atzar», no «com l'atzar»."
+  },
+  {
+   "titol": "El rellotge amagat a l'ADN d'una papallona viatgera",
+   "doi": "10.1098/rspb.2026.1679",
+   "llegit": "estudi",
+   "llegit_a": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847648/",
+   "segona_font": "https://www.agenciasinc.es/Noticias/un-reloj-epigenetico-revela-la-edad-de-las-mariposas-y-ayuda-a-estudiar-sus-migraciones",
+   "xifres": [
+    {
+     "text": "53 papallones, fins a 30 dies",
+     "diu": "Adult individuals (n = 53) were sampled on days 0, 5, 10, 15, 20, 25 and (one individual) 30",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847648/"
+    },
+    {
+     "text": "tres quartes parts, 1.000 vegades",
+     "diu": "training (75%) and test (25%) sets ... we used 1000 seed sets",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847648/"
+    },
+    {
+     "text": "un error d'uns quatre dies",
+     "diu": "average median absolute error of 4.2 days",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847648/"
+    },
+    {
+     "text": "14 % d'una vida de 30 dies",
+     "diu": "4.2/30 days = 14%, compared with human clocks (e.g. 3.6/90 years = 4.5%)",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847648/"
+    },
+    {
+     "text": "64 gens",
+     "diu": "64 genes that are included in more than 50% of models",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847648/"
+    },
+    {
+     "text": "la majoria de punts, més marques",
+     "diu": "The majority of these loci (80%) showed increased methylation with age",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847648/"
+    },
+    {
+     "text": "deu salvatges: cinc i cinc",
+     "diu": "five individuals from Malta with visible meconium ... five individuals caught in Senegal and Benin",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847648/"
+    },
+    {
+     "text": "40 % de les repeticions",
+     "diu": "We observed a significant difference between ME and LD groups in 40% of seeds",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847648/"
+    },
+    {
+     "text": "2.450 quilòmetres",
+     "diu": "these butterflies had migrated between 2450 and 7320 km",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847648/"
+    },
+    {
+     "text": "1.800 quilòmetres, entre 2 i 8 dies",
+     "diu": "could traverse the approximately 1800 km wide Sahara Desert in between 2.1 and 8.0 days",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847648/"
+    },
+    {
+     "text": "quatre setmanes (context)",
+     "diu": "the adult lifespan is approximately four weeks",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847648/"
+    },
+    {
+     "text": "deu generacions (context)",
+     "diu": "annual multigenerational migration cycles comprising up to 10 successive generations",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847648/"
+    },
+    {
+     "text": "un error d'uns quants anys en persones (context)",
+     "diu": "the error of human epigenetic clocks (1–4 years)",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847648/"
+    }
+   ],
+   "context": [
+    {
+     "diu": "Què és l'epigenètica i la metilació de l'ADN",
+     "font": "https://www.enciclopedia.cat/divulcat/Sobre-epigenetica"
+    },
+    {
+     "diu": "La metilació afegeix marques químiques sense canviar la seqüència",
+     "font": "https://www.eurekalert.org/news-releases/1154573"
+    },
+    {
+     "diu": "L'edat es calculava pel desgast de les ales, que és un mal indicador",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847648/"
+    }
+   ],
+   "interessos": "Els autors declaren que no en tenen (PubMed 43154542).",
+   "dubtes": "Al resum, el rellotge sembla molt precís. Al text, el primer model no distingia bé les papallones salvatges i el van haver d'ajustar amb elles mateixes. La notícia ho explica."
   }
  ],
  "revisar_primer": [
+  "Futbol a cegues (nova): parla d'estereotips de gènere. Mira si el to et sembla just amb tothom.",
+  "Papallones (nova): l'estudi va sacrificar els animals, i la notícia ho diu.",
   "Medicina viva en porcs: la notícia diu que un animal va morir i corregeix una xifra de les notes de premsa. Mira si el to et sembla just.",
   "Son i mòbil: és un tema de benestar. Mira que el to no culpabilitzi.",
   "Gel per als ossos: és la notícia amb la font més fluixa. Se n'ha llegit el resum, i les xifres surten d'un text dels mateixos autors.",

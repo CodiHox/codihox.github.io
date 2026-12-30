@@ -1,0 +1,49 @@
+{
+ "paraula": "Estereotip",
+ "d": [
+  [
+   "pal",
+   "per 52 72 .9 v;per 120 72 .9 r;per 188 72 .9 t;etiq 52 130 .7;etiq 120 130 .7;etiq 188 130 .7",
+   "Són tres persones diferents, però els posem la mateixa etiqueta."
+  ],
+  [
+   "pal",
+   "cap 70 84 1 0;lin 116 70 142 60;etiq 186 52 1;int 186 112 .7",
+   "L'etiqueta arriba abans que la informació."
+  ],
+  [
+   "pal",
+   "per 66 82 1.2 r;lin 108 82 134 82;llis 182 80 1",
+   "Per saber com és algú, cal mirar què fa, no a quin grup pertany."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És una idea simple i fixa sobre com són totes les persones d'un grup: per l'edat, el gènere, el país o la manera de vestir. «Els adolescents són ganduls» n'és un. Segur que en coneixes molts que no ho són."
+   ]
+  ],
+  [
+   "D'on surt",
+   [
+    "El cervell fa grups per anar de pressa. A més, recordem millor els casos que ens donen la raó i oblidem els altres. Els estereotips també s'aprenen de les sèries, els anuncis i les converses.",
+    "No cal ser mala persona per tenir-ne. En tenim tots, sovint sense adonar-nos-en."
+   ]
+  ],
+  [
+   "Quin mal fa",
+   [
+    "Quan jutgem algú per l'estereotip, apareix el prejudici. I si el tractem pitjor per això, és discriminació. Alguns estudis han vist que recordar a algú un estereotip negatiu sobre el seu grup pot fer que rendeixi menys."
+   ]
+  ]
+ ],
+ "v": [
+  "Estereotip",
+  "https://ca.wikipedia.org/wiki/Estereotip"
+ ],
+ "r": [
+  "Experiment a cegues",
+  "Correlació"
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "paraula": "Experiment a cegues",
+ "d": [
+  [
+   "pal",
+   "pin 60 74 1.1;pinb 180 74 1.1;int 60 126 .5;int 180 126 .5",
+   "Una pastilla porta medicament i l'altra no. El pacient no sap quina té."
+  ],
+  [
+   "pal",
+   "vena 58 82 .9;lin 124 82 146 82;bal 194 82 .65",
+   "Qui no té la informació no es pot deixar influir per ella."
+  ],
+  [
+   "groc",
+   "cort 72 88 1;nota 154 62 .9;nota 194 100 .7",
+   "Darrere d'una cortina, només compta com sona la música."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És una prova en què s'amaga una informació a algú perquè no influeixi en el resultat. No cal tapar-se els ulls: n'hi ha prou que la persona no sàpiga, per exemple, quin tractament rep."
+   ]
+  ],
+  [
+   "Simple o doble",
+   [
+    "Si només ho ignora qui participa, és un cec simple. Si tampoc no ho sap qui mesura els resultats, és un doble cec. Serveix perquè un investigador il·lusionat, sense voler, podria veure millores on no n'hi ha.",
+    "Algú de fora guarda la llista en secret fins al final."
+   ]
+  ],
+  [
+   "Prova-ho tu",
+   [
+    "Demana a algú que posi dues marques de galetes en plats numerats sense dir-te quina és cada una. Tasta-les i tria. De vegades la que creies que era la teva preferida no guanya."
+   ]
+  ]
+ ],
+ "v": [
+  "Experiment a cegues",
+  "https://ca.wikipedia.org/wiki/Doble_cec"
+ ],
+ "r": [
+  "Assaig clínic",
+  "Estereotip",
+  "Atzar"
+ ]
+}

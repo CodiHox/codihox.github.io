@@ -1,0 +1,176 @@
+{
+ "id": "2026-12-27",
+ "nota": "Aquest full només recull les dues notícies afegides el 30 de desembre de 2026, la 5 i la 6. Les quatre primeres són anteriors als fulls de revisió.",
+ "noticies": [
+  {
+   "titol": "Han mesurat l'oïda de 946 alumnes de la teva edat",
+   "doi": "10.1055/a-2864-1150",
+   "llegit": "estudi",
+   "llegit_a": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13881432/",
+   "segona_font": "https://www.who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening",
+   "xifres": [
+    {
+     "text": "946 alumnes de 14 a 16 anys, 17 escoles",
+     "diu": "The sample consisted of 946 students, aged 14 to 16 years ... Data collection was carried out in 17 schools",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13881432/"
+    },
+    {
+     "text": "del 2019 al 2023",
+     "diu": "planned for the period from September 2019 to May 2020, but ... data collection was completed in May 2023",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13881432/"
+    },
+    {
+     "text": "25 preguntes",
+     "diu": "It consisted of 25 questions, mainly about the students' listening habits",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13881432/"
+    },
+    {
+     "text": "una mica més del 4 %, un alumne de cada 25",
+     "diu": "unilateral elevation in hearing threshold (25 dB HL or higher) occurred in 4.13% of students at 6,000 Hz and in 4.44% at 8,000 Hz",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13881432/"
+    },
+    {
+     "text": "la majoria no se n'havien adonat",
+     "diu": "Most of the children who had a threshold shift ... were not aware of any hearing impairment prior to the test",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13881432/"
+    },
+    {
+     "text": "26,2 %, tres hores o més",
+     "diu": "26.2% of the subjects reported listening to music with headphones for 3 or more hours a day",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13881432/"
+    },
+    {
+     "text": "gairebé set de cada deu",
+     "diu": "69.45% of respondents felt that the sound at concerts is sometimes too loud",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13881432/"
+    },
+    {
+     "text": "15,9 %",
+     "diu": "only 15.9% of students reported ever having used hearing protection such as earplugs",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13881432/"
+    },
+    {
+     "text": "36,68 %, més d'un de cada tres, un terç",
+     "diu": "The presence of tinnitus was reported by 347 respondents, or 36.68% of the sample ... considerably higher than the usual prevalence",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13881432/"
+    },
+    {
+     "text": "relació molt feble",
+     "diu": "A weak but statistically significant relationship ... at 3,000 Hz (r = 0.132; p < 0.01)",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13881432/"
+    },
+    {
+     "text": "60, 80 i 90 decibels; 40 i 4 hores",
+     "diu": "you can safely listen to a sound level of 80dB for up to 40 hours a week. If the sound level is 90dB, the safe listening time reduces to four hours per week. Taula: 60 dB, conversa normal",
+     "font": "https://www.who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening"
+    },
+    {
+     "text": "100 decibels, 20 minuts",
+     "diu": "Taula: 100dB, 20 mins",
+     "font": "https://www.who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening"
+    },
+    {
+     "text": "10 decibels més, l'energia per deu",
+     "diu": "Definició del decibel: cada 10 dB són deu vegades més energia. Quadra amb la taula: de 80 a 90 dB, de 40 a 4 hores",
+     "font": "https://www.who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening"
+    },
+    {
+     "text": "60 % del volum",
+     "diu": "setting your device's volume level to no more than 60% of maximum",
+     "font": "https://www.who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening"
+    }
+   ],
+   "context": [
+    {
+     "diu": "Les cèl·lules ciliades dels mamífers no es regeneren (mammalian hair cells do not regenerate)",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6556399/"
+    },
+    {
+     "diu": "Límits de temps i volum, taps, descansos i xiulets que no se'n van",
+     "font": "https://www.who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening"
+    },
+    {
+     "diu": "El cribratge dels nadons és l'únic de tot el país",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13881432/"
+    }
+   ],
+   "interessos": "Els autors declaren que no en tenen. L'estudi l'ha pagat l'entitat Audiere NPO (6.000 euros), i una de les dues persones que el signen consta a l'empresa Audiomed OÜ i en un servei d'otorinolaringologia.",
+   "dubtes": "El 36,68 % de tinnitus és molt alt i surt d'una sola pregunta. La notícia avisa que no vol dir que tinguin l'oïda danyada."
+  },
+  {
+   "titol": "Paràsits de la malària humana en ximpanzés que viuen amb persones",
+   "doi": "10.1126/sciadv.aed1877",
+   "llegit": "estudi",
+   "llegit_a": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826980/",
+   "segona_font": "https://www.agenciasinc.es/Noticias/los-parasitos-de-la-malaria-circulan-entre-humanos-y-grandes-simios-que-viven-en-estrecho-contacto",
+   "xifres": [
+    {
+     "text": "349 mostres: 107 persones, 165 ximpanzés, 77 goril·les",
+     "diu": "Taula 4, total: 107 human, 165 chimpanzee, 77 gorilla, 349",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826980/"
+    },
+    {
+     "text": "del 2018 al 2022",
+     "diu": "This multiyear observational study was conducted between 2018 and 2022",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826980/"
+    },
+    {
+     "text": "més de 400 metres; a la mateixa habitació",
+     "diu": "high (apes and humans sleeping in the same room or within 10 m), moderate (10 to 400 m), and low (>400 m)",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826980/"
+    },
+    {
+     "text": "38,1 %",
+     "diu": "the overall prevalence of Plasmodium was 38.1% (133 of 349)",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826980/"
+    },
+    {
+     "text": "17 casos, un de cada vuit",
+     "diu": "17 infeccions atípiques: 12.8% al resum (17 de 133) i 13.4% al text (17 de 127)",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826980/"
+    },
+    {
+     "text": "13 en cases, 4 en santuaris, cap als dos boscos",
+     "diu": "Most atypical infections occurred in domestic environments (13 of 17), whereas four cases were identified in sanctuary settings ... No atypical infections were detected at the wild sites",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826980/"
+    },
+    {
+     "text": "una persona que no havia viatjat",
+     "diu": "one notable case of P. malariae-like infection was detected in a ... individual ... with no travel history",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826980/"
+    },
+    {
+     "text": "287 milions de casos i 634.000 morts el 2025 (context)",
+     "diu": "In 2025, 287 million malaria cases and 634 000 deaths",
+     "font": "https://www.who.int/news-room/fact-sheets/detail/malaria"
+    },
+    {
+     "text": "més de la meitat dels microbis (context)",
+     "diu": "an estimated 60 to 75% of all pathogens affecting humans being of zoonotic origin",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826980/"
+    }
+   ],
+   "context": [
+    {
+     "diu": "Transmissió per la femella d'Anopheles, símptomes, i tres quartes parts de les morts de la regió africana en menors de cinc anys",
+     "font": "https://www.who.int/news-room/fact-sheets/detail/malaria"
+    },
+    {
+     "diu": "Plasmodium falciparum ve d'un paràsit dels goril·les",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826980/"
+    },
+    {
+     "diu": "«Nuestro estudio no demuestra que los grandes simios sean una fuente de infecciones recurrentes de malaria en las personas»",
+     "font": "https://www.agenciasinc.es/Noticias/los-parasitos-de-la-malaria-circulan-entre-humanos-y-grandes-simios-que-viven-en-estrecho-contacto"
+    }
+   ],
+   "interessos": "Els autors declaren que no en tenen (PubMed 43124177).",
+   "dubtes": "L'estudi dona dos percentatges per als mateixos 17 casos, 12,8 % i 13,4 %, i es contradiu quan els reparteix entre ximpanzés i goril·les. La notícia només diu 17 casos i «més o menys un de cada vuit», que val per a tots dos."
+  }
+ ],
+ "revisar_primer": [
+  "Oïda i auriculars: és un tema de salut amb alumnes de la mateixa edat. Mira que no espanti qui té xiulets.",
+  "Malària: parla de morts de nens petits i d'animals capturats il·legalment.",
+  "Les fitxes noves del glossari parteixen de coneixement general de biologia, sense una font per a cada frase."
+ ]
+}

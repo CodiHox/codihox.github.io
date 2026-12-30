@@ -508,6 +508,230 @@
     ]
    ],
    "dibuix": "os"
+  },
+  {
+   "tema": "Ciència amb lupa",
+   "titol": "Futbol a cegues: sabries dir si juguen dones o homes?",
+   "entrada": "Un equip alemany ha convertit partits de veritat en punts que es mouen. Sense veure cares ni cossos, el públic encertava poc més que tirant una moneda, i els experts tampoc no se'n sortien millor.",
+   "dibuix": "camp",
+   "context": [
+    [
+     "Etiquetes que van més de pressa que tu",
+     [
+      "El cervell classifica tot el que veu. És útil: no cal estudiar cada gos per saber que és un gos. El problema arriba quan fem el mateix amb les persones i donem per fet com són només pel grup on les hem posat. D'això en diem estereotip.",
+      "Un exemple inventat: dues redaccions idèntiques, una signada per un alumne amb fama de treure bones notes i l'altra per un que en treu de dolentes. És fàcil que la primera sembli millor. I qui les corregeix pot estar convençut que ha estat just."
+     ]
+    ],
+    [
+     "Tapar-se els ulls per veure-hi millor",
+     [
+      "La ciència fa temps que coneix aquest parany, i té un truc: amagar la informació que ens pot enganyar. És un experiment a cegues.",
+      "Es fa sovint per provar medicaments. Els pacients no saben si prenen el medicament o una pastilla sense efecte. Si ho sabessin, podrien trobar-se millor només perquè ho esperen. També es fa fora de la ciència: algunes orquestres escolten els músics darrere d'una pantalla, perquè només compti com toquen."
+     ]
+    ],
+    [
+     "Encertar per casualitat",
+     [
+      "Imagina't un examen de vertader o fals sobre un tema que no has vist mai. Si respons a l'atzar, n'encertaràs més o menys la meitat. No vol dir que en sàpigues la meitat: vol dir que no en saps res.",
+      "Per això, quan només hi ha dues respostes possibles, el punt de partida no és el zero, sinó el 50 %. Per demostrar que algú en sap, ha de quedar clarament per sobre."
+     ]
+    ]
+   ],
+   "pausa": "Si només veiessis punts que es mouen per un camp de futbol, en què et fixaries per saber si juguen dones o homes?",
+   "noticia": [
+    [
+     "Una frase que se sent molt",
+     [
+      "«El futbol femení és més avorrit, tàcticament no és el mateix.» Potser ho has sentit dir. Investigadors de la Universitat Alemanya de l'Esport, a Colònia, es van fer una pregunta: aquesta diferència es veu de debò, o la veiem perquè ja sabem qui juga?",
+      "Per saber-ho, calia amagar qui jugava sense amagar el joc."
+     ]
+    ],
+    [
+     "Com ho han fet",
+     [
+      "Van agafar quatre partits de seleccions europees, dos de dones i dos d'homes. En van treure les posicions de les jugadores, els jugadors i la pilota, i les van dibuixar sobre un camp: punts blaus, punts verds i un punt taronja. Ni cares, ni cabells, ni samarretes.",
+      "Després van ensenyar 24 vídeos de 20 segons a 223 persones de 18 a 71 anys. N'hi havia que jugaven o entrenaven, n'hi havia que eren aficionades i n'hi havia que no hi entenien gens. A cada vídeo havien de dir si era un partit de dones o d'homes."
+     ]
+    ],
+    [
+     "Què han trobat",
+     [
+      "Van encertar el 55,1 % de les vegades. Tirant una moneda n'haurien encertat al voltant del 50 %. És una mica més que l'atzar, però molt poc.",
+      "I els experts? El grup que deia tenir més experiència jugant o entrenant va encertar el 56,5 %. El que deia tenir-ne menys, el 55,1 %. La diferència és tan petita que pot ser casualitat."
+     ]
+    ],
+    [
+     "Estar segur no és encertar",
+     [
+      "Abans de començar, qui es considerava expert se sentia més segur que els altres. Però les persones més segures no van encertar més. Després de la prova, en general, la confiança va baixar.",
+      "Tothom tenia les seves pistes. Abans de la prova, la més triada era la velocitat dels jugadors. Però no es va veure que cap pista servís per encertar més."
+     ]
+    ],
+    [
+     "El que l'estudi no diu",
+     [
+      "No diu que el futbol de dones i el d'homes siguin idèntics. Altres estudis, fets amb aparells que ho mesuren tot, troben que els homes corren més metres a alta velocitat. El que diu aquest és que, sense saber qui juga, la diferència en la manera de moure's pel camp costa molt de veure.",
+      "Un estudi anterior, d'un altre equip, va fer una cosa semblant. Quan la gent veia jugades normals, puntuava millor els homes. Quan les imatges estaven desenfocades i no se sabia qui jugava, les notes eren iguals."
+     ]
+    ]
+   ],
+   "importa": "Una opinió pot semblar una observació i ser un estereotip. La manera de saber-ho és la mateixa per al futbol, per a una feina o per a una nota: tapar l'etiqueta i tornar a mirar. Quan algú diu «es veu de seguida», pots preguntar si també es veuria sense saber de qui es tracta.",
+   "prova": [
+    3
+   ],
+   "compte": "Només hi havia quatre partits, i els de dones eren d'una fase final, mentre que els d'homes eren de classificació. Els punts amaguen moltes coses que sí que es veuen en un partit, com la força o els gestos. L'experiència la deia cadascú, sense comprovar-la. L'estudi és el primer d'aquest tipus i cal repetir-lo.",
+   "glossari": [
+    [
+     "Estereotip",
+     "Idea simple i fixa sobre com són totes les persones d'un grup."
+    ],
+    [
+     "Experiment a cegues",
+     "Prova en què s'amaga una informació perquè no influeixi en el resultat."
+    ],
+    [
+     "Atzar",
+     "Allò que passa per casualitat i no es pot preveure."
+    ]
+   ],
+   "preguntes": [
+    "En quines situacions de l'institut es podria fer servir el truc de tapar l'etiqueta? En quines seria mala idea?",
+    "Si volguessis repetir l'estudi i millorar-lo, què hi canviaries?"
+   ],
+   "fonts": [
+    [
+     "Estudi original a PubMed, PLOS One (en anglès). DOI 10.1371/journal.pone.0362054",
+     "https://pubmed.ncbi.nlm.nih.gov/43159345/"
+    ],
+    [
+     "L'estudi sencer, a PubMed Central (en anglès)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC13851014/"
+    ],
+    [
+     "Ni los expertos distinguen el fútbol femenino del masculino, Agència SINC (en castellà)",
+     "https://www.agenciasinc.es/Noticias/ni-los-expertos-distinguen-el-futbol-femenino-del-masculino-cuando-se-oculta-el-genero-de-los-jugadores"
+    ],
+    [
+     "Per què es fan experiments a cegues (en anglès)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8308085/"
+    ],
+    [
+     "Les audicions a cegues de les orquestres, Viquipèdia (en anglès)",
+     "https://en.wikipedia.org/wiki/Blind_audition"
+    ]
+   ]
+  },
+  {
+   "tema": "Cèl·lula i genètica",
+   "titol": "El rellotge amagat a l'ADN d'una papallona viatgera",
+   "entrada": "Unes marques químiques sobre l'ADN canvien amb els dies. Un equip liderat des de Barcelona i Uppsala les ha fet servir per calcular l'edat de papallones que creuen el Sàhara.",
+   "dibuix": "papallona",
+   "context": [
+    [
+     "Lletres i marques",
+     [
+      "L'ADN és com un llibre de receptes escrit amb quatre lletres. Totes les receptes juntes, el llibre sencer, són el genoma. Gairebé totes les teves cèl·lules en porten una còpia igual.",
+      "Però al llibre també hi ha marques, com si algú hi hagués enganxat notes: aquesta recepta sí, aquesta altra ara no. Les marques no canvien cap lletra, però influeixen en quins gens es fan servir. L'epigenètica estudia aquestes marques."
+     ]
+    ],
+    [
+     "Una etiqueta molt petita",
+     [
+      "Una de les marques més conegudes és la metilació de l'ADN. La cèl·lula enganxa a una lletra una etiqueta química minúscula, el grup metil. N'hi pot posar i també en pot treure.",
+      "Amb els anys, el dibuix que formen aquestes etiquetes va canviant, i en alguns llocs ho fa sempre d'una manera semblant. En les persones ja es fa servir per calcular l'edat d'algú a partir d'una mica de sang, amb un error d'uns quants anys. És un rellotge epigenètic."
+     ]
+    ],
+    [
+     "Una viatgera de quatre setmanes",
+     [
+      "La migradora dels cards és una papallona taronja i negra que pots veure a Catalunya. Un cop surt de la crisàlide, viu unes quatre setmanes. I en tan poc temps pot volar milers de quilòmetres, entre Europa i l'Àfrica.",
+      "Cap papallona no fa tot el viatge d'anada i tornada. És una cursa de relleus: el circuit complet necessita fins a deu generacions."
+     ]
+    ]
+   ],
+   "pausa": "Trobes una papallona al camp. Com podries saber quants dies té, si no l'has vist néixer?",
+   "noticia": [
+    [
+     "Un error de quatre anys no serveix",
+     [
+      "Per estudiar una migració cal saber l'edat de qui viatja. Fins ara, en les papallones, sovint es mirava si tenien les ales gastades. Però una papallona jove que ha passat una tempesta pot semblar vella.",
+      "Un equip de l'Institut Botànic de Barcelona i de la Universitat d'Uppsala, a Suècia, va pensar en el rellotge epigenètic. Hi havia dos dubtes. Els insectes tenen molt poca metilació. I un error d'uns anys, que en una persona és acceptable, no serveix de res en un animal que viu un mes."
+     ]
+    ],
+    [
+     "Com ho han fet",
+     [
+      "Van criar papallones al laboratori i en van analitzar 53, des d'acabades de sortir de la crisàlide fins a una de 30 dies. Per llegir-ne l'ADN, les van haver de sacrificar.",
+      "Amb tres quartes parts de les papallones, un programa d'ordinador va aprendre quines marques canvien amb l'edat. Amb les altres, que el programa no havia vist mai, van comprovar si l'encertava. És com estudiar amb uns exercicis i examinar-se amb uns altres. Ho van repetir 1.000 vegades, canviant els grups cada cop."
+     ]
+    ],
+    [
+     "Què han trobat",
+     [
+      "El rellotge funciona, amb un error d'uns quatre dies. Hi ha 64 gens que hi surten una vegada i una altra. En la majoria dels punts que serveixen de rellotge, com més vella és la papallona, més marques hi ha.",
+      "Quatre dies és poc? Depèn. En una vida de 30, és un 14 %. El rellotge de les persones és més precís, però s'ha fet amb moltíssimes més mostres."
+     ]
+    ],
+    [
+     "Fora del laboratori és més difícil",
+     [
+      "Després ho van provar amb deu papallones salvatges: cinc de Malta, acabades de sortir de la crisàlide, i cinc del Senegal i de Benín, que havien vingut volant des d'Europa. El primer rellotge no les distingia bé. El van haver d'ajustar, i llavors les viatgeres sortien, de mitjana, més grans, com s'esperava. Però només en el 40 % de les repeticions la diferència era prou clara.",
+      "Com sabien d'on venien? Les ales en guarden la pista. L'eruga menja plantes i incorpora la química del lloc on creix, que és diferent a cada regió. Així van calcular que les viatgeres havien fet com a mínim 2.450 quilòmetres.",
+      "Amb l'edat i la distància van fer un altre càlcul: una papallona podria creuar els 1.800 quilòmetres del Sàhara en un temps d'entre 2 i 8 dies."
+     ]
+    ],
+    [
+     "Què falta per saber",
+     [
+      "Els autors demanen prudència. Viure en una gàbia, amb menjar i sense vent, no és com viure al camp, i això pot canviar les marques. Caldria criar papallones en espais més semblants a la natura i provar-ho amb moltes més de salvatges."
+     ]
+    ]
+   ],
+   "importa": "Saber l'edat d'un insecte sembla una curiositat, però pot ser molt útil. Els autors creuen que ajudaria a controlar plagues, a protegir espècies en perill i fins i tot a la salut pública, perquè alguns insectes transmeten malalties. I recorda una idea important: l'ADN no és només un text. També compta com està marcat.",
+   "prova": [
+    2
+   ],
+   "compte": "L'estudi s'ha fet amb papallones, i només deu eren salvatges. El temps per creuar el Sàhara és un càlcul: ningú no n'ha seguit cap durant el viatge. No diu res sobre l'envelliment de les persones ni sobre com frenar-lo.",
+   "glossari": [
+    [
+     "Epigenètica",
+     "Estudi dels canvis que regulen l'ús dels gens sense modificar les lletres de l'ADN."
+    ],
+    [
+     "Metilació de l'ADN",
+     "Marca química petita que s'enganxa a l'ADN i pot influir en l'ús d'un gen."
+    ],
+    [
+     "Genoma",
+     "Tot l'ADN d'un ésser viu."
+    ]
+   ],
+   "preguntes": [
+    "Per a l'estudi es van sacrificar papallones. En quins casos et sembla justificat, i en quins no?",
+    "Una empresa et ven un test que diu la teva «edat de debò» a partir de l'ADN. Què li preguntaries abans de comprar-lo?"
+   ],
+   "fonts": [
+    [
+     "Estudi original a PubMed, Proceedings of the Royal Society B (en anglès). DOI 10.1098/rspb.2026.1679",
+     "https://pubmed.ncbi.nlm.nih.gov/43154542/"
+    ],
+    [
+     "L'estudi sencer, a PubMed Central (en anglès)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847648/"
+    ],
+    [
+     "Un reloj epigenético revela la edad de las mariposas, Agència SINC (en castellà)",
+     "https://www.agenciasinc.es/Noticias/un-reloj-epigenetico-revela-la-edad-de-las-mariposas-y-ayuda-a-estudiar-sus-migraciones"
+    ],
+    [
+     "Nota del CSIC a EurekAlert (en anglès)",
+     "https://www.eurekalert.org/news-releases/1154573"
+    ],
+    [
+     "Sobre l'epigenètica, Divulcat, Enciclopèdia Catalana",
+     "https://www.enciclopedia.cat/divulcat/Sobre-epigenetica"
+    ]
+   ]
   }
  ]
 }
