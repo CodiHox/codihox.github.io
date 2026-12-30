@@ -15,13 +15,14 @@ const T={'.html':'text/html','.js':'text/javascript','.json':'application/json'}
 const srv=createServer((q,r)=>{try{const p=normalize(decodeURIComponent(q.url.split('?')[0]));const b=readFileSync(join(ARREL,p==='/'?'index.html':p));r.writeHead(200,{'content-type':T[extname(p)||'.html']||'application/octet-stream'});r.end(b)}catch{r.writeHead(404);r.end()}});
 await new Promise(r=>srv.listen(0,'127.0.0.1',r));
 const U=PUB?llegeix('configuracio.json').adreca:`http://127.0.0.1:${srv.address().port}/`,I=llegeix('dades/index.json'),P=[];
-const rutes=['inici','noticies','debat','debats','sinapsi','canals','podcasts','llibres','articles','joc','glossari','sobre'];
+const rutes=['inici','noticies','debat','debats','sinapsi','canals','podcasts','llibres','articles','jocs','joc','connexions','ordena','glossari','sobre'];
 I.edicions.forEach((d,i)=>{if(ed&&d.id!==ed&&i%10)return;rutes.push('debat-'+d.id,...d.noticies.map((_,j)=>`n-${d.id}-${j+1}`))});
 const seves=ed&&new Set(I.edicions.find(d=>d.id===ed)?.noticies.flatMap(n=>n.glossari.map(g=>g[0])));
 I.fitxes.forEach((w,i)=>{if(!ed||seves.has(w)||!(i%10))rutes.push('paraula-'+slug(w))});
 if(fotos)mkdirSync(fotos,{recursive:true});
 const b=await chromium.launch(PUB&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{});
-for(const [nom,o] of [['mobil',{viewport:{width:390,height:844},isMobile:true,hasTouch:true}],['ordinador',{viewport:{width:1280,height:900}}]]){
+// Mòbil i ordinador es proven alhora
+await Promise.all([['mobil',{viewport:{width:390,height:844},isMobile:true,hasTouch:true}],['ordinador',{viewport:{width:1280,height:900}}]].map(async([nom,o])=>{
  const c=await b.newContext(o),p=await c.newPage();let on='';
  await c.route(/^https:\/\/fonts\./,r=>r.continue());
  p.on('pageerror',x=>P.push(`${nom} ${on}: ${x.message}`));
@@ -44,7 +45,19 @@ for(const [nom,o] of [['mobil',{viewport:{width:390,height:844},isMobile:true,ha
  on='#joc';await p.goto(U+on);await p.waitForSelector('#tec button');
  for(let i=0;i<8;i++)await p.click('#tec [data-k=A]');await p.click('#tec [data-k=Enter]');
  if(await p.locator('#tau .fila').first().locator('.r0,.r1,.r2').count()<5)P.push(`${nom}: el joc no respon`);
- await c.close()}
+ // Connexions i «Ordena el procés»: es resolen sencers amb les dades
+ const JX=llegeix('dades/jocs.json');on='#connexions';await p.goto('about:blank');await p.goto(U+on);await p.waitForSelector('#cta button');
+ {const w=await p.$$eval('#cta button',b=>b.map(x=>x.dataset.w)),j=JX.connexions.find(j=>j.grups.every(g=>g[1].every(x=>w.includes(x))));
+  if(w.length!==16||!j)P.push(`${nom} ${on}: no surten les 16 paraules d'un joc`);
+  else{const surt=await p.$$eval('#cta button',b=>b.filter(x=>x.clientWidth<55||x.scrollWidth>x.clientWidth+1||x.firstChild.scrollWidth>x.clientWidth+1||x.scrollHeight>x.clientHeight+1).map(x=>x.dataset.w));if(surt.length)P.push(`${nom} ${on}: no hi caben ${surt.join(', ')}`);
+   for(const g of j.grups){for(const x of g[1])await p.click(`#cta [data-w="${x}"]`);await p.click('#cpro')}
+   if(!await p.isVisible('#cfi')||await p.locator('#cgr li').count()!==4)P.push(`${nom} ${on}: el joc no s'acaba bé`)}}
+ on='#ordena';await p.goto('about:blank');await p.goto(U+on);await p.waitForSelector('#oll button');
+ {const t=await p.textContent('#osub'),q=JX.ordena.find(x=>x.titol===t);
+  if(!q)P.push(`${nom} ${on}: no surt cap procés`);
+  else{for(let i=0;i<6;i++){const a=await p.$$eval('#oll span',s=>s.map(x=>x.textContent)),k=a.indexOf(q.passos[i]);if(k!==i){await p.click(`#oll [data-i="${k}"]`);await p.click(`#oll [data-i="${i}"]`)}}
+   await p.click('#opro');if(!await p.isVisible('#ofi')||await p.locator('#oll .be').count()!==6)P.push(`${nom} ${on}: el joc no s'acaba bé`)}}
+ await c.close()}));
 await b.close();srv.close();
 if(P.length){console.log(`EL WEB TÉ ${P.length} PROBLEMES:\n- `+[...new Set(P)].join('\n- '));process.exitCode=1}
 else console.log(`Web correcte: ${rutes.length} pàgines provades al mòbil i a l'ordinador, sense errors.`);

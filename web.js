@@ -16,7 +16,7 @@ const card=(n,big)=>`<a class="c${big?' big':''}" href="#${e(n.id)}">${pic(n)}<d
 $('data').textContent='Edició del '+E[0].data;
 $('port').innerHTML=N.filter(n=>n.ed===E[0].id).map((n,i)=>card(n,!i)).join('');
 const fo=f=>`<div class="fo"><b>Fonts</b><br>${f.map(x=>`<a href="${url(x[1])}" target="_blank" rel="noopener">${e(x[0])}</a>`).join('<br>')}</div>`,ps=t=>t.map(x=>`<p>${e(x)}</p>`).join('');
-$('duo').innerHTML=(E[0].mite?`<a href="#debat">${icona(E[0].mite)}<b>Cert o fals?</b><h2>«${e(E[0].mite.frase)}»</h2><span>Comprova-ho</span></a>`:'')+(E[0].dilema?`<a href="#debat"><b>El dilema</b><h2>${e(E[0].dilema.titol)}</h2><span>Pensa-hi i debat</span></a>`:'')+'<a href="#joc"><b>Joc</b><h2>Les paraules de la setmana</h2><span>Endevina-les en sis intents</span></a>';
+$('duo').innerHTML=(E[0].mite?`<a href="#debat">${icona(E[0].mite)}<b>Cert o fals?</b><h2>«${e(E[0].mite.frase)}»</h2><span>Comprova-ho</span></a>`:'')+(E[0].dilema?`<a href="#debat"><b>El dilema</b><h2>${e(E[0].dilema.titol)}</h2><span>Pensa-hi i debat</span></a>`:'')+'<a href="#jocs"><b>Jocs</b><h2>Paraules, connexions i processos</h2><span>Juga als tres d\'aquesta setmana</span></a>';
 // Debats: a la pàgina del debat hi ha els tres últims. Quan n'hi ha més, surt l'enllaç a la llista sencera, que va per pàgines de 12.
 const PER=12,Q=E.filter(x=>x.mite||x.dilema);
 const ldeb=o=>`<ul>${o.map(x=>`<li><a href="#debat-${e(x.id)}"><b>${e(x.data)}</b>${x.dilema?`<strong>${e(x.dilema.titol)}</strong>`:''}${x.mite?`<span>Cert o fals? «${e(x.mite.frase)}»</span>`:''}</a></li>`).join('')}</ul>`;
@@ -89,12 +89,58 @@ $('bpis').addEventListener('click',()=>{J.p=true;salva();$('pis').hidden=false;$
 $('set').addEventListener('click',v=>{const b=v.target.closest('button');if(b)obre(+b.dataset.i)});
 $('seg').addEventListener('click',()=>{const t=sis(),o=[1,2,3,4,5].map(x=>(J.i+x)%6).find(x=>!llest(t[x]));if(o!=null){obre(o);scrollTo(0,0);document.querySelector('#p-joc h1').focus({preventScroll:true})}});
 $('cop').addEventListener('click',async()=>{const t=`Codi Hox, paraula ${J.i+1} de la setmana: ${J.g.includes(J.w)?J.g.length:'X'}/6\n`+J.g.map(g=>nota(g,J.w).map(x=>['⬜','🟨','🟩'][x]).join('')).join('\n');try{await navigator.clipboard.writeText(t);$('avis').textContent='Resultat copiat'}catch{$('avis').textContent='No s\'ha pogut copiar'}});
+// Connexions i «Ordena el procés»: el de cada setmana és fixat a dades/jocs.json. Si una setmana no hi és, se segueix l'ordre de la llista.
+let JX=null,fets={};try{fets=JSON.parse(localStorage.getItem('jocs-set')||'{}')||{}}catch{}
+const LIM=4,jocDe=(t,id)=>{const [k,n]=setmana(),L=JX[t],s=JX.setmanes[k]?.[t==='connexions'?0:1],j=L.find(x=>x.id===(id||s))||L[mod(n,L.length)],c=k+':'+t+':'+j.id;return {j,k:c,g:Array.isArray(fets[c])?fets[c].filter(Array.isArray):[]}};
+const desaX=q=>{const k=setmana()[0];for(const x in fets)if(!x.startsWith(k))delete fets[x];fets[q.k]=q.g;try{localStorage.setItem('jocs-set',JSON.stringify(fets))}catch{}};
+// Barreja sempre igual per al mateix joc: tothom comença amb el mateix tauler
+const daus=s=>{let h=7;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const barreja=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const k=Math.floor(r()*(i+1));[a[i],a[k]]=[a[k],a[i]]}return a};
+const mesInfo=j=>j.mes?`Per saber-ne més: <a href="${e(j.mes[1])}">${e(j.mes[0])}</a>`:'';
+const copia=async(t,on)=>{try{await navigator.clipboard.writeText(t);$(on).textContent='Resultat copiat'}catch{$(on).textContent='No s\'ha pogut copiar'}};
+let CX=null;
+const grup=w=>CX.j.grups.findIndex(g=>g[1].includes(w)),quants=g=>Math.max(...CX.j.grups.map(x=>g.filter(w=>x[1].includes(w)).length));
+const estatC=()=>{const ok=CX.g.filter(g=>quants(g)===4).map(g=>grup(g[0])),err=CX.g.length-ok.length;return {ok,err,fi:ok.length===4||err>=LIM}};
+const obreC=id=>{const t=jocDe('connexions',id),w=t.j.grups.flatMap(g=>g[1]);CX={...t,g:t.g.filter(g=>g.length===4&&g.every(x=>w.includes(x))),tria:[],ordre:barreja(w,daus(t.j.id))};$('cavis').textContent='';pintaC()};
+const marcaC=()=>{for(const b of $('cta').children)b.setAttribute('aria-pressed',CX.tria.includes(b.dataset.w));$('cpro').disabled=CX.tria.length!==4;$('cdes').disabled=!CX.tria.length};
+const pintaC=()=>{const s=estatC(),G=CX.j.grups,v=s.fi?[...s.ok,...[0,1,2,3].filter(i=>!s.ok.includes(i))]:s.ok;
+ $('csub').textContent=s.fi?'Partida acabada':`Troba quatre grups. Errors: ${s.err} de ${LIM}`;
+ $('cgr').innerHTML=v.map(i=>`<li class="g${i}"><b>${e(G[i][0])}</b>${G[i][1].map(e).join(', ')}${s.fi?`<p>${e(G[i][2])}</p>`:''}</li>`).join('');
+ $('cta').innerHTML=s.fi?'':CX.ordre.filter(w=>!s.ok.includes(grup(w))).map(w=>`<button type="button" data-w="${e(w)}" style="--l:${Math.max(...w.split(' ').map(x=>x.length))}"><span>${e(w)}</span></button>`).join('');
+ $('cta').hidden=$('cbo').hidden=s.fi;$('cfi').hidden=!s.fi;marcaC();
+ if(s.fi){const b=s.ok.length===4;$('cft').textContent=b?(s.err?'Molt bé, els has trobat tots!':'Perfecte, sense cap error!'):`N'has trobat ${s.ok.length} de 4`;$('cfp').textContent=(b?'':'A dalt tens tots els grups. ')+'Dilluns hi haurà unes connexions noves.';$('cme').innerHTML=mesInfo(CX.j);$('cme').hidden=!CX.j.mes}};
+$('cta').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;const w=b.dataset.w,k=CX.tria.indexOf(w);$('cavis').textContent='';if(k>=0)CX.tria.splice(k,1);else if(CX.tria.length<4)CX.tria.push(w);else $('cavis').textContent='Ja en tens quatre. Desmarca\'n una per canviar-la.';marcaC()});
+$('cdes').addEventListener('click',()=>{CX.tria=[];$('cavis').textContent='';marcaC()});
+$('cbar').addEventListener('click',()=>{CX.ordre=barreja(CX.ordre,Math.random);pintaC()});
+$('cpro').addEventListener('click',()=>{const g=CX.tria;if(g.length!==4)return;if(CX.g.some(x=>x.every(w=>g.includes(w)))){$('cavis').textContent='Aquest grup ja l\'has provat';return}
+ const n=quants(g);CX.g.push([...g]);desaX(CX);if(n===4)CX.tria=[];pintaC();const s=estatC();$('cavis').textContent=n===4?`Sí! ${CX.j.grups[grup(g[0])][0]}`:s.fi?'S\'han acabat els intents':n===3?'Gairebé! N\'hi ha tres que van juntes':'No, aquestes quatre no van juntes';if(s.fi){$('cavis').textContent='';$('cft').focus({preventScroll:true});$('cfi').scrollIntoView({block:'nearest'})}});
+$('ccop').addEventListener('click',()=>copia('Codi Hox, connexions de la setmana\n'+CX.g.map(g=>g.map(w=>['🟨','🟩','🟥','🟪'][grup(w)]).join('')).join('\n'),'cavis'));
+let OX=null;
+const estatO=()=>{const u=OX.g.at(-1)||[],ok=u.filter((x,i)=>x===i).length,be=ok===OX.j.passos.length;return {u,ok,be,fi:be||OX.g.length>=LIM}};
+const obreO=id=>{const t=jocDe('ordena',id),n=t.j.passos.length,r=daus(t.j.id),z=t.j.passos.map((_,i)=>i);let a=z;while(a.some((x,i)=>x===i))a=barreja(z,r);
+ OX={...t,g:t.g.filter(g=>g.length===n&&z.every(i=>g.includes(i))),sel:-1};OX.a=[...(OX.g.at(-1)||a)];$('oavis').textContent='';pintaO()};
+const pintaO=()=>{const s=estatO(),n=OX.j.passos.length;$('osub').textContent=OX.j.titol;
+ $('oll').innerHTML=(s.fi?OX.j.passos.map((_,i)=>i):OX.a).map((x,i)=>{const b=s.u[i]===i;return `<li><button type="button" data-i="${i}"${b||s.fi?` class="${b?'be':'era'}" aria-disabled="true"`:` aria-pressed="${OX.sel===i}"`}><b>${i+1}</b><span>${e(OX.j.passos[x])}</span>${b?'<i role="img" aria-label="ben posat">✓</i>':''}</button></li>`}).join('');
+ $('obo').hidden=s.fi;$('ofi').hidden=!s.fi;
+ if(s.fi){$('oft').textContent=s.be?(OX.g.length>1?`Molt bé! Ho has ordenat en ${OX.g.length} intents`:'Perfecte, a la primera!'):'Aquest era l\'ordre';$('ofp').textContent=OX.j.explica;$('ome').innerHTML=mesInfo(OX.j);$('ome').hidden=!OX.j.mes}};
+$('oll').addEventListener('click',v=>{const b=v.target.closest('button');if(!b||b.hasAttribute('aria-disabled'))return;const i=+b.dataset.i,k=OX.sel;
+ if(k<0||k===i){OX.sel=k===i?-1:i;$('oavis').textContent=k===i?'':'Ara toca el pas amb què el vols canviar'}else{[OX.a[i],OX.a[k]]=[OX.a[k],OX.a[i]];OX.sel=-1;$('oavis').textContent=`Has canviat el ${Math.min(i,k)+1} i el ${Math.max(i,k)+1}`}
+ pintaO();$('oll').querySelector(`[data-i="${i}"]`).focus({preventScroll:true})});
+$('opro').addEventListener('click',()=>{const u=estatO().u;if(u.length&&u.every((x,i)=>x===OX.a[i])){$('oavis').textContent='Canvia algun pas de lloc abans de tornar-ho a comprovar';return}
+ OX.g.push([...OX.a]);OX.sel=-1;desaX(OX);pintaO();const s=estatO(),q=LIM-OX.g.length;if(s.fi){$('oavis').textContent='';$('oft').focus({preventScroll:true});$('ofi').scrollIntoView({block:'nearest'})}else $('oavis').textContent=`${s.ok?`${s.ok} de ${OX.j.passos.length} al seu lloc`:'Encara no n\'hi ha cap al seu lloc'}. ${q>1?`Et queden ${q} comprovacions`:'Et queda una comprovació'}`});
+$('ocop').addEventListener('click',()=>copia(`Codi Hox, ordena el procés: ${OX.j.titol}\n`+OX.g.map(g=>g.map((x,i)=>x===i?'🟩':'⬜').join('')).join('\n'),'oavis'));
+// Només a la vista prèvia: permet repassar tots els jocs preparats, també els de les setmanes que venen
+if(DINS)carrega('jocs.json').then(D=>{for(const [t,p,obre] of [['connexions','cgr',obreC],['ordena','oll',obreO]]){const q=document.createElement('div'),S=Object.entries(D.setmanes),k=t==='connexions'?0:1;q.className='prv';
+ q.innerHTML=`<b>Només a la vista prèvia, per repassar tots els jocs</b><br><select aria-label="Tria un joc per repassar">${D[t].map((j,i)=>{const s=S.find(x=>x[1][k]===j.id)?.[0];return [s||'9',`<option value="${e(j.id)}">${s?`Setmana del ${+s.slice(8)}/${+s.slice(5,7)}`:'Sense data'}: ${e(j.titol||j.grups[0][0])}</option>`]}).sort((a,b)=>a[0].localeCompare(b[0])).map(x=>x[1]).join('')}</select><button type="button">Mostra la solució</button>`;
+ const s=q.querySelector('select');s.addEventListener('change',()=>obre(s.value));
+ q.querySelector('button').addEventListener('click',()=>{if(k){OX.g=[OX.j.passos.map((_,i)=>i)];pintaO()}else{CX.g=CX.j.grups.map(g=>[...g[1]]);CX.tria=[];pintaC()}});
+ $(p).closest('.in').querySelector('.mj').after(q)}});
 for(const a of $('blo').children){a.querySelector('i').innerHTML=pic({dibuix:a.dataset.d}).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ');a.addEventListener('click',()=>{$('cerca').value='';[...document.querySelectorAll('.fil button')].find(b=>b.dataset.t===a.dataset.t)?.click()})}
 let torn=0;
-const go=async first=>{const t=++torn;try{const h=location.hash.slice(1),n=N.find(x=>x.id===h),db=E.find(x=>'debat-'+x.id===h),pw=I.fitxes.find(w=>sl(w)===h&&G.has(w)),dp=/^debats(?:-(\d+))?$/.exec(h),gp=/^glossari(?:-([a-z]+))?$/.exec(h),v=n?'noticia':pw?'paraula':db?'debat':dp?'debats':gp?'glossari':['noticies','debat','sinapsi','canals','podcasts','llibres','articles','joc','glossari','sobre'].includes(h)?h:'inici';
- const ed=n?n.ed:v==='debat'?(db||E[0]).id:0,x=ed?await carrega('edicions/'+ed+'.json'):pw?await carrega('fitxes/'+slug(pw)+'.json'):v==='joc'?await carrega('joc.json'):0;if(t!==torn)return;
- if(n){const i=N.indexOf(n);art({...n,...x.noticies[i-N.findIndex(m=>m.ed===ed)]},i)}if(pw)par(pw,x);if(v==='debat')deb(x,db||E[0]);if(dp)debats(+dp[1]||1);if(gp)glos(gp[1]);if(v==='joc')JOC=x;if(v==='joc'&&(!J||J.k!==setmana()[0])){obre(0);const o=sis().findIndex(x=>!llest(x));if(o>0)obre(o)}$('p-error').hidden=true;for(const x of ['inici','noticies','noticia','debat','debats','sinapsi','canals','podcasts','llibres','articles','joc','glossari','paraula','sobre'])$('p-'+x).hidden=x!==v;
- for(const a of document.querySelectorAll('.bar nav a')){const on=a.hash==='#'+(n?'noticies':pw?'glossari':dp?'debat':['canals','podcasts','llibres','articles'].includes(v)?'sinapsi':v);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
+const go=async first=>{const t=++torn;try{const h=location.hash.slice(1),n=N.find(x=>x.id===h),db=E.find(x=>'debat-'+x.id===h),pw=I.fitxes.find(w=>sl(w)===h&&G.has(w)),dp=/^debats(?:-(\d+))?$/.exec(h),gp=/^glossari(?:-([a-z]+))?$/.exec(h),v=n?'noticia':pw?'paraula':db?'debat':dp?'debats':gp?'glossari':['noticies','debat','sinapsi','canals','podcasts','llibres','articles','jocs','joc','connexions','ordena','glossari','sobre'].includes(h)?h:'inici';
+ const ed=n?n.ed:v==='debat'?(db||E[0]).id:0,x=ed?await carrega('edicions/'+ed+'.json'):pw?await carrega('fitxes/'+slug(pw)+'.json'):v==='joc'?await carrega('joc.json'):/^(connexions|ordena)$/.test(v)?await carrega('jocs.json'):0;if(t!==torn)return;
+ if(n){const i=N.indexOf(n);art({...n,...x.noticies[i-N.findIndex(m=>m.ed===ed)]},i)}if(pw)par(pw,x);if(v==='debat')deb(x,db||E[0]);if(dp)debats(+dp[1]||1);if(gp)glos(gp[1]);if(v==='joc')JOC=x;if(v==='joc'&&(!J||J.k!==setmana()[0])){obre(0);const o=sis().findIndex(x=>!llest(x));if(o>0)obre(o)}if(v==='connexions'||v==='ordena'){JX=x;const k=setmana()[0];if(v==='connexions'?!CX?.k.startsWith(k):!OX?.k.startsWith(k))v==='ordena'?obreO():obreC()}$('p-error').hidden=true;for(const x of ['inici','noticies','noticia','debat','debats','sinapsi','canals','podcasts','llibres','articles','jocs','joc','connexions','ordena','glossari','paraula','sobre'])$('p-'+x).hidden=x!==v;
+ for(const a of document.querySelectorAll('.bar nav a')){const on=a.hash==='#'+(n?'noticies':pw?'glossari':dp?'debat':['canals','podcasts','llibres','articles'].includes(v)?'sinapsi':['joc','connexions','ordena'].includes(v)?'jocs':v);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
  document.querySelector('main').removeAttribute('aria-busy');
  if(!first){scrollTo(0,0);document.querySelector('#p-'+v+' h1').focus({preventScroll:true})}}catch(x){if(t===torn){console.error(x);avaria()}}};
 addEventListener('hashchange',()=>go());await go(true);

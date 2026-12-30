@@ -16,6 +16,7 @@ Web en català amb notícies científiques per a 3r d'ESO. GitHub Pages publica 
 | `dades/edicions/AAAA-MM-DD.json` | Una edició. La data és la del dilluns en què es publica | S'escriu un cop. No es toca més |
 | `dades/fitxes/paraula.json` | Una fitxa del glossari. Nom en minúscules, sense accents i amb guions | S'escriu un cop. No es toca més |
 | `dades/joc.json` | Paraules del joc i calendari | Tu afegeixes paraules al final. El calendari el fa `eines/joc.mjs` |
+| `dades/jocs.json` | «Connexions» i «Ordena el procés», i el calendari | Tu afegeixes jocs al final de cada llista. El calendari el fa `eines/joc.mjs` |
 | `dades/dibuixos.json` | Dibuixos i formes nous | Només s'hi afegeix |
 | `dades/sinapsi.json`, `logos/` | L'apartat Sinapsi: canals, pòdcasts, llibres, articles i revistes, amb els seus logos i portades | Només si el professor ho demana |
 | `dades/index.json`, `dades/cerca.json` | Resum i cerca | **Mai a mà.** Els fa `eines/index.mjs` |
@@ -119,15 +120,34 @@ En David vol que aquests textos estiguin **sempre justificats, també al mòbil*
 
 Mateix ordre que les notícies. Hi va cada xifra de la notícia, també les escrites en lletra («un terç»), que el programa no pot detectar. Què va a cada camp és a l'apartat 4 de `PROTOCOL.md`.
 
-## Joc
+## Jocs
 
-Afegeix al final de `paraules`: `["paraula","definició","AAAA-MM-DD"]`, amb la data de l'edició. De 5 a 8 lletres, sense ç, l·l, espais ni guions. La definició no pot contenir la paraula. Màxim 3 per edició: surten la setmana següent, quan els alumnes ja han llegit la notícia. No canviïs mai l'ordre ni les setmanes a mà.
+`#jocs` té tres capses, com Sinapsi, una per joc: `#joc` (Paraules de la setmana), `#connexions` i `#ordena`. Dins de cada joc hi ha un menú per anar als altres dos. Ho va demanar en David: no ho treguis. Tots canvien sols cada dilluns.
+
+### Connexions i Ordena el procés
+
+A `dades/jocs.json`. A cada edició **s'afegeix un Connexions** al final de la llista i, si alguna notícia explica un procés amb passos clars, també un «Ordena el procés».
+
+```
+"connexions": {"id":"nom-curt","ed":"AAAA-MM-DD","grups":[["nom del grup",["paraula", x4],"explicació"], x4],"mes":["text","#adreça-interna"]}
+"ordena":     {"id":"nom-curt","ed":"AAAA-MM-DD","titol","passos":[6 passos, en l'ordre bo],"explica","mes"}
+```
+
+- `ed`: la data de l'edició d'on surten. Es juguen la setmana següent, quan ja s'ha llegit la notícia. Sense `ed`, el joc va a la reserva i surt quan toca. `mes` és opcional.
+- **Només hi pot haver una solució.** A Connexions, mira les 16 paraules una per una: hi pot haver trampes (una paraula que sembla d'un altre grup), però mai dues maneres de fer els quatre grups. A «Ordena», cap pas pot anar en dos llocs ni passar alhora que un altre.
+- Paraules que un alumne de 3r conegui o que hagin sortit a les notícies. Màxim dues paraules d'11 lletres per casella, i cada pas, 80 lletres. El nom del grup i l'explicació no surten fins que s'encerta o s'acaba.
+- La vista prèvia porta un selector, que els alumnes no veuen, per repassar tots els jocs i veure'n la solució.
+- No canviïs mai un joc de la setmana en curs ni el calendari a mà.
+
+### Paraules de la setmana
+
+A `dades/joc.json`. Afegeix al final de `paraules`: `["paraula","definició","AAAA-MM-DD"]`, amb la data de l'edició. De 5 a 8 lletres, sense ç, l·l, espais ni guions. La definició no pot contenir la paraula. Màxim 3 per edició: surten la setmana següent, quan els alumnes ja han llegit la notícia. No canviïs mai l'ordre ni les setmanes a mà.
 
 ## Eines
 
 ```
 node eines/estat.mjs                     què hi ha publicat i què toca fer
-node eines/joc.mjs AAAA-MM-DD            reparteix les paraules del joc
+node eines/joc.mjs AAAA-MM-DD            reparteix les paraules i els jocs per setmanes
 node eines/index.mjs                     refà l'índex, la cerca i el segell del codi
 node eines/comprova.mjs AAAA-MM-DD       revisa les dades
 node eines/prova-web.mjs AAAA-MM-DD DIR  obre el web en mòbil i ordinador i en desa captures a DIR

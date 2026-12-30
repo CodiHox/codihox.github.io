@@ -6,7 +6,7 @@ import {existsSync,readFileSync} from 'node:fs';
 import {isDeepStrictEqual as igual} from 'node:util';
 import * as L from './lib.mjs';
 import {D,H,MITES,BG,ESPECIALS,afegeix,norm,slug} from '../dibuixos.js';
-import {planifica} from './joc.mjs';
+import {planifica,planificaJocs,TIPUS} from './joc.mjs';
 process.on('uncaughtException',x=>{console.log(`ERRORS: no es pot publicar\n- Un fitxer està mal escrit i no s'ha pogut acabar la revisió: ${x.message}`);process.exit(1)});
 const args=process.argv.slice(2),ID=args.find(a=>/^\d{4}-\d\d-\d\d$/.test(a)),CORR=args.includes('--correccio'),DIS=args.includes('--disseny');
 const errors=[],avisos=[],mirar=[],err=(o,t)=>errors.push(`${o}: ${t}`),av=(o,t)=>avisos.push(`${o}: ${t}`);
@@ -114,6 +114,24 @@ const J=L.llegeix('dades/joc.json'),pj=new Map(J.paraules.map(p=>[p[0],p]));
  let n=0;for(let k=ara;S[k];k=L.mes(k,7))n++;if(n<8)(ID?err:av)('joc',`només està planificat per a ${n} setmanes. Executa eines/joc.mjs`);
  if(ID&&!igual(planifica(J,ID>ara?ID:ara),J))err('joc','el repartiment no està al dia. Executa eines/joc.mjs')}
 
+// Connexions i «Ordena el procés»
+const JX=L.llegeix('dades/jocs.json');
+{const adreces=new Set(['#noticies','#debat','#glossari',...E.flatMap(d=>['#debat-'+d.id,...d.noticies.map((_,i)=>`#n-${d.id}-${i+1}`)]),...Object.keys(F).map(k=>'#paraula-'+k)]);
+ for(const t of TIPUS){const v=new Set;for(const j of JX[t]){const o=`${t} «${j.id}»`;
+  camps(o,j,t==='ordena'?['id','titol','passos','explica']:['id','grups'],['ed','mes']);net(o,j);
+  if(!/^[a-z0-9-]+$/.test(j.id)||v.has(j.id))err(o,'el nom ha de ser únic, en minúscules, sense accents i amb guions');v.add(j.id);
+  if(j.ed!==undefined&&!E.some(d=>d.id===j.ed))err(o,`«ed» ha de ser la data d'una edició que existeixi: ${j.ed}`);
+  if(j.mes&&!(txt(j.mes[0])&&adreces.has(j.mes[1])))err(o,`l'enllaç de «mes» no existeix: ${j.mes[1]}`);
+  if(t==='ordena'){if(!txt(j.titol)||!txt(j.explica))err(o,'falta el títol o l\'explicació');if(!llista(j.passos,txt)||j.passos.length!==6||new Set(j.passos).size!==6)err(o,'calen 6 passos diferents');else for(const p of j.passos)if(p.length>80)err(o,`pas massa llarg (màxim 80 lletres): «${p}»`);continue}
+  if(j.grups?.length!==4||!j.grups.every(g=>g.length===3&&txt(g[0])&&llista(g[1],txt)&&g[1].length===4&&txt(g[2]))){err(o,'calen 4 grups: ["nom",[4 paraules],"explicació"]');continue}
+  const w=j.grups.flatMap(g=>g[1]);if(new Set(w.map(norm)).size!==16)err(o,'hi ha una paraula repetida');
+  for(const x of w)if(x.split(' ').some(p=>p.length>11)||x.split(' ').length>2)err(o,`«${x}» no hi cap: màxim dues paraules d'11 lletres`);
+  for(const g of j.grups)for(const x of g[1])if(norm(g[0]).split(/[^a-z]+/).includes(norm(x)))err(o,`el nom del grup «${g[0]}» conté una de les seves paraules`)}}
+ const ara=L.dilluns(L.avui());for(const [k,s] of Object.entries(JX.setmanes))if(L.dilluns(k)!==k||s.length!==2||!TIPUS.every((t,i)=>JX[t].some(j=>j.id===s[i])))err('jocs',`la setmana ${k} no és correcta`);
+ let n=0;for(let k=ara;JX.setmanes[k];k=L.mes(k,7))n++;if(n<8)(ID?err:av)('jocs',`només estan planificats per a ${n} setmanes. Executa eines/joc.mjs`);
+ if(ID&&!igual(planificaJocs(JX,ID>ara?ID:ara),JX))err('jocs','el repartiment no està al dia. Executa eines/joc.mjs');
+ if(ID){const nous=TIPUS.flatMap(t=>JX[t].filter(j=>j.ed===ID).map(j=>t==='ordena'?`Ordena el procés «${j.titol}»`:`Connexions: ${j.grups.map(g=>g[0]).join(' / ')}`));if(nous.length)mirar.push(`Jocs nous, que sortiran la setmana següent. ${nous.join('. ')}`);if(!JX.connexions.some(j=>j.ed===ID))av('jocs','aquesta edició no porta cap Connexions nou')}}
+
 // Índex
 if(!igual(L.llegeix('dades/index.json'),JSON.parse(JSON.stringify(L.ferIndex())))||!igual(L.llegeix('dades/cerca.json'),L.ferCerca()))err('índex','no està al dia. Executa eines/index.mjs');
 for(const [f,t] of Object.entries(L.segell()))if(readFileSync(L.cami(f),'utf8')!==t)err(f,'el segell del codi no està al dia. Executa eines/index.mjs');
@@ -129,7 +147,8 @@ if(comparat){
   else if(p==='revisio/enllacos.json')continue;
   else if(/^dades\/(edicions|fitxes)\/|^revisio\//.test(p)&&abans(p)&&!CORR)err(p,'ja estava publicat i ha canviat');
   else if(/^dades\/fitxes\//.test(p)&&!abans(p)&&!teves.has(p))av(p,'fitxa nova que no surt a cap notícia d\'aquesta edició')}
- const V=abans('dades/joc.json'),ara=L.dilluns(L.avui());if(V)for(const [k,s] of Object.entries(V.setmanes))if(k<=ara&&!igual(s,J.setmanes[k]))err('joc',`han canviat les paraules de la setmana ${k}, que ja s'hi juga`)}
+ const V=abans('dades/joc.json'),ara=L.dilluns(L.avui());if(V)for(const [k,s] of Object.entries(V.setmanes))if(k<=ara&&!igual(s,J.setmanes[k]))err('joc',`han canviat les paraules de la setmana ${k}, que ja s'hi juga`);
+ const W=abans('dades/jocs.json');if(W)for(const [k,s] of Object.entries(W.setmanes))if(k<=ara&&!igual(s,JX.setmanes[k]))err('jocs',`han canviat els jocs de la setmana ${k}, que ja s'hi juga`)}
 else if(ID)av('publicat','no s\'ha pogut comparar amb el web publicat (branca main)');
 
 const mostra=(t,l)=>l.length&&console.log(`\n${t} (${l.length})\n- ${[...new Set(l)].join('\n- ')}`);

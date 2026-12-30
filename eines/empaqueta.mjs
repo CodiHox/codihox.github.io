@@ -2,7 +2,7 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {cami,llegeix,llistaJson,dataText} from './lib.mjs';
 const out=process.argv[2]||'vista-previa.html',ed=process.argv[3],tot={};
-for(const f of ['index','cerca','joc','dibuixos','sinapsi'])tot[f+'.json']=llegeix(`dades/${f}.json`);
+for(const f of ['index','cerca','joc','jocs','dibuixos','sinapsi'])tot[f+'.json']=llegeix(`dades/${f}.json`);
 for(const c of ['edicions','fitxes'])for(const f of llistaJson('dades/'+c))tot[c+'/'+f]=llegeix(`dades/${c}/${f}`);
 // Els logos dels canals també van a dins
 const dins=f=>`data:image/${f.endsWith('svg')?'svg+xml':'webp'};base64,${readFileSync(cami(f)).toString('base64')}`;
