@@ -76,8 +76,8 @@ Una edició setmanal només toca `dades/` i `revisio/`. Els enllaços `#n-AAAA-M
 
 - El vídeo no es carrega fins que l'alumne el toca. No hi posis res que connecti abans amb YouTube, 3Cat o un altre servei.
 - `mini` és la miniatura original del vídeo, desada a `logos/`. Sense `mini`, surt el dibuix.
-- A `articles`, la imatge de cada persona és un dibuix propi, no una foto seva. Els enllaços van a la pàgina que recull els seus articles a cada mitjà.
-- `logos/` és l'única excepció a la norma de no fer servir imatges d'internet, demanada pel professor: logos, portades i miniatures per identificar cada recomanació, desats aquí i mai enllaçats a fora.
+- A `articles`, la foto de cada persona surt de Wikimedia Commons, amb llicència lliure, i es desa a `logos/`. `foto` porta `autor`, `web`, `llicencia` i `url` de la llicència, i surt al peu de la pàgina: és obligatori. Els enllaços van a la pàgina que recull els seus articles a cada mitjà.
+- `logos/` és l'única excepció a la norma de no fer servir imatges d'internet, demanada pel professor: logos, portades, miniatures i retrats per identificar cada recomanació, desats aquí i mai enllaçats a fora.
 - Aquest apartat l'actualitza en David quan vol. No entra a la tasca del diumenge i `enllacos.mjs` no en revisa els enllaços: obre'ls a mà quan en canviïs cap.
 
 ## Full de revisió
