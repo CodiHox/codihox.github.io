@@ -90,6 +90,7 @@ En David vol que cada «Cert o fals?» porti una icona que hi tingui a veure. Su
 Ho va demanar en David i val per a totes les edicions, també les antigues. El web ho fa sol: no cal posar res a les dades.
 
 - **Sempre en groc** (`#ffe14d`), a la portada i a la pàgina del debat, també en mode fosc. Els arguments van en capses blanques.
+- **Ocupa tot l'ample.** A l'ordinador, tres files de dues meitats: títol i text, a favor i en contra, preguntes i fonts. Al mòbil, tot seguit.
 - **Sempre la mateixa icona:** una balança amb l'ADN al mig, amb els dos plats a la mateixa altura perquè no afavoreixi cap resposta. És `DILEMA`, a `dibuixos.js`. No se'n fa cap de nova per a cada dilema, a diferència dels mites.
 - `prova-web.mjs` avisa si es perd el groc o la icona.
 
