@@ -57,6 +57,9 @@ p{margin:0 0 14px;max-width:66ch}a{color:var(--link)}a,button{touch-action:manip
 .c b{display:block;color:var(--link);margin-top:12px;font-size:15px}.c h3{font-size:23px;margin:2px 0 8px}.c:hover h3{text-decoration:underline}.c p{margin:0;color:var(--soft);line-height:1.45}
 .big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px 32px;align-items:center}.big h3{font-size:clamp(26px,3.8vw,38px)}.big p{font-size:18px}
 @media(max-width:620px){.big{grid-template-columns:minmax(0,1fr)}.big b{margin-top:0}}
+/* Portada sense forats, amb qualsevol nombre de notícies (ho va demanar en David): a l'ordinador, sota la destacada, files de dues i després files de tres; a la tauleta, files de dues i, si en queda una de sola, ocupa tota la fila */
+@media(min-width:700px){#port{grid-template-columns:repeat(6,minmax(0,1fr))}#port>.c:not(.big){grid-column:span 3}#port>.c:last-child:nth-child(even){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;align-items:center}}
+@media(min-width:1060px){#port>.c:not(.big),#port>.c:last-child:nth-child(n+3){display:block;grid-column:span 2}#port>.c:nth-child(2):nth-last-child(3n+2),#port>.c:nth-child(2):nth-last-child(3n+2)+.c,#port>.c:nth-child(2):nth-last-child(3n+4),#port>.c:nth-child(2):nth-last-child(3n+4)~.c:nth-child(-n+5){grid-column:span 3}}
 </style>
 <div id="p-inici">
 <section class="band top"><div class="in"><div class="t"><h1 tabindex="-1">Ciència acabada de publicar, explicada per a tu</h1><p>Cada setmana, notícies de salut, biomedicina i genètica per llegir i discutir a classe.</p><a class="bt" href="#noticies">Totes les notícies</a></div>

@@ -42,6 +42,14 @@ await Promise.all([['mobil',{viewport:{width:390,height:844},isMobile:true,hasTo
   if(s.tort)P.push(`${nom} ${on}: hi ha ${s.tort} textos sense justificar (targetes, «El projecte» o regles del joc)`);
   if(s.mite)P.push(`${nom} ${on}: falta la icona de «Cert o fals?»`);
   if(s.dil)P.push(`${nom} ${on}: el dilema no surt en groc o no porta la icona`);
+  // La portada no pot tenir forats, amb qualsevol nombre de notícies ni amplada de pantalla
+  if(h==='inici'&&nom==='ordinador'){for(const w of [720,1024,1100,1280]){await p.setViewportSize({width:w,height:900});
+   const f=await p.evaluate(()=>{const g=document.querySelector('#port'),html=g.innerHTML,o=[...g.children].map(x=>x.outerHTML),mal=[];
+    for(let n=1;n<=9;n++){g.innerHTML=Array.from({length:n},(_,i)=>i?o[1+(i-1)%Math.max(1,o.length-1)]||o[0].replace(' big',''):o[0]).join('');const fi={};for(const c of g.children){const r=c.getBoundingClientRect();fi[Math.round(r.top)]=Math.max(fi[Math.round(r.top)]||0,r.right)}
+     if(Object.values(fi).some(d=>d<g.getBoundingClientRect().right-1))mal.push(n)}
+    g.innerHTML=html;return mal});
+   if(f.length)P.push(`${nom} ${on}: a ${w} píxels, la portada té un forat a la dreta amb ${f.join(', ')} notícies`)}
+   await p.setViewportSize(o.viewport)}
   if(s.buits)P.push(`${nom} ${on}: hi ha dibuixos buits`);
   if(fotos&&(!ed||h==='inici'||h.includes(ed)||h.startsWith('paraula-')))await p.screenshot({path:join(fotos,`${nom}-${h}.jpg`),type:'jpeg',quality:70,fullPage:true})}
  // El joc: s'escriu una paraula i la cerca troba text de dins d'una notícia
