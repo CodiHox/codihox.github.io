@@ -68,7 +68,11 @@ await Promise.all([['mobil',{viewport:{width:390,height:844},isMobile:true,hasTo
  on='#ordena';await p.goto('about:blank');await p.goto(U+on);await p.waitForSelector('#oll button');
  {const t=await p.textContent('#osub'),q=JX.ordena.find(x=>x.titol===t);
   if(!q)P.push(`${nom} ${on}: no surt cap procés`);
-  else{for(let i=0;i<6;i++){const a=await p.$$eval('#oll span',s=>s.map(x=>x.textContent)),k=a.indexOf(q.passos[i]);if(k!==i){await p.click(`#oll [data-i="${k}"]`);await p.click(`#oll [data-i="${i}"]`)}}
+  else{let tocat=0;for(let i=0;i<6;i++){const a=await p.$$eval('#oll span',s=>s.map(x=>x.textContent)),k=a.indexOf(q.passos[i]);if(k===i)continue;
+    // El primer que toca es mou tocant-lo i la resta s'arrosseguen, com ho faria un alumne
+    if(!tocat){tocat=1;await p.click(`#oll [data-i="${k}"]`);await p.click(`#oll [data-i="${i}"]`)}
+    else{await p.locator('#oll').scrollIntoViewIfNeeded();const A=await p.locator(`#oll [data-i="${k}"]`).boundingBox(),B=await p.locator(`#oll [data-i="${i}"]`).boundingBox(),x=A.x+A.width-20;await p.mouse.move(x,A.y+A.height/2);await p.mouse.down();await p.mouse.move(x,A.y,{steps:3});await p.mouse.move(x,B.y+A.height/2,{steps:6});await p.mouse.up()}
+    if(await p.textContent(`#oll [data-i="${i}"] span`)!==q.passos[i])P.push(`${nom} ${on}: un pas no va on s'ha deixat`)}
    await p.click('#opro');if(!await p.isVisible('#ofi')||await p.locator('#oll .be').count()!==6)P.push(`${nom} ${on}: el joc no s'acaba bé`)}}
  await c.close()}));
 await b.close();srv.close();

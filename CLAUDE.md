@@ -151,6 +151,7 @@ A `dades/jocs.json`. A cada edició **s'afegeixen un Connexions i un «Ordena el
 - `ed`: la data de l'edició d'on surten. Es juguen la setmana següent, quan ja s'ha llegit la notícia. Sense `ed`, el joc va a la reserva i surt quan toca. `mes` és opcional.
 - **Només hi pot haver una solució.** A Connexions, mira les 16 paraules una per una: hi pot haver trampes (una paraula que sembla d'un altre grup), però mai dues maneres de fer els quatre grups. A «Ordena», cap pas pot anar en dos llocs ni passar alhora que un altre.
 - **Sempre de nivell d'institut**, també les paraules de la setmana: ho va demanar en David. Res que només s'estudiï a la universitat ni res massa infantil. Qui hi juga fa 3r d'ESO: a cada joc, la majoria de paraules han de ser del seu temari o haver sortit a les notícies, i les més difícils s'expliquen al final. Màxim dues paraules d'11 lletres per casella, i cada pas, 80 lletres. El nom del grup i l'explicació no surten fins que s'encerta o s'acaba.
+- A «Ordena», cada pas **s'arrossega i es deixa entre dos altres**, i la resta s'aparta: ho va demanar en David. Amb el dit s'agafa pels puntets o mantenint premut, perquè la pàgina es pugui desplaçar. També es pot tocar un pas i després el lloc on ha d'anar. Els passos en verd no es mouen.
 - La vista prèvia porta un selector, que els alumnes no veuen, per repassar tots els jocs i veure'n la solució.
 - No canviïs mai un joc de la setmana en curs ni el calendari a mà.
 

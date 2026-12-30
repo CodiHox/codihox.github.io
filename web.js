@@ -132,14 +132,43 @@ let OX=null;
 const estatO=()=>{const u=OX.g.at(-1)||[],ok=u.filter((x,i)=>x===i).length,be=ok===OX.j.passos.length;return {u,ok,be,fi:be||OX.g.length>=LIM}};
 const obreO=id=>{const t=jocDe('ordena',id),n=t.j.passos.length,r=daus(t.j.id),z=t.j.passos.map((_,i)=>i);let a=z;while(a.some((x,i)=>x===i))a=barreja(z,r);
  OX={...t,g:t.g.filter(g=>g.length===n&&z.every(i=>g.includes(i))),sel:-1};OX.a=[...(OX.g.at(-1)||a)];$('oavis').textContent='';pintaO()};
+const NANSA='<svg viewBox="0 0 16 24" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="4" r="2.3"/><circle cx="12" cy="4" r="2.3"/><circle cx="4" cy="12" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="4" cy="20" r="2.3"/><circle cx="12" cy="20" r="2.3"/></g></svg>';
 const pintaO=()=>{const s=estatO(),n=OX.j.passos.length;$('osub').textContent=OX.j.titol;
- $('oll').innerHTML=(s.fi?OX.j.passos.map((_,i)=>i):OX.a).map((x,i)=>{const b=s.u[i]===i;return `<li><button type="button" data-i="${i}"${b||s.fi?` class="${b?'be':'era'}" aria-disabled="true"`:` aria-pressed="${OX.sel===i}"`}><b>${i+1}</b><span>${e(OX.j.passos[x])}</span>${b?'<i role="img" aria-label="ben posat">✓</i>':''}</button></li>`}).join('');
+ $('oll').innerHTML=(s.fi?OX.j.passos.map((_,i)=>i):OX.a).map((x,i)=>{const b=s.u[i]===i;return `<li><button type="button" data-i="${i}"${b||s.fi?` class="${b?'be':'era'}" aria-disabled="true"`:` aria-pressed="${OX.sel===i}"`}><b>${i+1}</b><span>${e(OX.j.passos[x])}</span>${b?'<i role="img" aria-label="ben posat">✓</i>':s.fi?'':NANSA}</button></li>`}).join('');
  $('obo').hidden=s.fi;$('ofi').hidden=!s.fi;
  if(s.fi){$('oft').textContent=s.be?(OX.g.length>1?`Molt bé! Ho has ordenat en ${OX.g.length} intents`:'Perfecte, a la primera!'):'Aquest era l\'ordre';$('ofp').textContent=OX.j.explica;$('ome').innerHTML=mesInfo(OX.j);$('ome').hidden=!OX.j.mes}};
-$('oll').addEventListener('click',v=>{const b=v.target.closest('button');if(!b||b.hasAttribute('aria-disabled'))return;const i=+b.dataset.i,k=OX.sel;
- if(k<0||k===i){OX.sel=k===i?-1:i;$('oavis').textContent=k===i?'':'Ara toca el pas amb què el vols canviar'}else{[OX.a[i],OX.a[k]]=[OX.a[k],OX.a[i]];OX.sel=-1;$('oavis').textContent=`Has canviat el ${Math.min(i,k)+1} i el ${Math.max(i,k)+1}`}
- pintaO();$('oll').querySelector(`[data-i="${i}"]`).focus({preventScroll:true})});
-$('opro').addEventListener('click',()=>{const u=estatO().u;if(u.length&&u.every((x,i)=>x===OX.a[i])){$('oavis').textContent='Canvia algun pas de lloc abans de tornar-ho a comprovar';return}
+// Un pas es posa entre dos altres i la resta s'aparta. Els que ja són al seu lloc (en verd) no es mouen mai.
+const lliures=()=>{const u=estatO().u;return OX.a.map((_,i)=>i).filter(i=>u[i]!==i)};
+const moguda=(L,de,a)=>{const F=lliures(),v=F.map(i=>L[i]),r=[...L];v.splice(F.indexOf(a),0,...v.splice(F.indexOf(de),1));F.forEach((i,k)=>r[i]=v[k]);return r};
+const botoO=i=>$('oll').querySelector(`[data-i="${i}"]`);
+const mou=(de,a)=>{OX.a=moguda(OX.a,de,a);OX.sel=-1;pintaO();$('oavis').textContent=de===a?'':`Ara és el pas ${a+1}`};
+// Sense arrossegar: es toca un pas i després el lloc on ha d'anar. Amb el teclat, també amb les fletxes.
+let deixat=0;
+$('oll').addEventListener('click',v=>{const b=v.target.closest('button');if(!b||b.hasAttribute('aria-disabled')||v.detail&&Date.now()-deixat<300)return;const i=+b.dataset.i,k=OX.sel;
+ if(k<0||k===i){OX.sel=k===i?-1:i;$('oavis').textContent=k===i?'':'Ara toca el lloc on el vols posar';pintaO()}else mou(k,i);
+ botoO(i).focus({preventScroll:true})});
+$('oll').addEventListener('keydown',v=>{const b=v.target.closest('button'),d={ArrowUp:-1,ArrowDown:1}[v.key];if(!d||!b||b.hasAttribute('aria-disabled')||AR)return;v.preventDefault();const F=lliures(),i=+b.dataset.i,a=F[F.indexOf(i)+d];if(a>=0){mou(i,a);botoO(a).focus()}});
+// Arrossegar: amb el ratolí, des de qualsevol punt. Amb el dit, pels puntets o mantenint premut el pas, perquè la pàgina es pugui continuar desplaçant.
+let AR=null;
+const llocs=o=>{const T=[];let y=0;for(const j of o){T[j]=y;y+=AR.h[j]+AR.buit}return T};
+const segueix=()=>{const max=AR.t.at(-1)+AR.h.at(-1)-AR.h[AR.i],y=Math.max(-12,Math.min(max+12,AR.t[AR.i]+AR.y+scrollY-AR.y0));let m=1/0;
+ for(const a of lliures()){const o=moguda(AR.t.map((_,j)=>j),AR.i,a),T=llocs(o),d=Math.abs(T[AR.i]-y);if(d<m){m=d;AR.a=a;AR.o=o;AR.T=T}}
+ AR.d=y-AR.T[AR.i];AR.bs.forEach((b,j)=>{b.style.transform=`translateY(${(j===AR.i?y:AR.T[j])-AR.t[j]}px)`;b.firstElementChild.textContent=AR.o.indexOf(j)+1})};
+const vora=()=>{if(!AR?.on)return;const r=$('oll').getBoundingClientRect(),cap=Math.max(0,document.querySelector('.bar').getBoundingClientRect().bottom),d=AR.y<cap+50&&AR.y<AR.ini&&r.top<cap+12?-7:AR.y>innerHeight-70&&AR.y>AR.ini&&r.bottom>innerHeight-20?7:0;if(d){scrollBy({top:d,behavior:'instant'});segueix()}requestAnimationFrame(vora)};
+const agafa=()=>{const bs=[...$('oll').querySelectorAll('button')],r=bs.map(b=>b.getBoundingClientRect());OX.sel=-1;for(const b of bs)if(b.hasAttribute('aria-pressed'))b.setAttribute('aria-pressed',false);
+ Object.assign(AR,{on:1,bs,h:r.map(x=>x.height),t:r.map(x=>x.top-r[0].top),buit:r[1].top-r[0].bottom,y0:AR.y+scrollY});try{AR.b.setPointerCapture(AR.id)}catch{}
+ $('oll').classList.add('mou');AR.b.classList.add('agafat');$('oavis').textContent='';segueix();vora()};
+const deixa=be=>{const q=AR;if(!q)return;clearTimeout(q.t0);AR=null;if(!q.on)return;deixat=Date.now();$('oll').classList.remove('mou');mou(q.i,be?q.a:q.i);
+ if(be&&!matchMedia('(prefers-reduced-motion:reduce)').matches)botoO(q.a).animate?.([{transform:`translateY(${q.d}px)`},{transform:'none'}],{duration:140,easing:'ease-out'})};
+$('oll').addEventListener('pointerdown',v=>{const b=v.target.closest('button');if(!b||b.hasAttribute('aria-disabled')||v.button||!v.isPrimary||AR)return;
+ const dit=v.pointerType!=='mouse',nansa=v.clientX>b.getBoundingClientRect().right-52;AR={b,i:+b.dataset.i,id:v.pointerId,x:v.clientX,y:v.clientY,ini:v.clientY,espera:dit&&!nansa};if(AR.espera)AR.t0=setTimeout(agafa,220)});
+document.addEventListener('pointermove',v=>{if(!AR||v.pointerId!==AR.id)return;if(!AR.on){const d=Math.hypot(v.clientX-AR.x,v.clientY-AR.ini);if(AR.espera){if(d>8)deixa();return}if(d<4)return;agafa()}AR.y=v.clientY;segueix()});
+document.addEventListener('pointerup',v=>{if(v.pointerId===AR?.id)deixa(1)});
+document.addEventListener('pointercancel',v=>{if(v.pointerId===AR?.id)deixa()});
+document.addEventListener('keydown',v=>{if(v.key==='Escape')deixa()});addEventListener('hashchange',()=>deixa());
+$('oll').addEventListener('touchmove',v=>{if(AR&&(AR.on||!AR.espera)&&v.cancelable)v.preventDefault()},{passive:false});
+$('oll').addEventListener('contextmenu',v=>{if(AR)v.preventDefault()});
+$('opro').addEventListener('click',()=>{const u=estatO().u;if(u.length&&u.every((x,i)=>x===OX.a[i])){$('oavis').textContent='Mou algun pas abans de tornar-ho a comprovar';return}
  OX.g.push([...OX.a]);OX.sel=-1;desaX(OX);pintaO();const s=estatO(),q=LIM-OX.g.length;if(s.fi){$('oavis').textContent='';$('oft').focus({preventScroll:true});$('ofi').scrollIntoView({block:'nearest'})}else $('oavis').textContent=`${s.ok?`${s.ok} de ${OX.j.passos.length} al seu lloc`:'Encara no n\'hi ha cap al seu lloc'}. ${q>1?`Et queden ${q} comprovacions`:'Et queda una comprovació'}`});
 $('ocop').addEventListener('click',()=>copia(`Codi Hox, ordena el procés: ${OX.j.titol}\n`+OX.g.map(g=>g.map((x,i)=>x===i?'🟩':'⬜').join('')).join('\n'),'oavis'));
 // Pàgina «Jocs anteriors»: les setmanes ja passades, de la més nova a la més antiga, 12 per pàgina. Surten soles del calendari.
