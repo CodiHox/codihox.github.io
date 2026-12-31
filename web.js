@@ -31,9 +31,9 @@ $('deb').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)r
 // Notícies: 4 setmanes per pàgina. Amb un bloc triat o una cerca es busca a totes les setmanes, i a cada pàgina hi caben fins a 24 notícies.
 const SETM=4,MAXN=24,unot=i=>'#noticies'+(i>1?'-'+i:'');
 let tema='',C=null,PN=1,EL=E;
-// Sempre dues notícies per fila, encara que siguin de setmanes diferents: llavors cada columna porta la seva data. Si l'última queda sola, ocupa tot l'ample.
-const files=F=>{const x=F.flatMap(([d,l])=>l.map(n=>[d,n])),G=[];for(let i=0;i<x.length;i+=2){const f=x.slice(i,i+2),u=G.at(-1),un=!f[1]||f[0][0]===f[1][0];if(un&&u?.un&&u.d===f[0][0])u.x.push(...f);else G.push({un,d:f[0][0],x:f})}
- const h=d=>`<h2 data-d="${e(d.id)}">${e(d.data)}</h2>`;return G.map(g=>g.un?`<section class="ed">${h(g.d)}<div class="dues">${g.x.map(([,n],i)=>card(n,g.x.length%2&&i===g.x.length-1)).join('')}</div></section>`:`<div class="ed dues">${g.x.map(([d,n])=>`<section>${h(d)}${card(n)}</section>`).join('')}</div>`).join('')};
+// Sempre dues notícies per fila, i les de la mateixa setmana, juntes. Si una setmana en té un nombre senar, la que sobra es posa al costat de la que sobra de la setmana següent, cada columna amb la seva data. Si a la següent no en sobra cap, la primera ocupa tot l'ample i les altres van en parelles.
+const files=F=>{const h=d=>`<h2 data-d="${e(d.id)}">${e(d.data)}</h2>`,sec=(d,l,g)=>l.length?`<section class="ed">${h(d)}<div class="dues">${l.map((n,i)=>card(n,g&&!i)).join('')}</div></section>`:'';let o='',ja=0;
+ F.forEach(([d,l],i)=>{if(ja){l=l.slice(1);ja=0}const s=F[i+1];if(l.length%2&&s?.[1].length%2){ja=1;o+=sec(d,l.slice(0,-1))+`<div class="ed dues">${[[d,l.at(-1)],[s[0],s[1][0]]].map(([a,n])=>`<section>${h(a)}${card(n)}</section>`).join('')}</div>`}else o+=sec(d,l,l.length%2)});return o};
 const llista=(p=1)=>{const q=norm($('cerca').value.trim());if(q&&!C)carrega('cerca.json').then(x=>{C=x;llista(p)}).catch(()=>{});const r=N.filter(n=>(!tema||n.tema===tema)&&(!q||(C?C[n.id]:norm([n.titol,n.entrada,...n.glossari.flat()].join(' '))).includes(q)));
  const F=[];let c=0;for(const d of EL){const x=r.filter(n=>n.ed===d.id),u=F.at(-1);if(!x.length)continue;if(!u||(tema||q?c+x.length>MAXN:u.length>=SETM)){F.push([[d,x]]);c=x.length}else{u.push([d,x]);c+=x.length}}
  const t=Math.max(1,F.length),k=PN=Math.min(Math.max(p,1),t);
