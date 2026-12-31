@@ -31,11 +31,14 @@ $('deb').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)r
 // Notícies: 4 setmanes per pàgina. Amb un bloc triat o una cerca es busca a totes les setmanes, i a cada pàgina hi caben fins a 24 notícies.
 const SETM=4,MAXN=24,unot=i=>'#noticies'+(i>1?'-'+i:'');
 let tema='',C=null,PN=1,EL=E;
+// Sempre dues notícies per fila, encara que siguin de setmanes diferents: llavors cada columna porta la seva data. Si l'última queda sola, ocupa tot l'ample.
+const files=F=>{const x=F.flatMap(([d,l])=>l.map(n=>[d,n])),G=[];for(let i=0;i<x.length;i+=2){const f=x.slice(i,i+2),u=G.at(-1),un=!f[1]||f[0][0]===f[1][0];if(un&&u?.un&&u.d===f[0][0])u.x.push(...f);else G.push({un,d:f[0][0],x:f})}
+ const h=d=>`<h2 data-d="${e(d.id)}">${e(d.data)}</h2>`;return G.map(g=>g.un?`<section class="ed">${h(g.d)}<div class="dues">${g.x.map(([,n],i)=>card(n,g.x.length%2&&i===g.x.length-1)).join('')}</div></section>`:`<div class="ed dues">${g.x.map(([d,n])=>`<section>${h(d)}${card(n)}</section>`).join('')}</div>`).join('')};
 const llista=(p=1)=>{const q=norm($('cerca').value.trim());if(q&&!C)carrega('cerca.json').then(x=>{C=x;llista(p)}).catch(()=>{});const r=N.filter(n=>(!tema||n.tema===tema)&&(!q||(C?C[n.id]:norm([n.titol,n.entrada,...n.glossari.flat()].join(' '))).includes(q)));
  const F=[];let c=0;for(const d of EL){const x=r.filter(n=>n.ed===d.id),u=F.at(-1);if(!x.length)continue;if(!u||(tema||q?c+x.length>MAXN:u.length>=SETM)){F.push([[d,x]]);c=x.length}else{u.push([d,x]);c+=x.length}}
  const t=Math.max(1,F.length),k=PN=Math.min(Math.max(p,1),t);
  $('npa').hidden=t<2;$('npa').textContent=`De la més nova a la més antiga. Pàgina ${k} de ${t}.`;
- $('llista').innerHTML=(F[k-1]||[]).map(([d,x])=>`<section class="ed"><h2>${e(d.data)}</h2><div class="cards">${x.map(n=>card(n)).join('')}</div></section>`).join('')+pagina(k,t,unot,'Més noves','Notícies anteriors')||(q?'<p>No hi ha cap notícia amb aquesta cerca. Prova una altra paraula o tria «Totes».</p>':'<p>Encara no hi ha cap notícia en aquest bloc. Tria «Totes» per veure les altres.</p>')};
+ $('llista').innerHTML=files(F[k-1]||[])+pagina(k,t,unot,'Més noves','Notícies anteriors')||(q?'<p>No hi ha cap notícia amb aquesta cerca. Prova una altra paraula o tria «Totes».</p>':'<p>Encara no hi ha cap notícia en aquest bloc. Tria «Totes» per veure les altres.</p>')};
 // En canviar de bloc o de cerca es torna a la primera pàgina
 const filtra=()=>{if(/^#noticies-/.test(location.hash))try{history.replaceState(null,'','#noticies')}catch{}llista()};
 document.querySelector('.fil').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;tema=b.dataset.t;for(const x of document.querySelectorAll('.fil button'))x.setAttribute('aria-pressed',x===b);filtra()});

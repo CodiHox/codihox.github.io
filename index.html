@@ -85,7 +85,11 @@ p{margin:0 0 14px;max-width:66ch}a{color:var(--link)}a,button{touch-action:manip
 .fil{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 34px}.fil button,.fil input{font:inherit;min-height:46px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:6px 18px;border-radius:0}
 .fil button{cursor:pointer}.fil button[aria-pressed=true]{background:var(--groc);color:var(--fosc);border-color:var(--fosc);font-weight:700}.fil input{flex:1 1 220px}.fil input::placeholder{color:var(--soft)}
 @media(max-width:620px){.fil{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 26px}.fil button{padding:6px 4px;font-size:15px;line-height:1.2}.fil input{grid-column:1/-1}}
-.ed{margin-bottom:44px}.ed>h2{font-size:22px;border-top:3px solid var(--ink);padding-top:10px;margin-bottom:18px}
+/* Dues notícies per fila a totes les pantalles. A l'ordinador, el dibuix va al costat del text perquè ocupi menys. */
+.ed{margin-bottom:32px}.ed h2{font-size:22px;border-top:3px solid var(--ink);padding-top:10px;margin-bottom:16px}.dues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.dues .big{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:0 28px;align-items:start}.dues .big b{margin-top:-4px}.dues .big h3{font-size:24px}.dues .big p{font-size:16px}
+@media(min-width:900px){.dues .big{grid-template-columns:minmax(0,1fr) minmax(0,3.35fr);gap:0 18px}.dues .c:not(.big){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 18px;align-items:start}.dues .c:not(.big) b{margin-top:-4px}.dues .c:not(.big) h3{font-size:20px;line-height:1.15}.dues .c:not(.big) p{font-size:15.5px;line-height:1.4}}
+@media(max-width:620px){.dues{gap:24px 14px}.dues .big{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0 14px}.dues .c b{font-size:13px;margin-top:8px}.dues .big b{margin-top:-3px}.dues .c h3{font-size:17px;line-height:1.2}.dues .c p{font-size:14px;line-height:1.4}.ed h2{font-size:18px}.ed.dues h2{font-size:15px}}
 </style>
 <div id="p-noticies" hidden><section class="band"><div class="in"><h1 class="pt" tabindex="-1">Notícies</h1><p id="npa" style="margin:12px 0 0" hidden></p>
 <div class="fil"><button type="button" data-t="" aria-pressed="true">Totes</button><button type="button" data-t="Cèl·lula i genètica" aria-pressed="false">Cèl·lula i genètica</button><button type="button" data-t="El cos per dins" aria-pressed="false">El cos per dins</button><button type="button" data-t="Defenses i infeccions" aria-pressed="false">Defenses i infeccions</button><button type="button" data-t="Viure amb salut" aria-pressed="false">Viure amb salut</button><button type="button" data-t="Ciència amb lupa" aria-pressed="false">Ciència amb lupa</button><input id="cerca" type="search" placeholder="Cerca una notícia" aria-label="Cerca una notícia"></div>
@@ -252,6 +256,6 @@ dl{margin:0}dt{font-weight:700}dd{margin:0 0 12px}.q{margin:0;padding-left:22px}
 <style>.fi{background:var(--rosa);padding-block:26px}.fi .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 28px}.fi p{margin:0}.fi a{color:inherit}@media(pointer:coarse){.fi a{display:inline-block;padding:10px 0}.fi .in{align-items:center}}</style>
 <footer class="band fi"><div class="in"><p><b>Codi Hox</b></p><p><a href="#sobre">El projecte</a></p></div></footer>
 
-<script type="module" src="web.js?v=0a01a958"></script>
+<script type="module" src="web.js?v=0df88ef4"></script>
 </body>
 </html>

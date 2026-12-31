@@ -36,7 +36,7 @@ await Promise.all([['mobil',{viewport:{width:390,height:844},isMobile:true,hasTo
   // De «Jocs anteriors», també els jocs de les tres setmanes més noves
   if(h==='jocs-anteriors')for(const x of await p.$$eval('#ato li:nth-child(-n+3) a',a=>a.map(x=>x.hash.slice(1))))if(!rutes.includes(x))rutes.push(x);
   if(/^(noticies|debats|glossari|jocs-anteriors)/.test(h))for(const x of await p.$$eval('.pag a',a=>a.map(x=>x.hash.slice(1))))if(!rutes.includes(x))rutes.push(x);
-  if(/^noticies/.test(h)){const x=await p.locator('#llista .ed').count(),t=Math.min(4,I.edicions.length);if(!x||x>4||h==='noticies'&&x!==t)P.push(`${nom} ${on}: surten ${x} setmanes, i n'hi ha d'haver 4 per pàgina`)}
+  if(/^noticies/.test(h)){const x=await p.$$eval('#llista h2',a=>new Set(a.map(y=>y.dataset.d)).size),buits=await p.$$eval('#llista .dues',a=>a.filter(y=>[...y.children].reduce((s,z)=>s+(z.matches('.big')?2:1),0)%2||getComputedStyle(y).gridTemplateColumns.split(' ').length!==2).length);if(buits)P.push(`${nom} ${on}: hi ha d'haver dues notícies per fila, sense forats`);const t=Math.min(4,I.edicions.length);if(!x||x>4||h==='noticies'&&x!==t)P.push(`${nom} ${on}: surten ${x} setmanes, i n'hi ha d'haver 4 per pàgina`)}
   if(s.v!==vol)P.push(`${nom} ${on}: s'obre ${s.v||'res'} en lloc de ${vol}`);
   if(s.ample>1)P.push(`${nom} ${on}: la pàgina surt ${s.ample} píxels per la dreta`);
   if(s.brut)P.push(`${nom} ${on}: hi ha text que no toca (undefined)`);
