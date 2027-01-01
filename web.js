@@ -174,6 +174,11 @@ $('oll').addEventListener('contextmenu',v=>{if(AR)v.preventDefault()});
 $('opro').addEventListener('click',()=>{const u=estatO().u;if(u.length&&u.every((x,i)=>x===OX.a[i])){$('oavis').textContent='Mou algun pas abans de tornar-ho a comprovar';return}
  OX.g.push([...OX.a]);OX.sel=-1;desaX(OX);pintaO();const s=estatO(),q=LIM-OX.g.length;if(s.fi){$('oavis').textContent='';$('oft').focus({preventScroll:true});$('ofi').scrollIntoView({block:'nearest'})}else $('oavis').textContent=`${s.ok?`${s.ok} de ${OX.j.passos.length} al seu lloc`:'Encara no n\'hi ha cap al seu lloc'}. ${q>1?`Et queden ${q} comprovacions`:'Et queda una comprovació'}`});
 $('ocop').addEventListener('click',()=>copia(`Codi Hox, ordena el procés: ${OX.j.titol}\n`+OX.g.map(g=>g.map((x,i)=>x===i?'🟩':'⬜').join('')).join('\n'),'oavis'));
+// «Reinicia el joc», al costat de «Copia el resultat»: buida la partida que es veu i la torna a començar. Tots els jocs l'han de portar.
+const reinicia=(b,buida)=>$(b).addEventListener('click',()=>{buida();scrollTo(0,0);$(b).closest('[id^=p-]').querySelector('h1').focus({preventScroll:true})});
+reinicia('jrei',()=>{J.g=[];J.p=false;salva();obre(J.i)});
+reinicia('crei',()=>{CX.g=[];desaX(CX);obreC(CX.j.id)});
+reinicia('orei',()=>{OX.g=[];desaX(OX);obreO(OX.j.id)});
 // Pàgina «Jocs anteriors»: les setmanes ja passades, de la més nova a la més antiga, 12 per pàgina. Surten soles del calendari.
 const passades=()=>{const a=setmana()[0];return [...new Set([...Object.keys(JOC.setmanes),...Object.keys(JX.setmanes)])].filter(k=>k<a).sort().reverse()};
 const icoJoc=q=>document.querySelector(`.qj .q-${q} svg`).outerHTML;
