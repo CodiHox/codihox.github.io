@@ -1,0 +1,420 @@
+{
+ "id": "2027-01-04",
+ "noticies": [
+  {
+   "titol": "Com sap el cervell que la teva mà és teva",
+   "doi": "10.1038/s41467-026-79003-9",
+   "llegit": "estudi",
+   "llegit_a": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13793607/",
+   "segona_font": "https://www.agenciasinc.es/Noticias/asi-es-como-el-cerebro-sabe-que-tu-mano-es-tuya",
+   "xifres": [
+    {
+     "text": "45 persones, d'uns 25 anys de mitjana",
+     "diu": "45 healthy participants (25 females, 20 males), with an average age of 25.5 years (range: 19–38)",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13793607/"
+    },
+    {
+     "text": "28 persones analitzades",
+     "diu": "30 van complir el criteri de notar l'engany; «Due to a technical failure, two participants were each missing one of the 14 runs»: se'n van analitzar 28",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13793607/"
+    },
+    {
+     "text": "90 graus",
+     "diu": "the rubber hand was rotated 90° counterclockwise relative to the real hand",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13793607/"
+    },
+    {
+     "text": "menys d'una dècima de segon abans",
+     "diu": "fase d'anticipació amb pics a −80, −76 i −44 ms",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13793607/"
+    },
+    {
+     "text": "entre 116 i 156 mil·lèsimes",
+     "diu": "right posterior parietal cortex, and anterior cerebellum at 116–156 ms poststimulus",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13793607/"
+    },
+    {
+     "text": "entre 184 i 232 mil·lèsimes",
+     "diu": "later bilateral insular and left hemisphere patterns at 184–232 ms",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13793607/"
+    },
+    {
+     "text": "unes tres dècimes de segon en total",
+     "diu": "de −80 ms a 232 ms: 312 ms, càlcul propi",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13793607/"
+    },
+    {
+     "text": "tres fases",
+     "diu": "(i) abans del contacte, (ii) 116–156 ms i (iii) 184–232 ms",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13793607/"
+    }
+   ],
+   "context": [
+    {
+     "diu": "synchronous touches applied to a rubber hand in full view and to the participant's real hand, hidden behind a panel, induce the illusory perception that the rubber hand is their own",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13793607/"
+    },
+    {
+     "diu": "stroke lesions (...) particularly in the right hemisphere, can disrupt the sense of body ownership of the limbs",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13793607/"
+    },
+    {
+     "diu": "pierden la sensación de que el brazo izquierdo (por lo general) les pertenece",
+     "font": "https://www.agenciasinc.es/Noticias/asi-es-como-el-cerebro-sabe-que-tu-mano-es-tuya"
+    }
+   ],
+   "interessos": "Els autors declaren que no en tenen cap.",
+   "dubtes": "La nota de premsa diu que 28 persones van notar l'engany; a l'estudi en són 30, i se'n van analitzar 28. La notícia segueix l'estudi."
+  },
+  {
+   "titol": "Els gens d'un virus expliquen el brot d'un creuer",
+   "doi": "10.1126/science.aej1376",
+   "llegit": "resum",
+   "llegit_a": "https://pubmed.ncbi.nlm.nih.gov/43019393/",
+   "segona_font": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON611",
+   "xifres": [
+    {
+     "text": "13 persones infectades i 3 morts, 2026",
+     "diu": "a total of 13 cases, including three deaths",
+     "font": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON611"
+    },
+    {
+     "text": "genomes de 10 dels 13 casos",
+     "diu": "ANDV genome sequences were obtained for 10 of the 13 identified cases",
+     "font": "https://pubmed.ncbi.nlm.nih.gov/43019393/"
+    },
+    {
+     "text": "33 països i territoris",
+     "diu": "has been conducted in 33 countries and overseas territories",
+     "font": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON611"
+    },
+    {
+     "text": "317 persones en quarantena",
+     "diu": "317 high-risk contacts have completed quarantine and monitoring",
+     "font": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON611"
+    },
+    {
+     "text": "una persona, o molt poques",
+     "diu": "compatible with a single event or very few zoonotic spillover events before embarkment, followed by human-to-human transmission onboard",
+     "font": "https://pubmed.ncbi.nlm.nih.gov/43019393/"
+    },
+    {
+     "text": "brot de l'Argentina del 2018",
+     "diu": "unexpected relationship to an outbreak in Argentina in 2018",
+     "font": "https://pubmed.ncbi.nlm.nih.gov/43019392/"
+    },
+    {
+     "text": "no és una varietat estranya",
+     "diu": "does not suggest the emergence of an unusual viral strain",
+     "font": "https://pubmed.ncbi.nlm.nih.gov/43019393/"
+    },
+    {
+     "text": "les dates no quadren",
+     "diu": "their timing was inconsistent with the expected ANDV incubation period",
+     "font": "https://pubmed.ncbi.nlm.nih.gov/43019392/"
+    },
+    {
+     "text": "l'origen no es pot resoldre",
+     "diu": "The infection source for the cruise ship outbreak cannot be resolved with current information",
+     "font": "https://pubmed.ncbi.nlm.nih.gov/43019392/"
+    },
+    {
+     "text": "els dos primers malalts, amb furgoneta per Xile i l'Argentina",
+     "diu": "un trayecto en furgoneta realizado por los dos primeros casos a través de Chile y Argentina",
+     "font": "https://www.agenciasinc.es/Noticias/dos-estudios-rastrean-hasta-la-patagonia-el-brote-de-hantavirus-del-crucero-mv-hondius"
+    },
+    {
+     "text": "cap mostra del primer malalt",
+     "diu": "ausencia de muestras biológicas del considerado caso índice o caso 1",
+     "font": "https://www.agenciasinc.es/Noticias/dos-estudios-rastrean-hasta-la-patagonia-el-brote-de-hantavirus-del-crucero-mv-hondius"
+    }
+   ],
+   "context": [
+    {
+     "diu": "primarily acquired through contact with the urine, faeces, or saliva of certain species of infected rodents",
+     "font": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON611"
+    },
+    {
+     "diu": "long-term infection without apparent illness (en els rosegadors); d'una a vuit setmanes fins als símptomes; cap antiviral ni vacuna aprovats",
+     "font": "https://www.who.int/news-room/fact-sheets/detail/hantavirus"
+    },
+    {
+     "diu": "Limited human-to-human transmission has currently only been reported for (...) ANDV",
+     "font": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON611"
+    },
+    {
+     "diu": "lo que no descarta la presencia de roedores u otro tipo de reservorios (Consuelo Giménez, Universitat d'Alcalá)",
+     "font": "https://www.agenciasinc.es/Noticias/dos-estudios-rastrean-hasta-la-patagonia-el-brote-de-hantavirus-del-crucero-mv-hondius"
+    },
+    {
+     "diu": "el virus no havia adquirit mutacions que facilitessin la transmissió",
+     "font": "https://www.agenciasinc.es/Noticias/dos-estudios-rastrean-hasta-la-patagonia-el-brote-de-hantavirus-del-crucero-mv-hondius"
+    }
+   ],
+   "interessos": "El resum de PubMed no en menciona cap.",
+   "dubtes": "Només s'han pogut llegir els resums dels dos estudis, no els textos sencers."
+  },
+  {
+   "titol": "Com s'arruga un teixit viu, i com fer que s'arrugui on vols",
+   "doi": "10.1038/s41586-026-11377-8",
+   "llegit": "estudi",
+   "llegit_a": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13899392/",
+   "segona_font": "https://www.agenciasinc.es/Noticias/cientificos-espanoles-descubren-como-se-arrugan-los-tejidos-vivos-y-aprenden-a-controlar-el-proceso",
+   "xifres": [
+    {
+     "text": "6 segons i 10 minuts",
+     "diu": "varying hold times (6 s, 60 s and 600 s); nearly all shells exhibiting prominent buckling for the longest hold time",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13899392/"
+    },
+    {
+     "text": "una dècima de mil·límetre",
+     "diu": "circular footprints of 80-μm diameter; cúpules d'uns 100 µm",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13899392/"
+    },
+    {
+     "text": "uns 20 segons (arrugues petites)",
+     "diu": "dissipate within about 20 s",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13899392/"
+    },
+    {
+     "text": "desenes d'hores",
+     "diu": "The folds remained imprinted into the cell monolayer for tens of hours",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13899392/"
+    },
+    {
+     "text": "menys plecs si es desinfla a poc a poc",
+     "diu": "buckling could be largely reduced by increasing the deflation time",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13899392/"
+    },
+    {
+     "text": "plecs segons la base",
+     "diu": "elliptical footprints led to folds along the long axis, whereas polygonal footprints gave rise to internal folds emanating from the corners",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13899392/"
+    },
+    {
+     "text": "cèl·lules de ronyó de gos",
+     "diu": "Madin–Darby canine kidney (MDCK) cell monolayer",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13899392/"
+    },
+    {
+     "text": "cèl·lules mare humanes, més difícils de doblegar",
+     "diu": "required much higher pressures to generate noticeable deformations",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13899392/"
+    }
+   ],
+   "context": [
+    {
+     "diu": "buckling has been involved in the formation of functional patterned folds such as villi or alveoli",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13899392/"
+    },
+    {
+     "diu": "These shells buckle under compressive stresses, as when we squash a soda can",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13899392/"
+    },
+    {
+     "diu": "las láminas celulares estrechamente conectadas que cubren las superficies del cuerpo y recubren órganos como el intestino y los pulmones",
+     "font": "https://www.agenciasinc.es/Noticias/cientificos-espanoles-descubren-como-se-arrugan-los-tejidos-vivos-y-aprenden-a-controlar-el-proceso"
+    },
+    {
+     "diu": "la tensión del tejido generada por las células tiende a impedir que se pliegue",
+     "font": "https://www.agenciasinc.es/Noticias/cientificos-espanoles-descubren-como-se-arrugan-los-tejidos-vivos-y-aprenden-a-controlar-el-proceso"
+    }
+   ],
+   "interessos": "Els autors declaren que no en tenen cap."
+  },
+  {
+   "titol": "Referències que no existeixen: la IA es cola als estudis científics",
+   "doi": "10.1038/s41586-026-11457-9",
+   "llegit": "resum",
+   "llegit_a": "https://pubmed.ncbi.nlm.nih.gov/43234968/",
+   "segona_font": "https://news.cornell.edu/stories/2026/12/ai-sometimes-gives-credit-where-its-not-due-research-citations",
+   "xifres": [
+    {
+     "text": "més de 100.000 cites inventades el 2025",
+     "diu": "an estimate of more than 100,000 hallucinated citations in 2025 alone",
+     "font": "https://pubmed.ncbi.nlm.nih.gov/43234968/"
+    },
+    {
+     "text": "estable fins a finals del 2022, pujada més forta a mitjan 2024",
+     "diu": "se mantuvieron en niveles extremadamente bajos y estables hasta finales de 2022 (...) pendiente más pronunciada a mediados de 2024",
+     "font": "https://www.agenciasinc.es/Noticias/la-ia-distorsiona-la-literatura-cientifica-mas-de-128-000-citas-inventadas-en-un-ano"
+    },
+    {
+     "text": "quatre arxius",
+     "diu": "four scientific corpora (...) arXiv, bioRxiv, SSRN and PubMed Central",
+     "font": "https://pubmed.ncbi.nlm.nih.gov/43234968/"
+    },
+    {
+     "text": "una o dues de falses per article",
+     "diu": "un gran número de trabajos que contienen una o dos referencias defectuosas",
+     "font": "https://www.agenciasinc.es/Noticias/la-ia-distorsiona-la-literatura-cientifica-mas-de-128-000-citas-inventadas-en-un-ano"
+    },
+    {
+     "text": "els filtres només n'aturen una part",
+     "diu": "Preprint moderation, peer review and journal editorial processes screen out only a fraction",
+     "font": "https://pubmed.ncbi.nlm.nih.gov/43234968/"
+    }
+   ],
+   "context": [
+    {
+     "diu": "una IA pot inventar dades i cal contrastar-les amb altres fonts",
+     "font": "https://www.uoc.edu/ca/news/2024/001-errors-chat-gpt"
+    },
+    {
+     "diu": "errors humans com a referència: las citas sin correspondencia antes podían atribuirse a simples errores humanos",
+     "font": "https://www.agenciasinc.es/Noticias/la-ia-distorsiona-la-literatura-cientifica-mas-de-128-000-citas-inventadas-en-un-ano"
+    },
+    {
+     "diu": "atribueixen les cites a científics amb moltes publicacions i, en la majoria, homes",
+     "font": "https://www.agenciasinc.es/Noticias/la-ia-distorsiona-la-literatura-cientifica-mas-de-128-000-citas-inventadas-en-un-ano"
+    }
+   ],
+   "interessos": "Els autors declaren que no en tenen cap.",
+   "dubtes": "El resum de la revista parla de 5,5 milions d'articles i de més de 100.000 cites inventades; l'Agència SINC i la universitat, de 2,5 milions d'articles i 128.193 cites. La notícia fa servir la dada prudent de la revista i no diu quants milions d'articles eren."
+  },
+  {
+   "titol": "Per què el cor no es refà sol com la pell",
+   "doi": "10.1038/s44161-026-00912-5",
+   "llegit": "estudi",
+   "llegit_a": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873684/",
+   "segona_font": "https://www.agenciasinc.es/Noticias/por-que-el-corazon-no-puede-repararse-a-si-mismo-un-nuevo-estudio-lo-revela",
+   "xifres": [
+    {
+     "text": "del 5 % al 14,3 %, i després el 3 %",
+     "diu": "EdU+ CMs from 5.0% ± 0.5% to 14.3% ± 0.6%. Upon re-initiation of contraction, EdU incorporation declined to 3.0% ± 0.4%",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873684/"
+    },
+    {
+     "text": "del 0,13 % al 0,42 % en ratolins",
+     "diu": "0.13% → 0.42% amb mavacamten durant dues setmanes (3 ratolins de control i 5 de tractats)",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873684/"
+    },
+    {
+     "text": "un 1 % cada any",
+     "diu": "turnover rates estimated at approximately 1% per year",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873684/"
+    },
+    {
+     "text": "més de 100.000 batecs al dia",
+     "diu": "més de 100.000 batecs diaris",
+     "font": "https://www.agenciasinc.es/Noticias/por-que-el-corazon-no-puede-repararse-a-si-mismo-un-nuevo-estudio-lo-revela"
+    },
+    {
+     "text": "una setmana aturades",
+     "diu": "contraction inhibition (...) 7 days",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873684/"
+    },
+    {
+     "text": "un sol dia",
+     "diu": "Even a single day of contraction inhibition was sufficient to increase cell cycle activity",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873684/"
+    },
+    {
+     "text": "més de la meitat de l'espai",
+     "diu": "sarcomeres (...) constitute more than 50% of CM volume",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873684/"
+    },
+    {
+     "text": "divisió no demostrada en ratolins",
+     "diu": "no definitive evidence of cytokinesis was observed",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873684/"
+    },
+    {
+     "text": "divisió completa al laboratori",
+     "diu": "live-cell imaging captured complete CM division events",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873684/"
+    }
+   ],
+   "context": [
+    {
+     "diu": "functional recovery following apical resection or myocardial infarction in both mice and pigs; lost within the first few days after birth",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873684/"
+    },
+    {
+     "diu": "la pell i el fetge es renoven, el cor no",
+     "font": "https://www.agenciasinc.es/Noticias/por-que-el-corazon-no-puede-repararse-a-si-mismo-un-nuevo-estudio-lo-revela"
+    },
+    {
+     "diu": "more glycolytic (...) state amb vareniclina, però no amb mavacamten",
+     "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873684/"
+    }
+   ],
+   "interessos": "Dos autors, un d'ells el principal, participen en un projecte entre l'empresa Evotec i l'hospital d'Hamburg per fer una teràpia cel·lular. Un altre és fundador i accionista d'InVitroSys. La notícia ho diu en una frase.",
+   "dubtes": "Les notes de premsa poden fer pensar que les cèl·lules dels ratolins es van dividir. L'estudi diu que no ho va poder demostrar, i la notícia ho explica."
+  },
+  {
+   "titol": "Les càpsules de cúrcuma ajuden gaire quan fan mal els genolls?",
+   "doi": "10.1002/14651858.cd014683.pub2",
+   "llegit": "resum",
+   "llegit_a": "https://pubmed.ncbi.nlm.nih.gov/43051256/",
+   "segona_font": "https://www.agenciasinc.es/Noticias/nuevas-evidencias-cuestionan-los-beneficios-de-la-curcuma-para-la-artrosis-de-rodilla",
+   "xifres": [
+    {
+     "text": "nou estudis i 1.245 persones",
+     "diu": "nine RCTs involving 1245 participants",
+     "font": "https://pubmed.ncbi.nlm.nih.gov/43051256/"
+    },
+    {
+     "text": "entre 52 i 62 anys de mitjana",
+     "diu": "mean age 52 to 62",
+     "font": "https://pubmed.ncbi.nlm.nih.gov/43051256/"
+    },
+    {
+     "text": "d'un a tres mesos",
+     "diu": "de 4 setmanes a 3 mesos",
+     "font": "https://pubmed.ncbi.nlm.nih.gov/43051256/"
+    },
+    {
+     "text": "1,57 punts sobre 10 amb placebo i 2,29 amb cúrcuma: 0,72 de diferència",
+     "diu": "millora del dolor en una escala de 0 a 10: 1.57 amb placebo i 0.72 punts més amb cúrcuma (2.29)",
+     "font": "https://pubmed.ncbi.nlm.nih.gov/43051256/"
+    },
+    {
+     "text": "1,5 punts perquè es noti",
+     "diu": "diferència mínima rellevant d'1.5 punts",
+     "font": "https://pubmed.ncbi.nlm.nih.gov/43051256/"
+    },
+    {
+     "text": "més de la meitat de la millora també amb el placebo",
+     "diu": "1,57 de 2,29 = 69 %, càlcul propi",
+     "font": "https://pubmed.ncbi.nlm.nih.gov/43051256/"
+    },
+    {
+     "text": "quatre estudis amb placebo",
+     "diu": "4 amb placebo (379 persones), 4 amb antiinflamatoris i 1 amb paracetamol",
+     "font": "https://pubmed.ncbi.nlm.nih.gov/43051256/"
+    },
+    {
+     "text": "deu assajos apartats",
+     "diu": "10 assajos apartats per dubtes de fiabilitat, pendents d'aclariment",
+     "font": "https://www.agenciasinc.es/Noticias/nuevas-evidencias-cuestionan-los-beneficios-de-la-curcuma-para-la-artrosis-de-rodilla"
+    },
+    {
+     "text": "528 milions de persones el 2019, la majoria de més de 55 anys",
+     "diu": "528 million people in 2019; 73% older than 55",
+     "font": "https://www.who.int/news-room/fact-sheets/detail/osteoarthritis"
+    }
+   ],
+   "context": [
+    {
+     "diu": "the knee is the most frequently affected joint; exercise",
+     "font": "https://www.who.int/news-room/fact-sheets/detail/osteoarthritis"
+    },
+    {
+     "diu": "l'efecte placebo i el dolor",
+     "font": "https://www.enciclopedia.cat/divulcat/efecte-placebo-i-el-dolor"
+    }
+   ],
+   "interessos": "El resum diu que la revisió no ha tingut finançament extern.",
+   "dubtes": "S'ha llegit el resum oficial i el resum per al públic, no la revisió sencera."
+  }
+ ],
+ "revisar_primer": [
+  "Hantavirus: parla de tres morts reals i molt recents. Mira si el to et sembla just per als teus alumnes.",
+  "Cúrcuma: és un tema de salut. Mira que no soni a consell mèdic.",
+  "Cites inventades: les fonts no donen totes la mateixa xifra. La notícia fa servir la més prudent, la del resum de la revista.",
+  "Cor: alguns autors tenen relació amb empreses, i la notícia avisa que en ratolins no s'ha demostrat que les cèl·lules es dividissin.",
+  "Dilema de la quarantena: pot recordar la covid-19 a alguns alumnes.",
+  "Les fitxes del glossari parteixen de coneixement general de biologia, sense una font per a cada frase."
+ ]
+}

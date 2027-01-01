@@ -1,0 +1,48 @@
+{
+ "paraula": "Epiteli",
+ "d": [
+  [
+   "pal",
+   "cel 120 84 1.9",
+   "Les cèl·lules d'un epiteli estan molt juntes, com les rajoles d'una paret."
+  ],
+  [
+   "pal",
+   "plec 120 84 1.1",
+   "Un epiteli es pot doblegar. Així hi cap més superfície en menys espai."
+  ],
+  [
+   "pal",
+   "bac 74 36 .6 m;virus 166 36 .8;cel 120 112 1.9",
+   "Fa de barrera: separa el cos de fora i frena molts microbis."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És un teixit fet de cèl·lules molt juntes, gairebé sense espai entre elles. Cobreix el cos per fora i recobreix per dins òrgans com l'intestí, els pulmons o la bufeta. N'hi ha d'una sola capa, molt fins, i de moltes capes, com el de la pell."
+   ]
+  ],
+  [
+   "Què fa",
+   [
+    "Protegeix, com una muralla contra els cops i els microbis. Però també deixa passar el que toca: l'epiteli de l'intestí absorbeix els nutrients i el dels pulmons deixa entrar l'oxigen. Alguns epitelis, a més, fabriquen substàncies com la suor o la saliva."
+   ]
+  ],
+  [
+   "Es renova sempre",
+   [
+    "Els epitelis es gasten, i per això moltes de les seves cèl·lules es divideixen sovint. Les de l'intestí es canvien en pocs dies. Quan et fas una rascada, les cèl·lules de les vores es mouen i es multipliquen fins que tapen el forat."
+   ]
+  ]
+ ],
+ "v": [
+  "Epiteli",
+  "https://ca.wikipedia.org/wiki/Epiteli"
+ ],
+ "r": [
+  "Mitosi",
+  "Citoesquelet"
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "paraula": "Citoesquelet",
+ "d": [
+  [
+   "pal",
+   "cito 120 82 1.35",
+   "Una xarxa de fibres (en vermell) recorre tota la cèl·lula i li dona forma."
+  ],
+  [
+   "pal",
+   "cito 56 82 .7;lin 106 82 128 82;citm 184 82 .8",
+   "Les fibres es munten i es desmunten, i així la cèl·lula pot canviar de forma i moure's."
+  ],
+  [
+   "pal",
+   "cels 120 82 1.4",
+   "Quan la cèl·lula es divideix, unes fibres estiren els cromosomes cap als dos costats."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És una xarxa de fibres de proteïna que hi ha dins de les cèl·lules. Fa d'esquelet, perquè aguanta la forma, però també de múscul, perquè estira i empeny. Algunes fibres són d'actina, la mateixa proteïna que fan servir els teus músculs."
+   ]
+  ],
+  [
+   "Un esquelet que es refà",
+   [
+    "Els teus ossos són durs i canvien a poc a poc. El citoesquelet, no: les seves fibres es munten i es desmunten contínuament, de vegades en segons. Si una cèl·lula es deforma, es pot reorganitzar per adaptar-se a la forma nova."
+   ]
+  ],
+  [
+   "Per a què serveix",
+   [
+    "Permet que els glòbuls blancs es moguin fins a una infecció, que els músculs es contreguin i que les cèl·lules es divideixin. També fa de xarxa de carrils: unes proteïnes motores hi caminen per sobre i porten paquets d'una banda a l'altra."
+   ]
+  ]
+ ],
+ "v": [
+  "Citoesquelet",
+  "https://ca.wikipedia.org/wiki/Citoesquelet"
+ ],
+ "r": [
+  "Mitosi",
+  "Epiteli"
+ ]
+}

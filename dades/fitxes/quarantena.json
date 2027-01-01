@@ -1,0 +1,50 @@
+{
+ "paraula": "Quarantena",
+ "d": [
+  [
+   "pal",
+   "casa 96 84 1.3;per 96 104 .6 v;virus 194 62 .7;int 194 116 .9",
+   "Qui fa quarantena potser s'ha contagiat, però encara no se sap."
+  ],
+  [
+   "pal",
+   "relnou 64 76 1;lin 110 76 138 76;ok 182 76 1.2",
+   "Dura el temps que la malaltia pot trigar a sortir. Si no apareix, s'acaba."
+  ],
+  [
+   "pal",
+   "mob 42 84 1;bub 116 68 .5 v;per 196 84 1 v",
+   "Estar separat no vol dir estar sol: cal seguir en contacte."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És separar durant un temps persones que han pogut estar en contacte amb una malaltia contagiosa, però que no en tenen símptomes. L'objectiu és que, si s'han contagiat, no ho passin a ningú més."
+   ]
+  ],
+  [
+   "Quarantena o aïllament?",
+   [
+    "Sovint es confonen. L'aïllament és per a qui ja està malalt. La quarantena és per a qui potser ho estarà.",
+    "Dura tant com la incubació, que és el temps entre el contagi i els primers símptomes. Per això canvia segons la malaltia."
+   ]
+  ],
+  [
+   "D'on ve el nom",
+   [
+    "Ve de quaranta. Fa uns sis segles, en ports com el de Venècia, els vaixells que arribaven de llocs amb pesta havien d'esperar quaranta dies abans que ningú baixés a terra. Ningú sabia què eren els bacteris, però s'havien adonat que esperar funcionava.",
+    "Avui, una quarantena ben feta inclou menjar, atenció mèdica i informació clara."
+   ]
+  ]
+ ],
+ "v": [
+  "Quarantena",
+  "https://ca.wikipedia.org/wiki/Quarantena"
+ ],
+ "r": [
+  "Brot",
+  "Zoonosi"
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "paraula": "Artrosi",
+ "d": [
+  [
+   "pal",
+   "gen 66 70 .95;gena 176 70 .95;txtd 66 150 13 sana;txtd 176 150 13 amb artrosi",
+   "El cartílag (en verd) fa de coixí entre els ossos. Amb l'artrosi, es fa malbé."
+  ],
+  [
+   "pal",
+   "gena 66 82 1;mans 180 88 1.3",
+   "Pot afectar sobretot els genolls, els malucs i les mans."
+  ],
+  [
+   "groc",
+   "per 48 84 .9 v;lin 86 84 108 84;mus 148 84 .6;ok 208 84 .9",
+   "Moure's amb exercici adaptat ajuda a tenir menys dolor i més força."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És una malaltia de les articulacions, els llocs on es troben dos ossos. Els extrems estan coberts de cartílag, un teixit llis que fa de coixí. Amb l'artrosi, el cartílag es fa malbé a poc a poc i l'articulació fa mal i costa de moure."
+   ]
+  ],
+  [
+   "A qui afecta",
+   [
+    "És més freqüent a partir dels 50 o 60 anys, i afecta més les dones. També hi influeixen les lesions antigues, els esforços repetits i els gens. No és el mateix que l'artritis reumatoide, en què són les mateixes defenses del cos les que ataquen l'articulació."
+   ]
+  ],
+  [
+   "Què s'hi pot fer",
+   [
+    "Ara com ara no es pot fer tornar enrere, però sí viure-hi millor. El tractament principal és l'exercici adaptat a cada persona, que enforteix els músculs. També hi ha medicaments per al dolor i, en casos avançats, pròtesis. Qui en té ho ha de consultar amb un professional sanitari."
+   ]
+  ]
+ ],
+ "v": [
+  "Artrosi",
+  "https://ca.wikipedia.org/wiki/Artrosi"
+ ],
+ "r": [
+  "Inflamació"
+ ]
+}

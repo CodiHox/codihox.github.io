@@ -1,0 +1,49 @@
+{
+ "paraula": "Neurona",
+ "d": [
+  [
+   "pal",
+   "neu 92 82 1.25",
+   "Una neurona té un cos, moltes branques per rebre senyals i un cable per enviar-ne."
+  ],
+  [
+   "pal",
+   "neu 48 82 .85;neu 162 82 .85",
+   "Els senyals passen d'una neurona a l'altra. El punt on es troben es diu sinapsi."
+  ],
+  [
+   "pal",
+   "dit 24 84 .6;lin 70 84 88 84;neu 112 84 .55;lin 158 84 170 84;cap 206 82 .65",
+   "Unes neurones porten informació al cervell i d'altres en porten les ordres."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És la cèl·lula que porta els missatges del sistema nerviós. N'hi ha al cervell, a la medul·la i als nervis de tot el cos. Només al cervell humà n'hi ha desenes de milers de milions."
+   ]
+  ],
+  [
+   "Com es comuniquen",
+   [
+    "Dins de la neurona, el missatge és un senyal elèctric que recorre un cable llarg, l'axó. Quan arriba al final, allibera unes substàncies químiques que passen el missatge a la cèl·lula següent. Aquest punt de contacte es diu sinapsi.",
+    "Tot va molt de pressa: per això retires la mà del foc abans de pensar-ho."
+   ]
+  ],
+  [
+   "Aprendre és connectar",
+   [
+    "Cada neurona pot estar connectada amb milers d'altres. Quan aprens una cosa i la repeteixes, algunes d'aquestes connexions es fan més fortes. La majoria de neurones no es renoven: moltes t'acompanyaran tota la vida, i per això cal protegir el cap amb un casc."
+   ]
+  ]
+ ],
+ "v": [
+  "Neurona",
+  "https://ca.wikipedia.org/wiki/Neurona"
+ ],
+ "r": [
+  "Propiocepció",
+  "Ictus"
+ ]
+}

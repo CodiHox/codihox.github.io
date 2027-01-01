@@ -1,0 +1,47 @@
+{
+ "paraula": "Propiocepció",
+ "d": [
+  [
+   "pal",
+   "vena 166 78 1.2;dit 118 86 .7",
+   "Amb els ulls tancats et pots tocar el nas. El cervell sap on tens el dit."
+  ],
+  [
+   "pal",
+   "mus 50 84 .8;lin 98 84 122 84;cap 184 82 1",
+   "Els músculs, els tendons i les articulacions envien informació al cervell."
+  ],
+  [
+   "pal",
+   "ull 44 50 .8;mans 44 114 .7;lin 88 50 128 72;lin 88 114 128 92;cap 184 82 1",
+   "El cervell l'ajunta amb la vista i el tacte per saber quin cos és el teu."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És el sentit que et diu on tens cada part del cos i com es mou, sense haver de mirar. Gràcies a ell pots pujar escales mirant endavant o escriure al teclat sense veure't els dits. De vegades se'n diu el sisè sentit."
+   ]
+  ],
+  [
+   "D'on surt la informació",
+   [
+    "Dins dels músculs, els tendons i les articulacions hi ha uns sensors diminuts que noten si s'estiren o es comprimeixen. Envien aquesta informació pels nervis fins al cervell, sense parar. Ell la combina amb la vista, el tacte i l'equilibri de l'orella interna."
+   ]
+  ],
+  [
+   "Es pot entrenar",
+   [
+    "Quan et torces un turmell, els sensors de la zona poden funcionar pitjor, i això fa més fàcil tornar-te'l a torçar. Per això, a la recuperació, els fisioterapeutes fan fer exercicis d'equilibri, com aguantar-se sobre un peu. Ballarins i esportistes la tenen molt entrenada."
+   ]
+  ]
+ ],
+ "v": [
+  "Propiocepció",
+  "https://ca.wikipedia.org/wiki/Propiocepci%C3%B3"
+ ],
+ "r": [
+  "Neurona"
+ ]
+}

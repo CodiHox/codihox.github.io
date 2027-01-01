@@ -1,0 +1,700 @@
+{
+ "id": "2027-01-04",
+ "data": "4 de gener de 2027",
+ "mite": {
+  "frase": "Un nadó té més ossos que una persona adulta.",
+  "cert": true,
+  "dibuix": "nadons",
+  "text": [
+   "És cert. Un nadó neix amb uns 300 ossos, i la majoria d'adults en tenen 206. Sembla que en perdem un centenar pel camí, però no en desapareix cap: s'ajunten.",
+   "Molts ossos d'un nadó són peces separades, unides per cartílag, que és més tou i flexible. Això ajuda a passar pel canal del part i a créixer. Amb els anys, les peces es van soldant fins que en formen una de sola.",
+   "El crani és un bon exemple. En néixer està fet de peces separades, i entre elles hi ha uns espais tous, les fontanel·les. La de dalt es tanca entre el primer i el segon any. Els últims ossos s'acaben d'ajuntar després de la pubertat. Per tant, pot ser que tu encara en tinguis més que els teus professors."
+  ],
+  "fonts": [
+   [
+    "Quants ossos té un nadó?, Cleveland Clinic (en anglès)",
+    "https://health.clevelandclinic.org/how-many-bones-does-a-baby-have"
+   ],
+   [
+    "Per què els adults tenen menys ossos que quan van néixer, Universitat Case Western Reserve (en anglès)",
+    "https://case.edu/news/anatomys-darin-croft-explains-why-adults-have-nearly-100-fewer-bones-when-they-are-born"
+   ]
+  ]
+ },
+ "dilema": {
+  "titol": "Es pot obligar algú a fer quarantena?",
+  "text": [
+   "Després del brot d'hantavirus en un creuer, 317 persones que havien estat a prop dels malalts van fer quarantena. No sabien si s'havien contagiat, i el seguiment va durar 42 dies.",
+   "A Espanya, una llei permet prendre mesures per controlar les persones malaltes i els seus contactes quan hi ha un perill per a la salut de tothom. Amb els passatgers espanyols del creuer, el Govern va explicar que la quarantena era voluntària i que, si algú s'hi negava, ho hauria de decidir un jutge.",
+   "L'Organització Mundial de la Salut recomana demanar primer la col·laboració i limitar la llibertat només el mínim imprescindible."
+  ],
+  "favor": [
+   "Una sola persona contagiada pot encomanar la malaltia a d'altres que no han pogut triar.",
+   "Si només es demana, n'hi haurà que no ho faran, i l'esforç dels altres pot no servir.",
+   "Un temps curt separat pot evitar mesures molt més dures per a tothom."
+  ],
+  "contra": [
+   "Moltes de les persones que fan quarantena no estan contagiades, i perden la llibertat igualment.",
+   "No costa el mateix a tothom: hi ha qui no pot deixar la feina o té algú a càrrec.",
+   "Si la gent té por que l'obliguin, pot amagar que ha estat en contacte amb un malalt."
+  ],
+  "preguntes": [
+   "Què hauria de garantir un govern a qui fa quarantena perquè fos justa?",
+   "Canviaria la teva resposta si la malaltia fos molt contagiosa però gairebé mai greu? I si fos al revés?",
+   "Qui ho hauria de decidir: els metges, el govern o un jutge?"
+  ],
+  "fonts": [
+   [
+    "Llei de mesures especials en matèria de salut pública, BOE en català (1986)",
+    "https://boe.es/boe_catalan/dias/1986/12/31/pdfs/A00144-00144.pdf"
+   ],
+   [
+    "Guia d'ètica per a brots de malalties infeccioses, OMS (en anglès)",
+    "https://www.who.int/publications/i/item/9789241549837"
+   ],
+   [
+    "La quarantena dels espanyols del creuer és voluntària, diari Ara (en anglès)",
+    "https://en.ara.cat/society/they-can-say-no-the-quarantine-of-the-14-spaniards-from-the-hantavirus-cruise-is-voluntary_1_5729816.html"
+   ],
+   [
+    "Informe sobre el brot, juliol del 2026, OMS (en anglès)",
+    "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON611"
+   ]
+  ]
+ },
+ "noticies": [
+  {
+   "tema": "El cos per dins",
+   "titol": "Com sap el cervell que la teva mà és teva",
+   "entrada": "Una mà de goma, dos braços robòtics i una màquina que escolta el cervell. Així han vist, mil·lèsima a mil·lèsima, com sentim que el cos és nostre.",
+   "dibuix": "mans",
+   "context": [
+    [
+     "Una pregunta que sembla absurda",
+     [
+      "Mira't la mà. És teva? És clar que sí: no has hagut de pensar-hi ni un segon. Però com ho saps? La veus, sí, però també veus la mà de qui seu al teu costat i no et penses que sigui teva.",
+      "Aquesta sensació tan natural es diu sentit de pertinença del cos. No hi ha cap òrgan que se n'encarregui, com l'ull s'encarrega de veure. La construeix el cervell, i la construeix tota l'estona, sense avisar-te."
+     ]
+    ],
+    [
+     "Tres informacions que han d'encaixar",
+     [
+      "Per fer-ho, el cervell ajunta pistes de sentits diferents. La vista li diu on hi ha una mà. El tacte li diu que alguna cosa la toca. I n'hi ha un tercer de menys conegut: la propiocepció, que informa de la posició de cada part del cos. És la que et permet tocar-te el nas amb els ulls tancats.",
+      "Si les tres pistes coincideixen en el lloc i en el moment, el cervell conclou que aquella mà és teva. Gairebé sempre l'encerta."
+     ]
+    ],
+    [
+     "Com enganyar el cervell",
+     [
+      "Hi ha un experiment molt conegut que demostra que es pot equivocar. Seus a taula amb una mà amagada darrere d'un panell. Davant teu, a la vista, hi ha una mà de goma. Algú toca totes dues mans amb un pinzell, al mateix lloc i al mateix temps.",
+      "Tu veus el pinzell sobre la goma i alhora notes el contacte a la pell. Al cap d'una estona, moltes persones tenen la sensació estranya que la mà de goma és la seva. Saben perfectament que no ho és, però ho senten."
+     ]
+    ],
+    [
+     "Quan el sentit es perd",
+     [
+      "De vegades aquesta sensació falla de debò. Després d'un ictus, quan una part del cervell es queda sense sang, hi ha persones que deixen de sentir un braç com a propi, sovint l'esquerre. Poden arribar a dir que és d'una altra persona.",
+      "Un ictus és una urgència. Si a algú se li torça la boca, li cau un braç o parla estrany de cop, cal trucar al 112 de seguida."
+     ]
+    ]
+   ],
+   "pausa": "Si et toquessin la mà amagada un segon més tard que la de goma, creus que l'engany funcionaria igual? Per què?",
+   "noticia": [
+    [
+     "Ja sabien on, però no quan",
+     [
+      "Els científics ja coneixien força bé quines zones del cervell participen en aquesta sensació. El que no sabien era en quin ordre s'activen ni com es passen la informació. És com conèixer tots els músics d'una orquestra i no haver sentit mai la cançó.",
+      "El motiu és tècnic. Les màquines que fan les millors imatges del cervell són lentes: necessiten segons, i aquí tot passa en mil·lèsimes de segon. Un equip de l'Institut Karolinska, a Suècia, ha buscat una altra manera de mirar-ho."
+     ]
+    ],
+    [
+     "Robots amb pinzells",
+     [
+      "Hi van participar 45 persones sanes. Cadascuna tenia la mà esquerra amagada i una mà de goma a la vista. Dos braços robòtics amb pinzells tocaven les dues mans alhora, amb una precisió que una persona no podria aconseguir.",
+      "Mentrestant, una màquina registrava l'activitat del cervell. Quan les neurones treballen, creen camps magnètics molt febles que es poden mesurar des de fora del cap, sense punxar res. La tècnica es diu magnetoencefalografia.",
+      "També van fer proves de control per trencar l'engany: tocar les dues mans en moments diferents, o girar la mà de goma 90 graus, en una posició que no encaixava amb la mà real. Comparant-ho tot, podien saber quina activitat anava lligada a sentir la mà com a pròpia i quina només al contacte."
+     ]
+    ],
+    [
+     "Una cançó en tres parts",
+     [
+      "Van analitzar les dades de 28 persones que notaven l'engany i hi van veure tres fases. La primera sorprèn: comença abans del contacte, quan el pinzell encara s'acosta. Menys d'una dècima de segon abans, el cervell ja es prepara per al que creu que sentirà.",
+      "La segona arriba entre 116 i 156 mil·lèsimes de segon després del contacte. És quan el cervell sembla que ajunta el que veu amb el que nota. En aquestes dues fases treballa sobretot la meitat dreta del cervell.",
+      "En la tercera, entre les 184 i les 232 mil·lèsimes, l'activitat s'estén i també hi entra la meitat esquerra. Tot plegat ha durat unes tres dècimes de segon."
+     ]
+    ],
+    [
+     "Què falta per saber",
+     [
+      "Només van provar la mà esquerra. Com que cada meitat del cervell controla el costat contrari del cos, no se sap si amb la dreta passaria igual. És el que volen mirar ara.",
+      "Tampoc no hi havia cap persona que hagués tingut un ictus. Els autors creuen que els resultats poden ajudar a entendre per què algunes deixen de reconèixer el seu braç, però això encara s'ha d'estudiar. I una última cosa: que una zona s'activi quan sents una cosa no demostra, per si sol, que sigui la que ho provoca."
+     ]
+    ]
+   ],
+   "importa": "Ens pensem que el cos el sentim directament, però el que sentim és una explicació que el cervell refà a cada moment, i fins i tot s'hi avança. Entendre com ho fa pot servir en el futur per ajudar persones que han tingut un ictus o per fer pròtesis que es notin més com a pròpies.",
+   "prova": [
+    3
+   ],
+   "compte": "Són persones sanes, d'uns 25 anys de mitjana, i totes notaven l'engany. L'estudi mostra quina activitat acompanya la sensació, no demostra quina zona la causa. No s'ha provat cap tractament.",
+   "preguntes": [
+    "El cervell es prepara per al contacte abans que arribi. En quines altres situacions del dia a dia creus que s'avança al que passarà?",
+    "Si una pròtesi es notés com una part del cos, canviaria res per a la persona que la porta? I si algú volgués una tercera mà?"
+   ],
+   "glossari": [
+    [
+     "Propiocepció",
+     "Sentit que informa el cervell de la posició i el moviment de cada part del cos."
+    ],
+    [
+     "Neurona",
+     "Cèl·lula del sistema nerviós que rep i envia missatges."
+    ],
+    [
+     "Ictus",
+     "Falta de sang en una part del cervell. És una urgència: cal trucar al 112."
+    ]
+   ],
+   "fonts": [
+    [
+     "Estudi original a PubMed, Nature Communications (en anglès). DOI 10.1038/s41467-026-79003-9",
+     "https://pubmed.ncbi.nlm.nih.gov/43073276/"
+    ],
+    [
+     "Estudi sencer a PubMed Central (en anglès)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC13793607/"
+    ],
+    [
+     "Així sap el cervell que la teva mà és teva, Agència SINC (en castellà)",
+     "https://www.agenciasinc.es/Noticias/asi-es-como-el-cerebro-sabe-que-tu-mano-es-tuya"
+    ]
+   ]
+  },
+  {
+   "tema": "Defenses i infeccions",
+   "titol": "Els gens d'un virus expliquen el brot d'un creuer",
+   "entrada": "Un hantavirus va infectar 13 persones que viatjaven en un vaixell. Llegir-ne els gens ha ajudat a saber com es va escampar, però no on va començar.",
+   "dibuix": "vaixell",
+   "context": [
+    [
+     "Un virus que viu en rosegadors",
+     [
+      "Els hantavirus són una família de virus que viuen en ratolins i altres rosegadors salvatges. A ells no els solen fer emmalaltir. El problema arriba quan una persona respira pols bruta d'orina, excrements o saliva d'un animal infectat. Passa, per exemple, escombrant una cabana tancada des de fa mesos.",
+      "Quan una malaltia passa d'un animal a una persona, en diem zoonosi. Les infeccions per hantavirus són poc freqüents, però poden ser greus. No hi ha cap vacuna ni cap medicament específic aprovats, i els metges ajuden el cos mentre lluita contra el virus."
+     ]
+    ],
+    [
+     "El cas especial del virus Andes",
+     [
+      "Gairebé tots els hantavirus s'aturen aquí: no passen d'una persona a una altra. L'única excepció coneguda és el virus Andes, que circula per l'Amèrica del Sud. De vegades es pot encomanar entre persones, sobretot quan hi ha un contacte proper i llarg.",
+      "L'Organització Mundial de la Salut recorda que no s'encomana amb la facilitat del xarampió. Els símptomes poden trigar d'una a vuit setmanes a sortir, i això complica molt seguir-ne la pista."
+     ]
+    ],
+    [
+     "Llegir un virus com un text copiat",
+     [
+      "Un virus porta les instruccions en un genoma molt petit. Cada vegada que es copia, hi pot haver algun error, com quan copies uns apunts a mà. Aquests errors passen a les còpies següents.",
+      "Imagina't que dos companys entreguen el mateix treball amb les mateixes tres faltes. Sospitaries que l'un l'ha copiat de l'altre, oi? Amb els virus és semblant: si els genomes de dos malalts són gairebé iguals, és probable que els contagis estiguin relacionats."
+     ]
+    ]
+   ],
+   "pausa": "Si els virus de tots els malalts d'un vaixell fossin molt diferents entre ells, què et faria pensar sobre com es van contagiar?",
+   "noticia": [
+    [
+     "Què va passar",
+     [
+      "La primavera del 2026 es va detectar un brot del virus Andes entre les persones que viatjaven al creuer MV Hondius. Segons l'Organització Mundial de la Salut, hi va haver 13 casos, i 3 persones van morir.",
+      "Quan es va saber què passava, hi havia persones que ja havien desembarcat. Per això el brot no es podia resoldre només al vaixell: calia trobar tothom que havia estat a prop dels malalts, també en vols i en hospitals. Es van fer seguiments en 33 països i territoris, i 317 persones amb més risc van fer quarantena. El juliol, acabat el seguiment, l'organització va dir que el brot ja no era un perill per a la població."
+     ]
+    ],
+    [
+     "Dos equips, dues preguntes",
+     [
+      "Dos grups internacionals van llegir els gens del virus, i ara ho publiquen a la revista Science. En un hi ha participat l'Institut de Salut Carlos III, de Madrid.",
+      "El primer volia saber què va passar a bord. Va aconseguir el genoma del virus en 10 dels 13 casos i els va comparar entre ells. Per completar la història, els gens no són prou: també van mirar quan havia començat a trobar-se malament cadascú i amb qui havia tingut contacte.",
+      "El segon equip volia saber d'on venia el virus. Va comparar el virus del vaixell amb els d'altres malalts de l'Argentina i de Xile d'anys anteriors."
+     ]
+    ],
+    [
+     "Què han trobat",
+     [
+      "Els genomes del vaixell s'assemblaven molt. Encaixen amb aquesta història: una persona, o molt poques, es van contagiar a terra abans d'embarcar, i després el virus va passar d'una persona a una altra al vaixell.",
+      "Hi ha una altra dada que tranquil·litza: no sembla una varietat nova ni més contagiosa. És un virus com els que ja es coneixien. El que va ser especial va ser el lloc: molta gent junta, durant dies, en un espai tancat.",
+      "El segon equip va trobar que s'assemblava al d'un brot que hi va haver a l'Argentina el 2018. Els virus d'aquell grup han circulat des de llavors pel nord de la Patagònia, una zona que comparteixen l'Argentina i Xile."
+     ]
+    ],
+    [
+     "El que els gens no poden dir",
+     [
+      "On va començar tot? No se sap. Els dos primers malalts havien viatjat amb furgoneta per Xile i l'Argentina. Però les dates de pas per la zona sospitosa no quadren amb el temps que triga a sortir la malaltia.",
+      "També hi falten peces: no hi ha cap mostra de la primera persona malalta. Els autors ho diuen clarament: amb la informació que hi ha ara, l'origen no es pot resoldre. Una experta que no ha participat en els estudis recorda que tampoc es pot descartar del tot que hi hagués rosegadors al vaixell. Per avançar, caldria vigilar més les zones on viuen aquests animals."
+     ]
+    ]
+   ],
+   "importa": "Saber si un virus passa entre persones canvia el que s'ha de fer: no n'hi ha prou de vigilar els ratolins, cal avisar els contactes i separar-los a temps. Els gens ajuden a aclarir-ho. I aquest cas ensenya que la salut de les persones, dels animals i de l'entorn va lligada. Els científics en diuen «una sola salut».",
+   "prova": [
+    3
+   ],
+   "compte": "S'han estudiat virus de persones malaltes, però només de 10 dels 13 casos, i falta el primer. Els gens diuen quins virus s'assemblen; no demostren qui va contagiar qui ni on va començar el brot.",
+   "preguntes": [
+    "Els investigadors diuen que no saben on va començar el brot. Per què és millor dir-ho que donar l'explicació que sembla més probable?",
+    "Quan hi ha un brot, què s'hauria d'explicar a la població i què no cal dir de les persones malaltes?"
+   ],
+   "glossari": [
+    [
+     "Brot",
+     "Més casos d'una malaltia dels que s'esperaven en un lloc i durant un temps."
+    ],
+    [
+     "Zoonosi",
+     "Malaltia que passa dels animals a les persones."
+    ],
+    [
+     "Genoma",
+     "Conjunt de totes les instruccions genètiques d'un ésser viu o d'un virus."
+    ],
+    [
+     "Quarantena",
+     "Temps que es queden separades les persones que podrien haver-se contagiat."
+    ]
+   ],
+   "fonts": [
+    [
+     "Estudi original a PubMed, Science (en anglès). DOI 10.1126/science.aej1376",
+     "https://pubmed.ncbi.nlm.nih.gov/43019393/"
+    ],
+    [
+     "Segon estudi, sobre l'origen del virus, a PubMed, Science (en anglès)",
+     "https://pubmed.ncbi.nlm.nih.gov/43019392/"
+    ],
+    [
+     "Dos estudis segueixen fins a la Patagònia el brot del creuer, Agència SINC (en castellà)",
+     "https://www.agenciasinc.es/Noticias/dos-estudios-rastrean-hasta-la-patagonia-el-brote-de-hantavirus-del-crucero-mv-hondius"
+    ],
+    [
+     "Informe sobre el brot, juliol del 2026, OMS (en anglès)",
+     "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON611"
+    ],
+    [
+     "Hantavirus, OMS (en anglès)",
+     "https://www.who.int/news-room/fact-sheets/detail/hantavirus"
+    ]
+   ]
+  },
+  {
+   "tema": "Cèl·lula i genètica",
+   "titol": "Com s'arruga un teixit viu, i com fer que s'arrugui on vols",
+   "entrada": "L'intestí, els pulmons i el cervell són plens de plecs. A Barcelona han inflat un globus microscòpic de cèl·lules per entendre com es formen.",
+   "dibuix": "plecs",
+   "context": [
+    [
+     "El truc de doblegar-se",
+     [
+      "Agafa un full de paper i intenta ficar-lo dins d'un got. Pla no hi cap; arrugat, sí. El teu cos fa servir aquest truc constantment. L'intestí té milions de plecs diminuts, i per això pot absorbir molts nutrients en poc espai. Als pulmons i al cervell passa una cosa semblant.",
+      "Però algú ha d'arrugar el full, i dins del cos no hi ha mans. Com s'ho fa un teixit per doblegar-se sol?"
+     ]
+    ],
+    [
+     "Una paret de cèl·lules",
+     [
+      "Molts d'aquests plecs són d'epiteli. És un teixit de cèl·lules molt juntes, com les rajoles d'una paret, que cobreix la pell i recobreix per dins molts òrgans.",
+      "Quan un embrió es desenvolupa, els seus epitelis comencen gairebé plans. Després es dobleguen, es tanquen o fan bonys, i així van prenent forma els òrgans. És una mica com la papiroflèxia, però sense ningú que plegui el paper. Els gens hi tenen molt a dir, però no ho expliquen tot: un teixit també és un material, i els materials segueixen les lleis de la física."
+     ]
+    ],
+    [
+     "La llauna i la cèl·lula",
+     [
+      "Si aixafes una llauna de refresc, no s'encongeix de manera uniforme: de cop, es doblega. Passa amb qualsevol làmina prima que s'aixafa. Els enginyers ho estudien perquè no els fallin els ponts ni els avions.",
+      "Una cèl·lula, però, no és de metall. Per dins té el citoesquelet, una xarxa de fibres que l'aguanta, l'estira i es refà contínuament. Si la deformes i t'esperes, la xarxa es torna a muntar i la cèl·lula s'acostuma a la forma nova. Una llauna això no ho fa."
+     ]
+    ]
+   ],
+   "pausa": "Infles un globus fet de cèl·lules vives i el desinfles de cop. Creus que importa si ha estat inflat uns segons o uns quants minuts?",
+   "noticia": [
+    [
+     "Un globus d'una dècima de mil·límetre",
+     [
+      "Un equip de l'Institut de Bioenginyeria de Catalunya i de la Universitat Politècnica de Catalunya volia saber quines normes segueix un teixit viu quan s'arruga. L'estudi s'ha publicat a la revista Nature.",
+      "Van fer créixer una capa de cèl·lules de ronyó de gos, d'un tipus que es fa servir molt als laboratoris, sobre una peça amb uns forats minúsculs. Per sota hi empenyien líquid. En alguns punts la capa se separava de la base i s'inflava com una cúpula, d'una dècima de mil·límetre d'ample. Després la desinflaven i miraven què passava.",
+      "No va ser fàcil. Les cèl·lules estiren contínuament les unes de les altres, i una tela ben tibada no fa arrugues. Calia trobar la manera de vèncer aquesta tensió. Per entendre millor les forces que hi actuaven, també van fer un model d'ordinador."
+     ]
+    ],
+    [
+     "El temps ho canvia tot",
+     [
+      "Si la cúpula havia estat inflada només 6 segons, en desinflar-la s'arrugava molt menys. Si hi havia estat 10 minuts, gairebé totes feien plecs ben marcats.",
+      "La raó és a la xarxa de fibres. És com uns pantalons elàstics: si te'ls poses un moment, tornen a la mida d'abans, però si els portes estirats molta estona, queden balders. En 10 minuts, les cèl·lules estirades s'han reorganitzat i s'han acostumat a ser grans. Quan el globus es desinfla de pressa, sobra teixit i s'ha de doblegar.",
+      "També hi compta la velocitat. Si el desinflaven molt a poc a poc, hi havia molts menys plecs, perquè les cèl·lules tenien temps d'adaptar-se."
+     ]
+    ],
+    [
+     "Plecs a mida",
+     [
+      "Les arrugues més petites desapareixien de seguida, en uns 20 segons. Però els plecs grans, un cop fets, van durar desenes d'hores. I l'equip va descobrir que els podia dirigir. Si la base de la cúpula era un cercle, sortien d'una manera. Si era allargada, el plec seguia la part llarga. Si era un triangle o un rectangle, naixien a les puntes.",
+      "És a dir, triant la forma de la base i els temps es pot decidir, en bona part, on s'arrugarà el teixit. Per sota dels plecs hi queden uns canalets connectats entre ells."
+     ]
+    ],
+    [
+     "Què falta per saber",
+     [
+      "Encara no se sap si aquests canalets podrien portar líquid, com fan els vasos del cos. Seria interessant, perquè un teixit gruixut fet al laboratori necessita que li arribi aliment a dins. En les cèl·lules doblegades també va canviar de lloc una proteïna que influeix en quins gens s'activen, però no està clar si això canvia el que fan després.",
+      "També ho van provar amb cèl·lules mare humanes, i costaven més de doblegar. Per tant, cada teixit pot tenir les seves normes."
+     ]
+    ]
+   ],
+   "importa": "Hi ha equips que intenten fer teixits al laboratori per provar medicaments o, en un futur, per reparar òrgans. Un teixit pla s'assembla poc a un intestí o a un pulmó de veritat. Saber-lo plegar on toca podria ajudar a fer-ne de més realistes.",
+   "prova": [
+    0,
+    1
+   ],
+   "compte": "S'ha fet amb cèl·lules de laboratori, sobretot de gos, i amb un model d'ordinador. No s'ha fet en cap embrió, ni en animals ni en persones. Dins del cos hi ha més teixits i senyals que poden canviar el resultat.",
+   "preguntes": [
+    "Els gens porten instruccions, però els plecs també depenen de forces físiques. Diries que la forma del teu cos és escrita als gens? Explica-ho.",
+    "Aquest estudi respon una pregunta bàsica, sense cap aplicació immediata. Creus que s'hi han de dedicar diners públics? Per què?"
+   ],
+   "glossari": [
+    [
+     "Epiteli",
+     "Teixit de cèl·lules molt juntes que cobreix el cos i recobreix molts òrgans per dins."
+    ],
+    [
+     "Citoesquelet",
+     "Xarxa de fibres de dins de la cèl·lula que li dona forma i li permet moure's."
+    ],
+    [
+     "Embrió",
+     "Ésser viu a l'inici del seu desenvolupament."
+    ],
+    [
+     "Cèl·lula mare",
+     "Cèl·lula que es pot dividir i convertir-se en cèl·lules de tipus diferents."
+    ]
+   ],
+   "fonts": [
+    [
+     "Estudi original a PubMed, Nature (en anglès). DOI 10.1038/s41586-026-11377-8",
+     "https://pubmed.ncbi.nlm.nih.gov/43161490/"
+    ],
+    [
+     "Estudi sencer a PubMed Central (en anglès)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC13899392/"
+    ],
+    [
+     "Com s'arruguen els teixits vius, Agència SINC (en castellà)",
+     "https://www.agenciasinc.es/Noticias/cientificos-espanoles-descubren-como-se-arrugan-los-tejidos-vivos-y-aprenden-a-controlar-el-proceso"
+    ]
+   ]
+  },
+  {
+   "tema": "Ciència amb lupa",
+   "titol": "Referències que no existeixen: la IA es cola als estudis científics",
+   "entrada": "Uns investigadors han buscat cites falses en milions d'articles. Calculen que, només el 2025, n'hi ha més de 100.000 d'inventades.",
+   "dibuix": "cites",
+   "context": [
+    [
+     "Per què els científics citen",
+     [
+      "Quan fas un treball i poses d'on has tret una dada, permets que algú altre ho comprovi. En ciència això és sagrat. Cada estudi porta al final una llista de referències, les cites, que diuen en quins treballs anteriors es basa.",
+      "Així la ciència es construeix com una paret: cada maó s'aguanta sobre els de sota. Si un dels maons és fals, el que hi poses a sobre trontolla. I qui vulgui comprovar-ho perdrà hores buscant un treball que no existeix."
+     ]
+    ],
+    [
+     "Una màquina que mai es queda en blanc",
+     [
+      "Els xats d'intel·ligència artificial funcionen amb models de llenguatge. Han llegit quantitats enormes de text i han après quines paraules solen anar juntes. Per això escriuen tan bé. Però escriure bé i dir la veritat són coses diferents, com sap qualsevol que hagi fet un examen sense estudiar.",
+      "Quan no tenen una dada, no sempre ho diuen: de vegades escriuen una cosa que s'hi assembla. Si els demanes un llibre sobre balenes, et poden donar un títol creïble, un autor creïble i un any creïble d'un llibre que no s'ha escrit mai. D'aquest error se'n diu al·lucinació."
+     ]
+    ],
+    [
+     "Els filtres de la ciència",
+     [
+      "Abans de sortir en una revista, un estudi passa per la revisió d'experts: altres científics del mateix tema el llegeixen i hi busquen errors. També hi ha webs on els autors pengen versions que encara no han passat aquest control, per compartir-les més de pressa.",
+      "Els revisors es fixen sobretot en el mètode i els resultats. Comprovar una per una totes les referències és lent, i no sempre es fa. Fins ara ningú s'esperava que una referència pogués ser inventada de dalt a baix."
+     ]
+    ]
+   ],
+   "pausa": "Si volguessis saber quantes cites inventades hi ha en milions d'articles, com ho faries sense llegir-los tots?",
+   "noticia": [
+    [
+     "Buscar els maons falsos",
+     [
+      "Un equip en què hi ha investigadors de la Universitat Cornell, als Estats Units, volia saber fins a quin punt les al·lucinacions s'han colat als estudis científics. Van agafar milions d'articles de quatre grans arxius d'internet i, amb ordinadors, van buscar cada referència en bases de dades de publicacions.",
+      "Si una referència no apareixia enlloc, era sospitosa. Però compte: no trobar-la no vol dir que sigui inventada. Hi pot haver una errada en el títol o pot ser un treball antic que no és a les bases de dades."
+     ]
+    ],
+    [
+     "Comparar l'abans i el després",
+     [
+      "Per resoldre-ho, van fer servir una idea molt pràctica: mirar el passat. Abans que aquests xats fossin populars, també hi havia referències impossibles de trobar. Eren poques, i el percentatge gairebé no canviava d'un any a l'altre.",
+      "És com saber quants alumnes arriben tard un dia qualsevol: si un matí en són el doble, és que ha passat alguna cosa.",
+      "Aquell percentatge és l'error normal, el que fem les persones. Tot el que puja per sobre, quan els xats ja són populars, es pot atribuir a la intel·ligència artificial. Per tant, el resultat és un càlcul per al conjunt: no assenyala cada cita falsa una per una."
+     ]
+    ],
+    [
+     "Què han trobat",
+     [
+      "Les referències impossibles de trobar eren estables fins a finals del 2022. Després van començar a créixer, i la pujada més forta va arribar a mitjan 2024. Els autors calculen que, només el 2025, hi ha més de 100.000 cites inventades.",
+      "No són uns quants tramposos amb llistes senceres de mentides. Estan molt repartides: molts articles amb una o dues de falses. Això fa pensar en persones que han fet servir un xat i no ho han comprovat. N'hi ha més en equips petits, en autors amb menys publicacions i en camps com la informàtica i les ciències socials.",
+      "A més, els filtres només n'aturen una part. Moltes arriben a la versió publicada."
+     ]
+    ],
+    [
+     "Un error que no es reparteix per igual",
+     [
+      "Les cites també són reconeixement: com més et citen, més fàcil és que et donin una feina o diners per investigar. I els noms que surten a les cites inventades no són a l'atzar. Sovint atribueixen treballs a científics que ja eren famosos, i més a homes.",
+      "Té una explicació possible: la màquina repeteix el que més ha vist. Si en els textos d'abans uns noms surten molt, també sortiran quan s'inventi una referència. Així, una desigualtat del passat es pot fer més gran."
+     ]
+    ]
+   ],
+   "importa": "Si ho fan persones expertes, a tu també et pot passar. La solució és senzilla: abans de fer servir una referència, obre-la. Existeix? Diu el que et pensaves? I això val també per a aquest web. Els resums els escriu una intel·ligència artificial, que es pot equivocar. Per això al final hi ha les fonts: obre-les.",
+   "prova": [
+    0
+   ],
+   "compte": "És una estimació feta amb ordinador comparant amb els anys anteriors, no un recompte cas per cas. El total exacte pot canviar segons els arxius que es mirin. Tampoc no demostra que les conclusions d'aquells articles siguin falses.",
+   "preguntes": [
+    "Qui té més responsabilitat d'una cita inventada: qui escriu l'article, l'empresa que fa el xat o la revista que el publica?",
+    "Fas servir algun xat per als treballs de classe? Quina norma posaries perquè tothom el fes servir bé?"
+   ],
+   "glossari": [
+    [
+     "Model de llenguatge",
+     "Programa que ha après de molts textos a calcular quina paraula ve a continuació."
+    ],
+    [
+     "Al·lucinació",
+     "Resposta d'una intel·ligència artificial que sona bé però és falsa o inventada."
+    ],
+    [
+     "Revisió d'experts",
+     "Control que fan altres científics d'un estudi abans que es publiqui."
+    ]
+   ],
+   "fonts": [
+    [
+     "Estudi original a PubMed, Nature (en anglès). DOI 10.1038/s41586-026-11457-9",
+     "https://pubmed.ncbi.nlm.nih.gov/43234968/"
+    ],
+    [
+     "La IA distorsiona la literatura científica, Agència SINC (en castellà)",
+     "https://www.agenciasinc.es/Noticias/la-ia-distorsiona-la-literatura-cientifica-mas-de-128-000-citas-inventadas-en-un-ano"
+    ],
+    [
+     "Nota de la Universitat Cornell (en anglès)",
+     "https://news.cornell.edu/stories/2026/12/ai-sometimes-gives-credit-where-its-not-due-research-citations"
+    ],
+    [
+     "Per què s'equivoca ChatGPT, UOC",
+     "https://www.uoc.edu/ca/news/2024/001-errors-chat-gpt"
+    ]
+   ]
+  },
+  {
+   "tema": "El cos per dins",
+   "titol": "Per què el cor no es refà sol com la pell",
+   "entrada": "Les cèl·lules del cor estan tan ocupades bategant que gairebé no es divideixen. Un estudi ha mirat què passa quan se les deixa descansar.",
+   "dibuix": "bateg",
+   "context": [
+    [
+     "Un múscul que no fa vacances",
+     [
+      "Posa't dos dits al coll i busca't el pols. Cada cop és un batec, i el cor en fa més de 100.000 al dia. El bíceps pot descansar quan deixes la motxilla a terra. El cor no: batega des d'abans que nasquessis.",
+      "La feina la fan unes cèl·lules que es diuen cardiomiòcits. S'encongeixen totes alhora, es relaxen i hi tornen."
+     ]
+    ],
+    [
+     "Cossos que es renoven",
+     [
+      "Quan et peles el genoll, al cap d'uns dies hi tens pell nova. Les cèl·lules de les vores s'han dividit i han tapat el forat. El fetge també es refà força bé. A l'intestí i a la sang, les cèl·lules velles se substitueixen cada dia per d'altres de noves.",
+      "Una cèl·lula es divideix seguint un procés que es diu mitosi: copia el seu ADN, reparteix les còpies entre dos costats i es parteix pel mig. D'una en surten dues amb els mateixos gens."
+     ]
+    ],
+    [
+     "L'excepció del cor",
+     [
+      "Els cardiomiòcits d'una persona adulta gairebé no ho fan. Es calcula que cada any se'n renova un 1 %, més o menys. En canvi, abans de néixer i just després, sí que es divideixen. Per això, els ratolins i els porcs acabats de néixer poden reparar una ferida al cor, però al cap de pocs dies ja no. Què ha canviat?",
+      "És una pregunta important. En un infart moren moltes d'aquestes cèl·lules perquè deixa d'arribar-los sang, i el cor no les pot reemplaçar. Recorda que un dolor fort al pit que no passa és una urgència: cal trucar al 112."
+     ]
+    ]
+   ],
+   "pausa": "Imagina't que has de refer la carretera més transitada de la ciutat sense tallar el trànsit. Què té a veure això amb el cor?",
+   "noticia": [
+    [
+     "Una sospita i una prova",
+     [
+      "Feia temps que se sospitava que bategar i dividir-se són feines incompatibles. Totes dues necessiten energia i totes dues fan servir les fibres de dins de la cèl·lula. Però que dues coses vagin juntes no demostra que una causi l'altra.",
+      "Un equip en què hi ha investigadors d'Hamburg, a Alemanya, i del Centre Nacional d'Investigacions Cardiovasculars, a Madrid, ho ha posat a prova de la manera més directa: aturar les cèl·lules i mirar què fan."
+     ]
+    ],
+    [
+     "Cèl·lules en repòs",
+     [
+      "Van fer servir cardiomiòcits humans fabricats al laboratori a partir de cèl·lules mare. Amb substàncies que frenen la contracció, els van tenir aturats una setmana.",
+      "El resultat és clar. De les cèl·lules que bategaven, només un 5 % copiava el seu ADN, el primer pas per dividir-se. De les aturades, un 14,3 %. I quan les van deixar bategar una altra vegada, el percentatge va tornar a baixar fins al 3 %. És una bona pista que una cosa causa l'altra, perquè es pot encendre i apagar, com un interruptor. I no calia una setmana sencera: en una altra prova, un sol dia de repòs ja va tenir efecte.",
+      "També ho van veure en petits trossos de múscul fabricats al laboratori i en làmines molt fines de cors humans malalts, de pacients que havien rebut un trasplantament."
+     ]
+    ],
+    [
+     "Què passa a dins",
+     [
+      "En un cardiomiòcit, les fibres que fan força ocupen més de la meitat de l'espai. Quan la cèl·lula deixa de bategar, aquestes fibres es desmunten en part, i queda lloc per separar els cromosomes.",
+      "És com una habitació plena de mobles: abans de posar-hi una paret al mig, els has d'apartar. Mentre batega, la cèl·lula no els pot apartar, perquè els necessita per fer força.",
+      "Amb un dels mètodes per aturar-les també va canviar el combustible: les cèl·lules en repòs van passar a gastar més sucre, com fan moltes cèl·lules que creixen."
+     ]
+    ],
+    [
+     "I en un cor de veritat?",
+     [
+      "Aquí cal anar amb compte, perquè una cèl·lula en un plat no viu com en un cos. A uns ratolins els van donar durant dues setmanes un medicament que redueix la força del cor. Les cèl·lules que copiaven l'ADN van passar del 0,13 % al 0,42 %. És més del triple, però continuen sent poquíssimes.",
+      "I hi ha un detall decisiu: en els ratolins no van poder demostrar que les cèl·lules s'acabessin partint en dues. Havien començat el camí, però no sabem si el van acabar. La divisió completa només es va veure en cèl·lules al laboratori."
+     ]
+    ]
+   ],
+   "importa": "Evidentment, no es pot aturar el cor d'una persona durant una setmana. Però ara se sap una de les raons per les quals no es repara. Això pot orientar altres equips: potser es podria fer descansar només una zona, o imitar el repòs amb un medicament. De moment són idees, no tractaments.",
+   "prova": [
+    1,
+    2
+   ],
+   "compte": "La majoria de resultats són en cèl·lules i teixits de laboratori. En ratolins n'hi havia molt pocs i no s'ha demostrat que les cèl·lules es dividissin del tot. No s'ha provat en persones. Alguns autors tenen relació amb empreses del sector.",
+   "preguntes": [
+    "Els investigadors van aturar les cèl·lules i després les van deixar bategar. Per què aquest segon pas fa la prova més convincent?",
+    "Si un titular digués «Descobert com regenerar el cor», què hi canviaries perquè fos cert?"
+   ],
+   "glossari": [
+    [
+     "Cardiomiòcit",
+     "Cèl·lula del múscul del cor, que es contrau a cada batec."
+    ],
+    [
+     "Mitosi",
+     "Procés en què una cèl·lula reparteix el seu ADN copiat per formar-ne dues d'iguals."
+    ],
+    [
+     "Cèl·lula mare",
+     "Cèl·lula que es pot dividir i convertir-se en cèl·lules de tipus diferents."
+    ],
+    [
+     "Infart",
+     "Mort d'una part del múscul del cor perquè no li arriba sang. És una urgència: cal trucar al 112."
+    ]
+   ],
+   "fonts": [
+    [
+     "Estudi original a PubMed, Nature Cardiovascular Research (en anglès). DOI 10.1038/s44161-026-00912-5",
+     "https://pubmed.ncbi.nlm.nih.gov/43104098/"
+    ],
+    [
+     "Estudi sencer a PubMed Central (en anglès)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873684/"
+    ],
+    [
+     "Per què el cor no es pot reparar a si mateix, Agència SINC (en castellà)",
+     "https://www.agenciasinc.es/Noticias/por-que-el-corazon-no-puede-repararse-a-si-mismo-un-nuevo-estudio-lo-revela"
+    ]
+   ]
+  },
+  {
+   "tema": "Viure amb salut",
+   "titol": "Les càpsules de cúrcuma ajuden gaire quan fan mal els genolls?",
+   "entrada": "Es venen com un remei natural per a les articulacions. Una revisió de nou estudis troba una millora petita, i poca seguretat que sigui real.",
+   "dibuix": "curcuma",
+   "context": [
+    [
+     "De la cuina a la farmàcia",
+     [
+      "La cúrcuma és l'espècia groga que dona color al curri. Surt d'una arrel que s'assembla al gingebre, i fa molts segles que es fa servir per cuinar. Ara també es ven en càpsules, amb quantitats molt concentrades, i sovint amb promeses: que si treu la inflamació, que si cuida les articulacions.",
+      "Una cosa és el menjar i una altra un suplement. Que una planta sigui natural no diu si funciona ni si és segura. Això només se sap provant-ho bé. Hi ha plantes que han donat medicaments molt útils, i d'altres que no fan res o que són tòxiques."
+     ]
+    ],
+    [
+     "Genolls que es desgasten",
+     [
+      "A les puntes dels ossos hi ha cartílag, un teixit llis que fa de coixí. En l'artrosi, el cartílag es fa malbé i l'articulació fa mal i costa de moure. El genoll és la que en pateix més. Pujar escales o aixecar-se d'una cadira pot arribar a ser difícil.",
+      "El 2019 tenien artrosi uns 528 milions de persones al món, i la majoria passaven dels 55 anys. Potser els teus avis en són dues. L'exercici adaptat hi ajuda, però no hi ha res que la faci desaparèixer. Per això és normal que molta gent busqui altres remeis."
+     ]
+    ],
+    [
+     "El problema de trobar-se millor",
+     [
+      "Imagina't que una veïna pren un producte i al cap d'un mes li fa menys mal el genoll. Ha estat el producte? Potser sí. Però el dolor puja i baixa sol, i el fet d'esperar que una cosa funcioni ja pot fer que ens trobem millor. D'això se'n diu efecte placebo.",
+      "Per separar-ho, els assajos clínics reparteixen les persones en dos grups a l'atzar. L'un pren el producte i l'altre, un placebo: una càpsula igual, però sense res d'actiu. Només compta la diferència entre els dos grups."
+     ]
+    ]
+   ],
+   "pausa": "En un estudi, les persones que prenen un producte milloren 2 punts en una escala de dolor de 0 a 10. Què més necessites saber abans de dir que funciona?",
+   "noticia": [
+    [
+     "Un estudi fet d'estudis",
+     [
+      "Cochrane és una organització internacional que revisa les proves que hi ha sobre tractaments. En aquest cas, volia saber si els suplements de cúrcuma serveixen per a l'artrosi de genoll.",
+      "No van fer cap experiment nou. Van buscar tots els assajos sobre el tema, van comprovar si estaven ben fets i van ajuntar-ne els resultats. Això és una revisió sistemàtica. És més fiable que quedar-se amb un sol estudi, perquè no es pot triar només el que dona la raó."
+     ]
+    ],
+    [
+     "Nou estudis i uns quants dubtes",
+     [
+      "En van acceptar nou, amb 1.245 persones en total. Tenien entre 52 i 62 anys de mitjana, i van durar d'un a tres mesos. En quatre, la cúrcuma es comparava amb un placebo. En els altres, amb medicaments per al dolor.",
+      "Uns altres deu assajos van quedar apartats, perquè els revisors dubtaven que les dades fossin fiables i esperen que els autors ho aclareixin. És com fer la mitjana de classe amb notes que no saps si són de veritat. Deixar-los a fora és una decisió important: si hi entren dades dolentes, la conclusió també ho serà."
+     ]
+    ],
+    [
+     "Què han trobat",
+     [
+      "Amb el placebo, el dolor va baixar 1,57 punts sobre 10. Amb la cúrcuma, 2,29. La diferència és de 0,72 punts. Perquè una persona ho noti de veritat, els autors consideren que cal un mínim d'1,5 punts. Per tant, si hi ha un efecte, és petit. També van mirar si les persones es movien millor o se sentien millor en el dia a dia, i les diferències també eren petites.",
+      "Fixa't en una altra cosa: més de la meitat de la millora també la van tenir els del placebo. Si només haguessin mirat el grup de la cúrcuma, hauria semblat un èxit. Per això el grup de comparació és la peça més important de l'estudi."
+     ]
+    ],
+    [
+     "Què falta per saber",
+     [
+      "Els autors diuen que la certesa és baixa. Vol dir que estudis nous i més ben fets podrien canviar el resultat, cap amunt o cap avall. Sobre els efectes no desitjats encara ho tenen menys clar, perquè hi ha poques dades. «No ho sabem» no vol dir «no en té».",
+      "Tampoc no se sap què passa si es pren durant més de tres mesos. I la revisió no parla de cuinar amb cúrcuma: només de suplements. Si t'agrada el curri, això no canvia res."
+     ]
+    ]
+   ],
+   "importa": "A les xarxes i als anuncis trobaràs molts productes que prometen el mateix. Ara tens tres preguntes per fer: comparat amb què? Quanta diferència hi ha? En quantes persones? I si algú que coneixes en pren o en vol prendre, el millor és que ho parli amb un professional sanitari, perquè els suplements també poden tenir efectes.",
+   "prova": [
+    3
+   ],
+   "compte": "La revisió ajunta pocs estudis, curts i amb limitacions, i la certesa és baixa. No demostra que la cúrcuma no faci res: diu que l'efecte, si hi és, sembla petit. Només parla de l'artrosi de genoll.",
+   "preguntes": [
+    "Un anunci diu: «El 80 % dels nostres clients han notat millora». És una xifra inventada, però n'hi ha moltes així. Què hi falta?",
+    "Creus que als envasos dels suplements hi hauria de dir fins a quin punt s'ha demostrat que funcionen?"
+   ],
+   "glossari": [
+    [
+     "Artrosi",
+     "Malaltia en què el cartílag d'una articulació es fa malbé i apareix dolor."
+    ],
+    [
+     "Placebo",
+     "Tractament sense cap substància activa, que serveix per comparar."
+    ],
+    [
+     "Revisió sistemàtica",
+     "Estudi que reuneix i valora tots els estudis fets sobre una mateixa pregunta."
+    ],
+    [
+     "Assaig clínic",
+     "Estudi en què es prova un tractament en persones amb unes normes estrictes."
+    ]
+   ],
+   "fonts": [
+    [
+     "Estudi original a PubMed, Cochrane (en anglès). DOI 10.1002/14651858.CD014683.pub2",
+     "https://pubmed.ncbi.nlm.nih.gov/43051256/"
+    ],
+    [
+     "Noves proves qüestionen els beneficis de la cúrcuma, Agència SINC (en castellà)",
+     "https://www.agenciasinc.es/Noticias/nuevas-evidencias-cuestionan-los-beneficios-de-la-curcuma-para-la-artrosis-de-rodilla"
+    ],
+    [
+     "Artrosi, OMS (en anglès)",
+     "https://www.who.int/news-room/fact-sheets/detail/osteoarthritis"
+    ],
+    [
+     "Efecte placebo i el dolor, Enciclopèdia Catalana",
+     "https://www.enciclopedia.cat/divulcat/efecte-placebo-i-el-dolor"
+    ]
+   ]
+  }
+ ]
+}

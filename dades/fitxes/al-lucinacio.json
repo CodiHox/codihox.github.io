@@ -1,0 +1,47 @@
+{
+ "paraula": "Al·lucinació",
+ "d": [
+  [
+   "pal",
+   "caix 52 82 IA 1;bub 132 76 .6 v;int 204 84 1.1",
+   "Una IA pot respondre amb molta seguretat una cosa que no és certa."
+  ],
+  [
+   "pal",
+   "caix 44 52 el 0;caix 108 52 gat 0;caix 44 108 seu 0;caix 108 108 al 0;lin 142 80 164 80;caix 204 80 sofà 1",
+   "Tria les paraules que solen anar juntes. No comprova si són veritat."
+  ],
+  [
+   "groc",
+   "doc 62 82 1;lupa 84 92 .9;lin 118 82 142 82;ok 190 82 1.1",
+   "La solució és obrir la font i comprovar-ho."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "En intel·ligència artificial, és una resposta que sona bé però que és falsa o inventada: una data equivocada, una frase que ningú ha dit o un llibre que no existeix. El nom es va agafar de la medicina, on vol dir percebre coses que no hi són. Però una màquina no percep ni somia."
+   ]
+  ],
+  [
+   "Per què passa",
+   [
+    "Un model de llenguatge ha après quines paraules solen anar juntes. Quan no té una dada, no s'atura: escriu una cosa que s'hi assembla. Per això els errors són difícils de veure, perquè tenen el mateix aspecte que les respostes bones."
+   ]
+  ],
+  [
+   "Què pots fer",
+   [
+    "Demana-li d'on ho ha tret i obre la font. Si l'enllaç no existeix o diu una altra cosa, no te'n refiïs. Fes-ho sobretot amb noms, dates, xifres i temes de salut. També amb aquest web, que l'escriu una IA."
+   ]
+  ]
+ ],
+ "v": [
+  "Al·lucinació (intel·ligència artificial)",
+  "https://ca.wikipedia.org/wiki/Al%C2%B7lucinaci%C3%B3_%28intel%C2%B7lig%C3%A8ncia_artificial%29"
+ ],
+ "r": [
+  "Model de llenguatge"
+ ]
+}

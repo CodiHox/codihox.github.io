@@ -1,0 +1,49 @@
+{
+ "paraula": "Mitosi",
+ "d": [
+  [
+   "pal",
+   "celd 120 82 1.4",
+   "Els cromosomes, ja copiats, s'arrengleren al mig de la cèl·lula."
+  ],
+  [
+   "pal",
+   "cels 120 82 1.5",
+   "Les dues còpies de cada cromosoma se separen, una cap a cada costat."
+  ],
+  [
+   "pal",
+   "celb 120 82 1.5",
+   "Al final hi ha dues cèl·lules amb el mateix ADN."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És la manera com una cèl·lula reparteix el seu ADN per convertir-se en dues. Les cèl·lules filles tenen els mateixos gens que la cèl·lula mare. Gràcies a la mitosi creixes, et canvia la pell i se't tanquen les ferides."
+   ]
+  ],
+  [
+   "Pas a pas",
+   [
+    "Abans de començar, la cèl·lula copia tot el seu ADN. Després l'empaqueta en forma de cromosomes, els posa en fila al centre i n'envia una còpia a cada costat. Es formen dos nuclis i, finalment, la cèl·lula es parteix pel mig."
+   ]
+  ],
+  [
+   "Quan falla el control",
+   [
+    "Les cèl·lules no es divideixen quan volen: uns gens fan d'accelerador i uns altres, de fre. Si aquests gens s'espatllen, una cèl·lula es pot dividir sense parar i formar un tumor. Al revés també passa: n'hi ha que gairebé no es divideixen mai, com moltes neurones."
+   ]
+  ]
+ ],
+ "v": [
+  "Mitosi",
+  "https://ca.wikipedia.org/wiki/Mitosi"
+ ],
+ "r": [
+  "Citoesquelet",
+  "Cardiomiòcit",
+  "Genoma"
+ ]
+}

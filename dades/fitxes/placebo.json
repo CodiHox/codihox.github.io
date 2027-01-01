@@ -1,0 +1,49 @@
+{
+ "paraula": "Placebo",
+ "d": [
+  [
+   "pal",
+   "pin 66 78 1.1;pinb 174 78 1.1;txtd 66 130 13 medicament;txtd 174 130 13 placebo",
+   "Un placebo sembla un medicament, però no porta cap substància activa."
+  ],
+  [
+   "pal",
+   "per 46 60 .7 v;pin 46 122 .7;per 120 60 .7 v;pin 120 122 .7;int 196 84 1.2",
+   "En un assaig, ningú sap quina pastilla pren fins al final."
+  ],
+  [
+   "groc",
+   "pinb 54 82 1;lin 92 82 118 82;cap 172 82 1",
+   "Esperar que una cosa funcioni ja pot fer que ens trobem una mica millor."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És un tractament fals que sembla de veritat: una pastilla sense medicament, per exemple. Serveix per comparar. Si un medicament nou no funciona millor que el placebo, no podem dir que serveixi."
+   ]
+  ],
+  [
+   "L'efecte placebo",
+   [
+    "El més curiós és que algunes persones milloren després de prendre'l, sobretot si parlem de dolor o de cansament. Hi compten les expectatives, l'atenció que reben i que molts malestars milloren sols amb els dies.",
+    "No vol dir que s'ho inventin: el cervell pot canviar com sentim el dolor. Però un placebo no elimina una infecció ni un tumor."
+   ]
+  ],
+  [
+   "Per què cal en els estudis",
+   [
+    "Si cent persones prenen un producte i seixanta milloren, sembla un èxit. Però i si amb el placebo n'haguessin millorat cinquanta-cinc? Són números inventats, només per entendre-ho: sense un grup de comparació, no sabríem quina part és gràcies al producte."
+   ]
+  ]
+ ],
+ "v": [
+  "Placebo",
+  "https://ca.wikipedia.org/wiki/Placebo"
+ ],
+ "r": [
+  "Assaig clínic",
+  "Experiment a cegues"
+ ]
+}

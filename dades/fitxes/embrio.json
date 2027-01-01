@@ -1,0 +1,49 @@
+{
+ "paraula": "Embrió",
+ "d": [
+  [
+   "pal",
+   "cm 28 80 .65;lin 56 80 74 80;celb 114 80 .5;lin 154 80 172 80;emb 206 80 .6",
+   "Tot comença amb una sola cèl·lula, que es divideix una vegada i una altra."
+  ],
+  [
+   "pal",
+   "emb 50 82 .9;lin 92 60 128 42;lin 96 82 128 82;lin 92 104 128 122;neu 170 36 .6;mus 176 82 .6;glo 170 128 .7",
+   "Les cèl·lules es van especialitzant: neurones, múscul, sang..."
+  ],
+  [
+   "pal",
+   "cel 54 84 .55;lin 108 84 130 84;plec 186 84 .48",
+   "Els teixits es dobleguen i s'arruguen, i així van agafant forma els òrgans."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És un ésser viu a l'inici del seu desenvolupament, quan encara s'està construint. Ve d'una sola cèl·lula, el zigot, que es forma quan s'uneixen un espermatozoide i un òvul. En les persones, es parla d'embrió fins a la vuitena setmana, més o menys. Després ja es diu fetus."
+   ]
+  ],
+  [
+   "Com es construeix un cos",
+   [
+    "Primer, la cèl·lula es divideix moltes vegades. Després, les cèl·lules s'especialitzen: unes seran pell, d'altres, os o cervell. I, alhora, els teixits es mouen i es dobleguen. Un full pla de cèl·lules es pot tancar i formar un tub, com el que donarà lloc al cervell i la medul·la."
+   ]
+  ],
+  [
+   "No només els animals",
+   [
+    "Les plantes també en tenen. Si obres una mongeta en remull, a dins hi veuràs una planta diminuta: és l'embrió, a punt de créixer."
+   ]
+  ]
+ ],
+ "v": [
+  "Embrió",
+  "https://ca.wikipedia.org/wiki/Embri%C3%B3"
+ ],
+ "r": [
+  "Cèl·lula mare",
+  "Diferenciació cel·lular",
+  "Mitosi"
+ ]
+}

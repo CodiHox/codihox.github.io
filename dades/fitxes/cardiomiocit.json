@@ -1,0 +1,49 @@
+{
+ "paraula": "Cardiomiòcit",
+ "d": [
+  [
+   "pal",
+   "corc 54 82 .9;lin 110 82 130 82;mus 190 82 .9",
+   "El cor és un múscul. Els cardiomiòcits són les seves cèl·lules."
+  ],
+  [
+   "pal",
+   "mus 72 84 1.1;lin 122 84 146 84;mus 194 84 .8",
+   "Es contrauen totes alhora i es relaxen. Això és un batec."
+  ],
+  [
+   "pal",
+   "corz 62 82 1;lin 120 82 142 82;creu 184 82 1.2",
+   "Gairebé no es divideixen: si se'n perden moltes, no es reemplacen prou."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És una cèl·lula del múscul del cor. El nom ve del grec: «cardio» és cor, «mio» és múscul i «cit» és cèl·lula. Cada cop que notes un batec al pit, milers de milions de cardiomiòcits s'han encongit alhora."
+   ]
+  ],
+  [
+   "Com batega",
+   [
+    "Per dins és ple de fibres que llisquen les unes sobre les altres i l'escurcen. Un senyal elèctric passa de cèl·lula a cèl·lula i fa que totes es coordinin. Aquest senyal és el que es veu en un electrocardiograma.",
+    "Com que no para mai, necessita molta energia i porta molts mitocondris, les centrals energètiques de la cèl·lula."
+   ]
+  ],
+  [
+   "Una cèl·lula que gairebé no es renova",
+   [
+    "La pell i la sang fabriquen cèl·lules noves cada dia. Els cardiomiòcits, en canvi, es divideixen molt poc quan som adults. Per això cuidar el cor, amb activitat física i sense tabac, és tan important."
+   ]
+  ]
+ ],
+ "v": [
+  "Miocardi",
+  "https://ca.wikipedia.org/wiki/Miocardi"
+ ],
+ "r": [
+  "Infart",
+  "Mitosi"
+ ]
+}

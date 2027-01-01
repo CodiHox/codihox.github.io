@@ -1,0 +1,49 @@
+{
+ "paraula": "Brot",
+ "d": [
+  [
+   "pal",
+   "per 32 84 .75 v;per 66 84 .75 v;per 100 84 .75 r;per 134 84 .75 r;per 168 84 .75 r;per 202 84 .75 v;txtd 120 26 16 més casos dels esperats",
+   "Un brot són més casos d'una malaltia dels que tocarien en un lloc i un moment."
+  ],
+  [
+   "pal",
+   "barres 120 74 1.15;txtd 120 148 14 dies",
+   "Una gràfica dels casos de cada dia ajuda a veure si el brot creix o s'apaga."
+  ],
+  [
+   "pal",
+   "per 44 84 1 r;lin 76 84 104 84;per 130 84 1 r;lin 162 84 190 84;creu 212 84 1.1",
+   "Si es talla el camí del microbi, el brot s'acaba."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És quan, en un lloc i durant un temps, hi ha més casos d'una malaltia dels que s'esperaven. Pot ser en una escola, en un vaixell o en un poble. Una intoxicació en un menjador també és un brot, encara que no s'encomani d'una persona a una altra."
+   ]
+  ],
+  [
+   "Com s'investiga",
+   [
+    "Els epidemiòlegs fan de detectius. Busquen qui està malalt, quan va començar i què tenen en comú els casos. Així poden trobar l'origen i trencar la cadena.",
+    "Avui també poden llegir els gens del microbi: si són gairebé iguals en dos malalts, és probable que els contagis estiguin relacionats."
+   ]
+  ],
+  [
+   "Brot, epidèmia i pandèmia",
+   [
+    "La diferència és sobretot la mida. Un brot afecta un grup o un lloc concret. Si s'escampa per tota una regió o un país, parlem d'epidèmia. I si arriba a molts països de continents diferents, és una pandèmia, com la de covid-19. Molts brots s'aturen abans de créixer."
+   ]
+  ]
+ ],
+ "v": [
+  "Brot epidèmic",
+  "https://ca.wikipedia.org/wiki/Brot_epid%C3%A8mic"
+ ],
+ "r": [
+  "Zoonosi",
+  "Quarantena"
+ ]
+}

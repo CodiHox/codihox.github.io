@@ -1,0 +1,48 @@
+{
+ "paraula": "Revisió sistemàtica",
+ "d": [
+  [
+   "pal",
+   "doc 34 54 .6;doc 78 54 .6;doc 34 114 .6;doc 78 114 .6;lin 112 84 140 84;llis 192 84 1.1",
+   "Ajunta tots els estudis que s'han fet sobre una mateixa pregunta."
+  ],
+  [
+   "pal",
+   "doc 60 84 1;lupa 82 96 .9;ok 158 84 .9;creu 208 84 .9",
+   "Cada estudi es revisa. Els que no compleixen les condicions no hi entren."
+  ],
+  [
+   "groc",
+   "bal 120 82 1.4",
+   "Al final es pesa tot el que se sap, no només el que ens agrada."
+  ]
+ ],
+ "e": [
+  [
+   "Què és",
+   [
+    "És un estudi fet d'estudis. En lloc de fer un experiment nou, els investigadors busquen tots els que s'han fet sobre una pregunta, els revisen i en treuen una conclusió conjunta. És sistemàtica perquè segueix unes normes escrites abans de començar."
+   ]
+  ],
+  [
+   "Per què no n'hi ha prou amb un estudi",
+   [
+    "Un sol estudi pot sortir bé per casualitat, sobretot si és petit. I, si busques, gairebé sempre en trobaràs un que digui el que vols. Mirar-los tots evita fer trampes, també les que ens fem sense voler."
+   ]
+  ],
+  [
+   "Com es llegeix",
+   [
+    "No només diu si una cosa funciona, sinó també fins a quin punt n'estem segurs. Si els estudis són pocs, petits o mal fets, la revisió ho avisa: «la certesa és baixa». Una de les organitzacions més conegudes que en fa es diu Cochrane. Els metges les consulten per decidir tractaments."
+   ]
+  ]
+ ],
+ "v": [
+  "Revisió sistemàtica",
+  "https://ca.wikipedia.org/wiki/Revisi%C3%B3_sistem%C3%A0tica"
+ ],
+ "r": [
+  "Assaig clínic",
+  "Guia clínica"
+ ]
+}
