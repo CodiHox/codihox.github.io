@@ -113,10 +113,10 @@ Ho va demanar en David i val per a totes les edicions, també les antigues. El w
 
 ## Textos justificats
 
-En David vol que aquests textos estiguin **sempre justificats, també al mòbil**: el títol i el resum de les targetes de notícies (portada i «Notícies»), tot el text de dins de les notícies obertes (entradeta, context, pregunta, notícia, preguntes i paraules clau), tots els textos d'«El projecte» i les regles del joc. La regla és al principi d'`index.html`, `prova-web.mjs` avisa si es perd, i les edicions noves la segueixen soles. Si afegeixes un text en un d'aquests llocs, comprova que també hi entri.
+En David vol que aquests textos estiguin **sempre justificats, també al mòbil**: el títol i el resum de les targetes de notícies (portada i «Notícies»), tot el text de dins de les notícies obertes (entradeta, context, pregunta, notícia, preguntes i paraules clau), el mite i el dilema, el glossari i les seves fitxes (menys els peus dels dibuixos: la columna és massa estreta i hi queden forats), tots els textos d'«El projecte» i les regles del joc. La regla és al principi d'`index.html`, `prova-web.mjs` avisa si es perd, i les edicions noves la segueixen soles. Si afegeixes un text en un d'aquests llocs, comprova que també hi entri.
 
 - `sil()`, a `web.js`, marca on es pot partir cada paraula perquè no quedin forats entre paraules. Ho fa en obrir el web: no posis guions a les dades. Els títols no es parteixen.
-- Sinapsi, el debat i el glossari van justificats a l'ordinador i sense justificar al mòbil dret. No ho canviïs si no ho demana.
+- Només Sinapsi va justificada a l'ordinador i sense justificar al mòbil dret, perquè en David ho va triar així. No ho canviïs si no ho demana.
 
 ## Portada simètrica
 
@@ -138,6 +138,8 @@ Mateix ordre que les notícies. Hi va cada xifra de la notícia, també les escr
 ## Jocs
 
 `#jocs` té tres capses, com Sinapsi, una per joc: `#joc` (Paraules de la setmana), `#connexions` i `#ordena`. A sobre hi ha la frase dels gens Hox amb el dibuix de la mosca (el mateix que surt a la portada, a la capsa «Jocs») i, a cada capsa, una línia que explica el joc. Dins de cada joc hi ha un menú per anar als altres dos. Ho va demanar en David: no ho treguis. Tots canvien sols cada dilluns.
+
+**En acabar, sempre dos botons de costat:** «Copia el resultat» i «Reinicia el joc», que buida la partida que es veu i la torna a començar. A «Paraules» reinicia només la paraula que es veu, no les altres cinc. Ho va demanar en David per a tots els jocs, també els que es facin més endavant: van dins de `class="fib"` a `index.html`, amb `reinicia()` a `web.js`, i `prova-web.mjs` avisa si falten. Si fas un joc nou, afegeix-l'hi també a la prova.
 
 ### Connexions i Ordena el procés
 

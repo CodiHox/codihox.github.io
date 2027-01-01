@@ -31,7 +31,7 @@ await Promise.all([['mobil',{viewport:{width:390,height:844},isMobile:true,hasTo
   await p.goto('about:blank');await p.goto(U+on);
   await p.waitForFunction(()=>!document.querySelector('main').hasAttribute('aria-busy'),null,{timeout:15000}).catch(()=>P.push(`${nom} ${on}: no acaba de carregar`));
   const vol=/^jocs-anteriors/.test(h)?'p-anteriors':/^(joc|connexions|ordena)-/.test(h)?'p-'+h.split('-')[0]:h.startsWith('n-')?'p-noticia':h.startsWith('debat-')?'p-debat':h.startsWith('paraula-')?'p-paraula':/^(noticies|debats|glossari)-/.test(h)?'p-'+h.split('-')[0]:'p-'+h;
-  const s=await p.evaluate(()=>({v:[...document.querySelectorAll('main>[id^=p-]')].filter(x=>!x.hidden).map(x=>x.id).join(),ample:document.documentElement.scrollWidth-innerWidth,brut:/undefined|\[object|NaN/.test(document.querySelector('main').innerText),tort:[...document.querySelectorAll('.c h3,.c p,#p-sobre p,#p-sobre li,#p-sobre .blo span,.reg p,.reg li,#p-noticia .cp p:not(.lec),#p-noticia .pau,#p-noticia .g p,#p-noticia .g dd,#p-noticia .g .q li')].filter(x=>{const c=getComputedStyle(x);return c.textAlign!=='justify'||c.display==='inline'}).length,mite:[...document.querySelectorAll('#duo a:first-child,.mi')].filter(x=>/Cert o fals/.test(x.textContent)&&!x.querySelector('.ico')).length,dil:[...document.querySelectorAll('#duo a,.di')].filter(x=>/El dilema/.test(x.textContent)&&!(x.querySelector('.ico')&&getComputedStyle(x).backgroundColor==='rgb(255, 225, 77)')).length,buits:[...document.querySelectorAll('.dib svg')].filter(x=>x.children.length<2).length}));
+  const s=await p.evaluate(()=>({v:[...document.querySelectorAll('main>[id^=p-]')].filter(x=>!x.hidden).map(x=>x.id).join(),ample:document.documentElement.scrollWidth-innerWidth,brut:/undefined|\[object|NaN/.test(document.querySelector('main').innerText),tort:[...document.querySelectorAll('.c h3,.c p,#p-sobre p,#p-sobre li,#p-sobre .blo span,.reg p,.reg li,#p-noticia .cp p:not(.lec),#p-noticia .pau,#p-noticia .g p,#p-noticia .g dd,#p-noticia .g .q li,#p-debat .in>p,#deb p,#deb li,#gli,#gl dd,#p-paraula .cp p,#p-paraula .tx p')].filter(x=>{const c=getComputedStyle(x);return c.textAlign!=='justify'||c.display==='inline'}).length,mite:[...document.querySelectorAll('#duo a:first-child,.mi')].filter(x=>/Cert o fals/.test(x.textContent)&&!x.querySelector('.ico')).length,dil:[...document.querySelectorAll('#duo a,.di')].filter(x=>/El dilema/.test(x.textContent)&&!(x.querySelector('.ico')&&getComputedStyle(x).backgroundColor==='rgb(255, 225, 77)')).length,buits:[...document.querySelectorAll('.dib svg')].filter(x=>x.children.length<2).length}));
   // Les pàgines de notícies, les de debats i les lletres del glossari surten soles quan n'hi ha prou: se segueixen els seus enllaços
   // De «Jocs anteriors», també els jocs de les tres setmanes més noves
   if(h==='jocs-anteriors')for(const x of await p.$$eval('#ato li:nth-child(-n+3) a',a=>a.map(x=>x.hash.slice(1))))if(!rutes.includes(x))rutes.push(x);
@@ -40,7 +40,7 @@ await Promise.all([['mobil',{viewport:{width:390,height:844},isMobile:true,hasTo
   if(s.v!==vol)P.push(`${nom} ${on}: s'obre ${s.v||'res'} en lloc de ${vol}`);
   if(s.ample>1)P.push(`${nom} ${on}: la pàgina surt ${s.ample} píxels per la dreta`);
   if(s.brut)P.push(`${nom} ${on}: hi ha text que no toca (undefined)`);
-  if(s.tort)P.push(`${nom} ${on}: hi ha ${s.tort} textos sense justificar (targetes, notícies, «El projecte» o regles del joc)`);
+  if(s.tort)P.push(`${nom} ${on}: hi ha ${s.tort} textos sense justificar (targetes, notícies, debat, glossari, «El projecte» o regles del joc)`);
   if(s.mite)P.push(`${nom} ${on}: falta la icona de «Cert o fals?»`);
   if(s.dil)P.push(`${nom} ${on}: el dilema no surt en groc o no porta la icona`);
   // La portada ha de ser simètrica i, a part de la gran, amb totes les notícies iguals, amb qualsevol nombre de notícies i amplada de pantalla
@@ -54,10 +54,16 @@ await Promise.all([['mobil',{viewport:{width:390,height:844},isMobile:true,hasTo
    await p.setViewportSize(o.viewport)}
   if(s.buits)P.push(`${nom} ${on}: hi ha dibuixos buits`);
   if(fotos&&(!ed||h==='inici'||h.includes(ed)||h.startsWith('paraula-')))await p.screenshot({path:join(fotos,`${nom}-${h}.jpg`),type:'jpeg',quality:70,fullPage:true})}
+ // En acabar un joc hi ha d'haver «Reinicia el joc» al costat de «Copia el resultat», i l'ha de tornar a començar
+ const torna=async(fi,id,peca,quants)=>{if(!await p.isVisible(fi)){P.push(`${nom} ${on}: el joc no s'acaba bé`);return}const x=await p.$$eval(`${fi} .fib button`,b=>b.map(y=>[y.textContent,Math.round(y.getBoundingClientRect().top)]));
+  if(x.length!==2||x[1][0]!=='Reinicia el joc'||x[0][1]!==x[1][1]){P.push(`${nom} ${on}: falta «Reinicia el joc» al costat de «Copia el resultat»`);return}
+  await p.click('#'+id);if(await p.isVisible(fi)||await p.locator(peca).count()!==quants)P.push(`${nom} ${on}: «Reinicia el joc» no torna a començar el joc`)};
  // El joc: s'escriu una paraula i la cerca troba text de dins d'una notícia
  on='#joc';await p.goto(U+on);await p.waitForSelector('#tec button');
  for(let i=0;i<8;i++)await p.click('#tec [data-k=A]');await p.click('#tec [data-k=Enter]');
  if(await p.locator('#tau .fila').first().locator('.r0,.r1,.r2').count()<5)P.push(`${nom}: el joc no respon`);
+ for(let k=0;k<5;k++){for(let i=0;i<8;i++)await p.click('#tec [data-k=A]');await p.click('#tec [data-k=Enter]')}
+ await torna('#fin','jrei','#tau .r0,#tau .r1,#tau .r2',0);
  // Connexions i «Ordena el procés»: es resolen sencers amb les dades
  const JX=llegeix('dades/jocs.json');on='#connexions';await p.goto('about:blank');await p.goto(U+on);await p.waitForSelector('#cta button');
  {const w=await p.$$eval('#cta button',b=>b.map(x=>x.dataset.w)),j=JX.connexions.find(j=>j.grups.every(g=>g[1].every(x=>w.includes(x))));
@@ -65,6 +71,7 @@ await Promise.all([['mobil',{viewport:{width:390,height:844},isMobile:true,hasTo
   else{const surt=await p.$$eval('#cta button',b=>b.filter(x=>x.clientWidth<55||x.scrollWidth>x.clientWidth+1||x.firstChild.scrollWidth>x.clientWidth+1||x.scrollHeight>x.clientHeight+1).map(x=>x.dataset.w));if(surt.length)P.push(`${nom} ${on}: no hi caben ${surt.join(', ')}`);
    for(const g of j.grups){for(const x of g[1])await p.click(`#cta [data-w="${x}"]`);await p.click('#cpro')}
    if(!await p.isVisible('#cfi')||await p.locator('#cgr li').count()!==4)P.push(`${nom} ${on}: el joc no s'acaba bé`)}}
+ await torna('#cfi','crei','#cta button',16);
  on='#ordena';await p.goto('about:blank');await p.goto(U+on);await p.waitForSelector('#oll button');
  {const t=await p.textContent('#osub'),q=JX.ordena.find(x=>x.titol===t);
   if(!q)P.push(`${nom} ${on}: no surt cap procés`);
@@ -74,6 +81,7 @@ await Promise.all([['mobil',{viewport:{width:390,height:844},isMobile:true,hasTo
     else{await p.locator('#oll').scrollIntoViewIfNeeded();const A=await p.locator(`#oll [data-i="${k}"]`).boundingBox(),B=await p.locator(`#oll [data-i="${i}"]`).boundingBox(),x=A.x+A.width-20;await p.mouse.move(x,A.y+A.height/2);await p.mouse.down();await p.mouse.move(x,A.y,{steps:3});await p.mouse.move(x,B.y+A.height/2,{steps:6});await p.mouse.up()}
     if(await p.textContent(`#oll [data-i="${i}"] span`)!==q.passos[i])P.push(`${nom} ${on}: un pas no va on s'ha deixat`)}
    await p.click('#opro');if(!await p.isVisible('#ofi')||await p.locator('#oll .be').count()!==6)P.push(`${nom} ${on}: el joc no s'acaba bé`)}}
+ await torna('#ofi','orei','#oll [aria-pressed]',6);
  await c.close()}));
 await b.close();srv.close();
 if(P.length){console.log(`EL WEB TÉ ${P.length} PROBLEMES:\n- `+[...new Set(P)].join('\n- '));process.exitCode=1}
