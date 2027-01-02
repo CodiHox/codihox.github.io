@@ -83,7 +83,7 @@ await Promise.all([['mobil',{viewport:{width:390,height:844},isMobile:true,hasTo
    await p.click('#opro');if(!await p.isVisible('#ofi')||await p.locator('#oll .be').count()!==6)P.push(`${nom} ${on}: el joc no s'acaba bé`)}}
  await torna('#ofi','orei','#oll [aria-pressed]',6);
  // «ARN missatger»: primer es trien els equips i després surten la taula i el guia. Cada guia, en una altra pantalla, ha de veure el mateix tauler amb el número de la partida. Es juga sencera cada versió, de dos, tres i quatre equips.
- on='#arn';await p.goto('about:blank');await p.goto(U+on);await p.waitForSelector('#aver button');if(await p.isVisible('#aque'))P.push(`${nom} ${on}: la taula i el guia surten abans de triar els equips`);
+ on='#arn';await p.goto('about:blank');await p.goto(U+on);await p.waitForSelector('#aver button');await p.click('.vgl a');await p.waitForSelector('#p-paraula:not([hidden])',{timeout:5000}).catch(()=>0);if(!/ARN missatger/.test(await p.textContent('#p-paraula h1')))P.push(`${nom} ${on}: l'enllaç al glossari no porta a la fitxa «ARN missatger»`);await p.goto(U+on);await p.waitForSelector('#aver button');if(await p.isVisible('#aque'))P.push(`${nom} ${on}: la taula i el guia surten abans de triar els equips`);
  {const g=await c.newPage(),veu=(q,s)=>q.$$eval(s+' button',b=>b.map(x=>x.querySelector('span').textContent)),torn=()=>p.textContent('#ator'),EQ=['lila','groc','verd','blau'];await g.goto(U+'#guia');
   const toca=async i=>{await p.click(`#ata [data-i="${i}"]`);await p.waitForTimeout(380);await p.click(`#ata [data-i="${i}"]`)};
   for(const n of [2,3,4]){on=`#taula, ${n} equips`;await p.goto(U+'#arn');await p.click(`#aver [data-n="${n}"]`);if(!await p.isVisible('#aque a[href="#guia"]'))P.push(`${nom} ${on}: no surt l'opció del guia`);await p.click('#aque a[href="#taula"]');await p.waitForFunction(x=>!document.querySelector('#p-taula').hidden&&document.querySelector('#anum').textContent.startsWith('Partida '+x),n);
@@ -96,12 +96,19 @@ await Promise.all([['mobil',{viewport:{width:390,height:844},isMobile:true,hasTo
    const t0=await torn();if(!t0.includes(EQ[un]))P.push(`${nom} ${on}: no comença l'equip que té una paraula més`);
    // Una paraula de ningú fa passar el torn, i «Desfés» el torna
    await toca(M.indexOf(4));if(!(await torn()).includes(EQ[(un+1)%n]))P.push(`${nom} ${on}: el torn no passa a l'equip següent`);await p.click('#ades');if(await torn()!==t0)P.push(`${nom} ${on}: «Desfés» no torna enrere`);
-   for(let i=0;i<25;i++)if(M[i]===un)await toca(i);
+   // A cada torn se'n poden encertar dues com a màxim: llavors passa sol, i aquí els altres equips passen
+   let k=0;for(let i=0;i<25;i++)if(M[i]===un){await toca(i);if(++k%2===0&&k<q[un]){if(!(await torn()).includes(EQ[(un+1)%n]))P.push(`${nom} ${on}: el torn no passa després de dues paraules`);for(let j=1;j<n;j++)await p.click('#apas')}else if(k<q[un]&&!(await torn()).includes(EQ[un]))P.push(`${nom} ${on}: no pot destapar la segona paraula`)}
    if(!(await torn()).includes(`Guanya l'equip ${EQ[un]}`))P.push(`${nom} ${on}: no guanya qui ha descobert totes les paraules`);
    await torna('#afi','arei','#ata [aria-pressed]',25);
    // El virus deixa fora qui el destapa. Amb dos equips s'acaba. Amb més, continuen els altres, i el torn se salta el que és fora.
    await toca(M.indexOf(5));if(await torn()!==`${n===2?'Guanya':'Juga'} l'equip ${EQ[(un+1)%n]}${n===2?'!':''}`)P.push(`${nom} ${on}: el virus no deixa fora l'equip que el destapa`);
    if(n>2){for(let i=1;i<n;i++)await p.click('#apas');if(!(await torn()).includes(EQ[(un+1)%n]))P.push(`${nom} ${on}: juga un equip que ja és fora`)}}
+  // El compte enrere comença aturat, baixa quan s'engega i, quan s'acaba, passa el torn
+  on='#taula, compte enrere';await g.goto('about:blank');await g.clock.install();await g.goto(U+'#taula');await g.waitForSelector('#ata button');await g.click('#anou');if(/Segur/.test(await g.textContent('#anou')))await g.click('#anou');
+  const rel=()=>g.textContent('#atem'),a=await g.textContent('#ator');await g.clock.runFor(5000);if(await rel()!=='1:30')P.push(`${nom} ${on}: no comença aturat a 1:30`);
+  await g.click('#aten');await g.clock.runFor(30000);if(!/^(1:0[01]|0:59)$/.test(await rel()))P.push(`${nom} ${on}: no baixa bé (${await rel()})`);
+  await g.clock.runFor(62000);if(await g.textContent('#ator')===a||!/^1:[23]/.test(await rel()))P.push(`${nom} ${on}: en acabar-se el temps, el torn no passa`);
+  await g.click('#atre');if(await g.isVisible('#atem'))P.push(`${nom} ${on}: no es pot treure`);await g.click('#atre');
   await g.close()}
  await c.close()}));
 await b.close();srv.close();

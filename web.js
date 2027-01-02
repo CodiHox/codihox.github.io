@@ -194,17 +194,26 @@ const CODI=/^[234]\d{3}$/,recupera=q=>{const s=llegeixA(q);if(!s||!CODI.test(s.c
 const casella=(x,i,cl,ex='',m='')=>`<button type="button" data-i="${i}" class="${cl}"${ex} style="--l:${Math.max(6,...x[0].split(' ').map(y=>y.length))};--f:${x[0].includes(' ')?1.5:1}">${m}<span>${e(x[0])}</span></button>`;
 const DEQUI=[...EQ.map(x=>`de l'equip ${x}`),'de ningú','el virus'];
 let AX=null,AG=null,NA=0,segur=0;
-// g és la llista de jugades: el número de la casella destapada, o -1 si es passa el torn. Qui destapa el virus queda fora. Si només queda un equip, guanya.
-const estatA=()=>{let t=AX.primer,v=null;const q=[...AX.q],fora=new Set,ob=new Set,passa=()=>{do t=(t+1)%AX.n;while(fora.has(t))};
- for(const x of AX.g){if(x<0){passa();continue}const c=AX.mapa[x];ob.add(x);if(c===VIRUS){fora.add(t);passa();if(AX.n-fora.size===1)v=t}else{if(c<MUT&&!--q[c]&&!fora.has(c))v=c;if(v==null&&c!==t)passa()}if(v!=null)break}return {t,v,ob,q,fora}};
+// g és la llista de jugades: el número de la casella destapada, o -1 si es passa el torn. A cada torn se'n poden encertar MAXT com a màxim: després passa sol. k són les encertades del torn i tn, el número de torn. Qui destapa el virus queda fora. Si només queda un equip, guanya.
+const MAXT=2,estatA=()=>{let t=AX.primer,v=null,k=0,tn=0;const q=[...AX.q],fora=new Set,ob=new Set,passa=()=>{k=0;tn++;do t=(t+1)%AX.n;while(fora.has(t))};
+ for(const x of AX.g){if(x<0){passa();continue}const c=AX.mapa[x];ob.add(x);if(c===VIRUS){fora.add(t);passa();if(AX.n-fora.size===1)v=t}else{if(c<MUT&&!--q[c]&&!fora.has(c))v=c;if(v==null&&(c!==t||++k===MAXT))passa()}if(v!=null)break}return {t,v,ob,q,fora,k,tn}};
 const clauA=n=>'aula-'+n,desaJ=()=>{desaA(clauA(AX.n),AX);try{localStorage.setItem('aula-n',AX.n)}catch{}};
-const novaA=n=>{let c;do c=n+String(Math.floor(Math.random()*1000)).padStart(3,'0');while(c===AX?.c);AX={...taulerA(c),g:[],sel:-1};desaJ();$('aavis').textContent='';pintaA()};
+const novaA=n=>{let c;do c=n+String(Math.floor(Math.random()*1000)).padStart(3,'0');while(c===AX?.c);AX={...taulerA(c),g:[],sel:-1};desaJ();$('aavis').textContent='';pausaT();pintaA()};
+// Compte enrere de cada torn. Comença aturat, perquè els guies tinguin temps d'obrir el mapa. Es torna a omplir a cada torn i, si s'acaba, el torn passa sol. No corre si la pàgina no es veu.
+const TEMPS=90;let TQ=TEMPS,TC='',corre=false,ult=0,ambT=true;try{ambT=localStorage.getItem('aula-temps')!=='no'}catch{}
+const pintaT=()=>{const fi=estatA().v!=null,s=Math.ceil(TQ);$('atem').hidden=$('aten').hidden=fi||!ambT;$('atre').hidden=fi;$('atem').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;$('atem').className=corre&&s<=10?'poc':'';$('aten').textContent=corre?'Atura el temps':'Engega el temps';$('atre').textContent=ambT?'Juga sense temps':'Juga amb temps'};
+const pausaT=()=>{corre=false;TC=''};
+const passaA=t=>{AX.g.push(-1);AX.sel=-1;desaJ();$('aavis').textContent=t;pintaA()};
+setInterval(()=>{const ara=Date.now(),d=Math.min(ara-ult,1000)/1000;ult=ara;if(!corre||!ambT||document.hidden||$('p-taula').hidden)return;TQ-=d;if(TQ<=0)passaA(`S'ha acabat el temps de l'equip ${EQ[estatA().t]}.`);else pintaT()},200);
+$('aten').addEventListener('click',()=>{corre=!corre;pintaT()});
+$('atre').addEventListener('click',()=>{ambT=!ambT;corre=false;TQ=TEMPS;try{localStorage.setItem('aula-temps',ambT?'si':'no')}catch{}pintaT()});
 // Cada versió guarda la seva partida: es pot canviar d'una a l'altra sense perdre-la
-const versioA=n=>{const s=recupera(clauA(n));if(!s)return novaA(n);AX={...s,sel:-1};desaJ();$('aavis').textContent='';pintaA()};
+const versioA=n=>{const s=recupera(clauA(n));if(!s)return novaA(n);AX={...s,sel:-1};desaJ();$('aavis').textContent='';pausaT();pintaA()};
 const pintaA=()=>{const s=estatA(),fi=s.v!=null;segur=0;$('anou').textContent='Partida nova';$('anum').textContent='Partida '+AX.c;
  $('amar').style.setProperty('--n',AX.n);$('amar').innerHTML=AX.q.map((_,c)=>`<p class="a${c}${s.fora.has(c)?' fora':!fi&&s.t===c?' juga':''}">${SIG[c]}<span>Equip ${EQ[c]}${s.fora.has(c)?', fora':''}</span><b aria-label="en queden ${s.q[c]}">${s.q[c]}</b></p>`).join('');
  $('ator').textContent=fi?`Guanya l'equip ${EQ[s.v]}!`:`Juga l'equip ${EQ[s.t]}`;$('ator').className='a'+(fi?s.v:s.t);
  $('ata').innerHTML=AX.w.map((x,i)=>{const c=AX.mapa[i],o=s.ob.has(i);return casella(x,i,o||fi?`a${c}${o&&fi?' oberta':''}`:'',o||fi?` aria-label="${e(x[0])}, ${DEQUI[c]}"`:` aria-pressed="${AX.sel===i}"`,o||fi?SIG[c]:'')}).join('');
+ if(TC!==AX.c+'/'+s.tn){TC=AX.c+'/'+s.tn;TQ=TEMPS}if(fi)corre=false;pintaT();
  $('apas').hidden=fi;$('ades').disabled=!AX.g.length;$('afi').hidden=!fi;
  if(fi){$('aft').textContent=`Guanya l'equip ${EQ[s.v]}!`;$('afp').textContent=(s.q[s.v]?'És l\'únic que no ha destapat el virus. ':'S\'han descobert totes les seves paraules. ')+'Toqueu qualsevol paraula per veure\'n la definició.'}};
 // Primer es trien els equips i després surt què s'obre en aquest aparell
@@ -214,13 +223,13 @@ $('ata').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)r
  if(s.v!=null||s.ob.has(i)){$('aavis').textContent=`${w}: ${d}`;return}
  // Cal tocar-la dos cops, i no de seguida, perquè cap paraula es destapi sense voler
  if(AX.sel!==i){AX.sel=i;tocada=Date.now();pintaA();$('aavis').textContent=`Segur que és «${w}»? Toqueu-la un altre cop per descobrir-la.`}
- else{if(Date.now()-tocada<350)return;AX.g.push(i);AX.sel=-1;desaJ();pintaA();const c=AX.mapa[i],f=estatA();$('aavis').textContent=c===VIRUS?`«${w}» era el virus! L'equip ${EQ[s.t]} queda fora.`:`«${w}» és ${DEQUI[c]}${c!==s.t&&f.v==null?', i el torn passa':''}. ${d}`;if(f.v!=null){$('aft').focus({preventScroll:true});$('afi').scrollIntoView({block:'nearest'});return}}
+ else{if(Date.now()-tocada<350)return;AX.g.push(i);AX.sel=-1;desaJ();pintaA();const c=AX.mapa[i],f=estatA();$('aavis').textContent=c===VIRUS?`«${w}» era el virus! L'equip ${EQ[s.t]} queda fora.`:`«${w}» és ${DEQUI[c]}${f.v!=null?'':c!==s.t?', i el torn passa':f.tn!==s.tn?'. Ja en són dues, i el torn passa':'. En podeu destapar una altra'}. ${d}`;if(f.v!=null){$('aft').focus({preventScroll:true});$('afi').scrollIntoView({block:'nearest'});return}}
  $('ata').querySelector(`[data-i="${i}"]`).focus({preventScroll:true})});
-$('apas').addEventListener('click',()=>{AX.g.push(-1);AX.sel=-1;desaJ();$('aavis').textContent='';pintaA()});
+$('apas').addEventListener('click',()=>passaA(''));
 $('ades').addEventListener('click',()=>{AX.g.pop();AX.sel=-1;desaJ();$('aavis').textContent='S\'ha desfet l\'última jugada';pintaA()});
 $('anou').addEventListener('click',()=>{if(AX.g.length&&estatA().v==null&&!segur){segur=1;$('anou').textContent='Segur? Es perdrà aquesta';return}novaA(AX.n)});
 $('acop').addEventListener('click',()=>copia(`Codi Hox, ARN missatger, ${AX.n} equips, partida ${AX.c}\nGuanya l'equip ${EQ[estatA().v]}\n`+AX.g.filter(x=>x>=0).map(x=>['🟪','🟨','🟩','🟦','⬜','🦠'][AX.mapa[x]]).join(''),'aavis'));
-reinicia('arei',()=>{AX.g=[];AX.sel=-1;desaJ();$('aavis').textContent='';pintaA()});
+reinicia('arei',()=>{pausaT();AX.g=[];AX.sel=-1;desaJ();$('aavis').textContent='';pintaA()});
 $('aadr').textContent=DINS?'Guies: «Jocs», «ARN missatger», «Guia»':'Guies: '+location.host+'/#guia';
 if(document.fullscreenEnabled){$('apan').hidden=false;$('apan').addEventListener('click',()=>(document.fullscreenElement?document.exitFullscreen():$('sala').requestFullscreen()).catch(()=>{$('apan').hidden=true}));document.addEventListener('fullscreenchange',()=>{$('apan').textContent=document.fullscreenElement?'Surt de la pantalla completa':'Pantalla completa'})}
 const pintaG=()=>{$('gmap').hidden=!AG;$('gfor').hidden=!!AG;if(!AG)return;$('gtit').textContent=`Partida ${AG.c}, per a ${['dos','tres','quatre'][AG.n-2]} equips. Comença l'equip ${EQ[AG.primer]}.`;
