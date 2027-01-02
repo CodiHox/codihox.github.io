@@ -157,6 +157,15 @@ A `dades/jocs.json`. A cada edició **s'afegeixen un Connexions i un «Ordena el
 - La vista prèvia porta un selector, que els alumnes no veuen, per repassar tots els jocs i veure'n la solució.
 - No canviïs mai un joc de la setmana en curs ni el calendari a mà.
 
+### Jocs a l'aula
+
+Ho va demanar en David: jocs per equips, amb el projector i les tauletes de l'escola. Van en un apartat propi a sota de `#jocs`, i no canvien cada setmana.
+
+- **Cap pantalla es connecta amb una altra** i no es demana cap nom ni cap dada. Si un joc nou ho necessités, cal un servei extern: pregunta-ho abans a en David.
+- «Paraules amagades»: `#amagades` és el projector i `#guia`, la tauleta dels guies. El número de la partida, de quatre xifres, fa sortir el mateix tauler a totes dues (`taulerA()`, a `web.js`). Si canvies com es reparteixen les paraules, ha de donar el mateix a les dues pantalles.
+- **No cal fer res a cada edició.** Les 25 paraules surten soles: vuit de les paraules clau de les notícies i la resta de `joc.json`, amb la definició que ja tenen. No hi surten les sis paraules de la setmana ni «virus», que és la casella que fa perdre.
+- El projector no pot ensenyar mai el mapa abans d'acabar. `prova-web.mjs` ho comprova i juga una partida sencera amb les dues pantalles.
+
 ### Paraules de la setmana
 
 A `dades/joc.json`. Afegeix al final de `paraules`: `["paraula","definició","AAAA-MM-DD"]`, amb la data de l'edició. De 5 a 8 lletres, sense ç, l·l, espais ni guions. La definició no pot contenir la paraula. Màxim 3 per edició: surten la setmana següent, quan els alumnes ja han llegit la notícia. No canviïs mai l'ordre ni les setmanes a mà.
