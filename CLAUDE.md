@@ -172,12 +172,13 @@ Ho va demanar en David: jocs per equips, amb el projector i les tauletes de l'es
 
 ### Ull clínic
 
-El segon joc de «Jocs a l'aula». Ho va demanar en David: una pregunta que es respon amb un número, i **guanya punts qui s'hi acosta més**. A `#ull` hi ha l'explicació i la tria d'equips, nivell i temps, i a `#xifres`, la partida. Només cal el projector: els equips escriuen la xifra en un paper i l'ensenyen alhora.
+El segon joc de «Jocs a l'aula». Ho va demanar en David: una pregunta que es respon amb un número, i **guanya punts qui s'hi acosta més**. A `#ull` hi ha l'explicació i la tria d'equips, nivell i temps, i a `#xifres`, la partida. A `#pissarra`, la tauleta de cada equip fa de pissarra: trien el color, escriuen la xifra, surt ben gran i l'ensenyen tots alhora. Algú la copia a l'ordinador. També es pot fer amb un paper.
 
 - Vuit preguntes per partida. 3 punts a qui s'hi acosta més, 1 al segon si són tres equips o més, i 2 de propina a qui la clava (10 % o menys; als anys, dos anys o menys). Si empaten, tots cobren igual. Ho fa `puntua()`, a `web.js`.
 - A partir de 10.000 (`GRAN`), compta **quantes vegades** se n'allunyen i no la resta. Amb la resta, a «quantes cèl·lules té el cos» guanyaria qui digués 1 abans que qui digués el triple.
 - Les preguntes són a `dades/xifres.json`, repartides pels cinc blocs: `{"id","q":"Quants...?","x":valor,"r":[mínim,màxim],"u":"unitat","n":4 o 5,"est":1,"diu":"explicació","f":["font","https://..."]}`. `r`, `n` i `est` són opcionals: `r`, si la font dona un interval; `n`, si és de 4t (4) o de batxillerat (5); `est`, si és una estimació, i llavors el joc ho diu. `u` és `any`, `%` o `de cada 100` quan toca.
 - **Cada xifra ha de sortir de la font enllaçada.** Res de pesos, calories ni dietes. Les dades que canvien cada any porten l'any a la pregunta.
+- La pissarra **no envia res**: només recorda el color de l'equip en aquell aparell. En David ho va triar així el 2 de gener de 2027, en lloc d'un servei extern que passés les xifres soles. No l'hi connectis si no ho demana. Les unitats (mil, milions, bilions) han de ser les mateixes que al projector (`MULT`), perquè es copiïn igual.
 - Les regles només s'escriuen a `#ull`: la finestra «Instruccions» les copia. No es repeteix cap pregunta en aquell aparell fins que han sortit totes. `prova-web.mjs` en juga partides senceres i calcula els punts a part.
 - La vista prèvia porta a sota de `#ull` la llista de totes les preguntes, que els alumnes no veuen.
 

@@ -15,7 +15,7 @@ const T={'.html':'text/html','.js':'text/javascript','.json':'application/json'}
 const srv=createServer((q,r)=>{try{const p=normalize(decodeURIComponent(q.url.split('?')[0]));const b=readFileSync(join(ARREL,p==='/'?'index.html':p));r.writeHead(200,{'content-type':T[extname(p)||'.html']||'application/octet-stream'});r.end(b)}catch{r.writeHead(404);r.end()}});
 await new Promise(r=>srv.listen(0,'127.0.0.1',r));
 const U=PUB?llegeix('configuracio.json').adreca:`http://127.0.0.1:${srv.address().port}/`,I=llegeix('dades/index.json'),P=[];
-const rutes=['inici','noticies','debat','debats','sinapsi','canals','podcasts','llibres','articles','jocs','jocs-anteriors','joc','connexions','ordena','arn','taula','guia','ull','xifres','glossari','sobre'];
+const rutes=['inici','noticies','debat','debats','sinapsi','canals','podcasts','llibres','articles','jocs','jocs-anteriors','joc','connexions','ordena','arn','taula','guia','ull','xifres','pissarra','glossari','sobre'];
 I.edicions.forEach((d,i)=>{if(ed&&d.id!==ed&&i%10)return;rutes.push('debat-'+d.id,...d.noticies.map((_,j)=>`n-${d.id}-${j+1}`))});
 const seves=ed&&new Set(I.edicions.find(d=>d.id===ed)?.noticies.flatMap(n=>n.glossari.map(g=>g[0])));
 I.fitxes.forEach((w,i)=>{if(!ed||seves.has(w)||!(i%10))rutes.push('paraula-'+slug(w))});
@@ -139,6 +139,13 @@ await Promise.all([['mobil',{viewport:{width:390,height:844},isMobile:true,hasTo
   on='#xifres, compte enrere';const g=await c.newPage();await g.clock.install();await g.goto(U+'#xifres');await g.waitForSelector('#xeq input');const rel=()=>g.textContent('#xtem');await g.clock.runFor(4000);if(await rel()!=='1:00')P.push(`${nom} ${on}: no comença aturat a 1:00`);
   await g.click('#xtpt [data-t="15"]');if(await rel()!=='1:15')P.push(`${nom} ${on}: no es pot allargar`);await g.click('#xtpt [data-t="-15"]');
   await g.click('#xten');await g.clock.runFor(20000);await g.click('#xinb');await g.clock.runFor(9000);if(!/3 punts/.test(await g.textContent('#xins')))P.push(`${nom} ${on}: falten les instruccions`);await g.click('#xins .ab');if(!/^0:(39|4[01])$/.test(await rel()))P.push(`${nom} ${on}: no baixa bé (${await rel()})`);await g.clock.runFor(42000);if(await rel()!=='0:00'||!/acabat el temps/.test(await g.textContent('#xavis')))P.push(`${nom} ${on}: no avisa quan s'acaba`);await g.close()}
+ // La pissarra de cada equip: el que s'hi veu en gran, copiat al projector, ha de ser la mateixa xifra, i ha de cabre a la pantalla
+ on='#pissarra';await p.goto('about:blank');await p.goto(U+on);await p.waitForSelector('#peq button');await p.click('#peq [data-j="2"]');if(!/Equip verd/.test(await p.textContent('#pcap')))P.push(`${nom} ${on}: no surt l'equip triat`);
+ await p.fill('#pnum','hola');await p.click('#pfor .pri');if(await p.isVisible('#pmos'))P.push(`${nom} ${on}: accepta una xifra que no és un número`);
+ for(const [t,m,vol] of [['1953',1,'1953'],['30',1e12,'30bilions'],['1',1e6,'1milió'],['1',1e9,'1.000milions'],['2,5',1e3,'2,5mil'],['37000000',1,'37.000.000= 37 milions'],['999999999999999',1,'999.999.999.999.999= 1.000 bilions']]){
+  await p.fill('#pnum',t);await p.click(`#pmu [data-m="${m}"]`);await p.click('#pfor .pri');const x=await p.evaluate(()=>{const d=document.querySelector('#pmos'),r=document.createRange();r.selectNodeContents(document.querySelector('#pval'));const q=r.getBoundingClientRect();return [document.querySelector('#pval').textContent,q.left>=0&&q.right<=innerWidth&&d.scrollHeight<=d.clientHeight+1&&d.scrollWidth<=d.clientWidth+1]});
+  if(x[0]!==vol)P.push(`${nom} ${on}: amb «${t}» surt «${x[0]}» i hauria de sortir «${vol}»`);if(!x[1])P.push(`${nom} ${on}: «${vol}» no cap a la pantalla`);await p.click('#pcor')}
+ await p.click('#pfor .pri');await p.click('#pnet');if(await p.inputValue('#pnum')||await p.isVisible('#pmos'))P.push(`${nom} ${on}: «Pregunta següent» no buida la pissarra`);await p.reload();await p.waitForSelector('#pfor:not([hidden])',{timeout:5000}).catch(()=>P.push(`${nom} ${on}: no recorda l'equip`));
  await c.close()}));
 await b.close();srv.close();
 if(P.length){console.log(`EL WEB TÉ ${P.length} PROBLEMES:\n- `+[...new Set(P)].join('\n- '));process.exitCode=1}
