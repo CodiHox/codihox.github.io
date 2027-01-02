@@ -201,14 +201,23 @@ const MAXT=2,estatA=()=>{let t=AX.primer,v=null,k=0,tn=0;const q=[...AX.q],fora=
  for(const x of AX.g){if(x<0){passa();continue}const c=AX.mapa[x];ob.add(x);if(c===VIRUS){fora.add(t);passa();if(AX.n-fora.size===1)v=t}else{if(c<MUT&&!--q[c]&&!fora.has(c))v=c;if(v==null&&(c!==t||++k===MAXT))passa()}if(v!=null)break}return {t,v,ob,q,fora,k,tn}};
 const clauA=(v,n)=>`aula-${v}${n}`,desaV=(v,n)=>{try{localStorage.setItem('aula-v',`${v}${n}`)}catch{}},desaJ=()=>{desaA(clauA(AX.cv,AX.n),AX);desaV(AX.cv,AX.n)};
 const novaA=(v,n)=>{let c;do c=`${v}${n}`+String(Math.floor(Math.random()*1000)).padStart(3,'0');while(c===AX?.c);AX={...taulerA(c),g:[],sel:-1};desaJ();$('aavis').textContent='';pausaT();pintaA()};
-// Compte enrere de cada torn. Comença aturat, perquè els guies tinguin temps d'obrir el mapa. Es torna a omplir a cada torn i, si s'acaba, el torn passa sol. No corre si la pàgina no es veu.
-const TEMPS=90;let TQ=TEMPS,TC='',corre=false,ult=0,ambT=true;try{ambT=localStorage.getItem('aula-temps')!=='no'}catch{}
-const pintaT=()=>{const fi=estatA().v!=null,s=Math.ceil(TQ);$('atem').hidden=$('aten').hidden=fi||!ambT;$('atre').hidden=fi;$('atem').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;$('atem').className=corre&&s<=10?'poc':'';$('aten').textContent=corre?'Atura el temps':'Engega el temps';$('atre').textContent=ambT?'Juga sense temps':'Juga amb temps'};
+// Compte enrere de cada torn. Comença aturat, perquè els guies tinguin temps d'obrir el mapa. Es torna a omplir a cada torn i, si s'acaba, el torn passa sol. No corre si la pàgina no es veu ni mentre es llegeixen les instruccions.
+// TEMPS són els segons de cada torn. El tria cada grup, a #arn o durant la partida, de TMIN a TMAX i de PAS en PAS. Queda desat en aquell aparell.
+const TMIN=30,TMAX=300,PAS=15,min=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;let TEMPS=90;try{const s=+localStorage.getItem('aula-durada');if(s>=TMIN&&s<=TMAX&&s%PAS===0)TEMPS=s}catch{}
+let TQ=TEMPS,TC='',corre=false,ult=0,ambT=true;try{ambT=localStorage.getItem('aula-temps')!=='no'}catch{}
+const pintaT=()=>{for(const q of document.querySelectorAll('.tpt')){q.querySelector('output').textContent=min(TEMPS);for(const b of q.querySelectorAll('button'))b.disabled=+b.dataset.t<0?TEMPS<=TMIN:TEMPS>=TMAX}if(!AX)return;
+ const fi=estatA().v!=null,s=Math.ceil(TQ);$('atem').hidden=$('aten').hidden=$('atpt').hidden=fi||!ambT;$('atre').hidden=fi;$('atem').textContent=min(s);$('atem').className=corre&&s<=10?'poc':'';$('aten').textContent=corre?'Atura el temps':'Engega el temps';$('atre').textContent=ambT?'Juga sense temps':'Juga amb temps'};
 const pausaT=()=>{corre=false;TC=''};
 const passaA=t=>{AX.g.push(-1);AX.sel=-1;desaJ();$('aavis').textContent=t;pintaA()};
-setInterval(()=>{const ara=Date.now(),d=Math.min(ara-ult,1000)/1000;ult=ara;if(!corre||!ambT||document.hidden||$('p-taula').hidden)return;TQ-=d;if(TQ<=0)passaA(`S'ha acabat el temps de l'equip ${EQ[estatA().t]}.`);else pintaT()},200);
+setInterval(()=>{const ara=Date.now(),d=Math.min(ara-ult,1000)/1000;ult=ara;if(!corre||!ambT||document.hidden||$('p-taula').hidden||$('ains').open)return;TQ-=d;if(TQ<=0)passaA(`S'ha acabat el temps de l'equip ${EQ[estatA().t]}.`);else pintaT()},200);
 $('aten').addEventListener('click',()=>{corre=!corre;pintaT()});
 $('atre').addEventListener('click',()=>{ambT=!ambT;corre=false;TQ=TEMPS;try{localStorage.setItem('aula-temps',ambT?'si':'no')}catch{}pintaT()});
+// Canviar el temps també canvia el del torn que s'està jugant, però mai no l'acaba de cop: com a mínim hi queden 10 segons, o els que ja hi havia si en quedaven menys
+for(const q of document.querySelectorAll('.tpt'))q.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;const a=TEMPS;TEMPS=Math.min(TMAX,Math.max(TMIN,a+ +b.dataset.t));TQ=Math.min(TEMPS,Math.max(Math.min(TQ,10),TQ+TEMPS-a));ambT=true;try{localStorage.setItem('aula-durada',TEMPS);localStorage.setItem('aula-temps','si')}catch{}pintaT()});
+pintaT();
+// Instruccions, en una finestra a sobre del tauler. Es tanca amb el botó, amb Esc, tocant a fora o canviant de pàgina.
+$('ainb').addEventListener('click',()=>{$('ains').showModal();$('ains').scrollTop=0});
+$('ains').addEventListener('click',v=>{if(v.target===$('ains')||v.target.closest('.ab'))$('ains').close()});addEventListener('hashchange',()=>$('ains').close());
 // Cada versió guarda la seva partida: es pot canviar d'una a l'altra sense perdre-la
 const versioA=(v,n)=>{const s=recupera(clauA(v,n));if(!s)return novaA(v,n);AX={...s,sel:-1};desaJ();$('aavis').textContent='';pausaT();pintaA()};
 const pintaA=()=>{const s=estatA(),fi=s.v!=null;segur=0;$('anou').textContent='Partida nova';$('anum').textContent='Partida '+AX.c;$('acur').textContent=CURS[AX.cv]+'. ';
