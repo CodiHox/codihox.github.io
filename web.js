@@ -271,8 +271,9 @@ if(DINS){const q=document.createElement('p');q.className='prv';q.innerHTML='<b>N
  $('exq').innerHTML=X.filter(([w])=>/^(Cor|Vena|Grip|Aigua|Pulmó)$/.test(w)).sort((a,b)=>a[1]-b[1]).map(([w,c])=>cel(w,c,`a${c}`,`<small>${c<MUT?EQ[c]:c===MUT?'de ningú':'virus'}</small>`)).join('')}
 const obreAula=v=>{if(v==='taula'){const d=/^([345])([234])$/.exec(llegeixA('aula-v'))||[0,3,2],[a,n]=NA&&CV?[CV,NA]:[+d[1],+d[2]];if(!AX||AX.cv!==a||AX.n!==n)versioA(a,n);if(comenca&&estatA().v!=null)novaA(a,n);comenca=false}else{AG??=recupera('guia-set');pintaG()}};
 // Jocs a l'aula, «Ull clínic»: a #ull hi ha l'explicació i la tria, i a #xifres, la partida, al projector. Les preguntes són a dades/xifres.json. Les que porten n:4 són de 4t d'ESO i les que porten n:5, de batxillerat.
-// Una partida són PREG preguntes. De les de 4t i batxillerat, almenys la meitat són pròpies del nivell. No se'n repeteix cap fins que han sortit totes les que hi podien sortir.
-const PREG=8,GRAN=1e4,MULT=[[1,'unitats'],[1e3,'mil'],[1e6,'milions'],[1e9,'mil milions'],[1e12,'bilions']];
+// Una partida són PREG preguntes: les tria cada grup, a #ull o durant la partida, de PMIN a PMAX, i queden desades en aquell aparell. Les d'una partida ja començada són UX.q. De les de 4t i batxillerat, almenys la meitat són pròpies del nivell. No se'n repeteix cap fins que han sortit totes les que hi podien sortir.
+let PREG=8;const PMIN=3,PMAX=20,GRAN=1e4,MULT=[[1,'unitats'],[1e3,'mil'],[1e6,'milions'],[1e9,'mil milions'],[1e12,'bilions']];
+try{const s=+localStorage.getItem('ull-preguntes');if(Number.isInteger(s)&&s>=PMIN&&s<=PMAX)PREG=s}catch{}
 let XIF=null,UX=null,XN=0,XV=0,seguX=0;
 const punts=t=>t.replace(/\B(?=(\d{3})+$)/g,'.'),dec=(n,d)=>{const [a,b]=String(+n.toFixed(d)).split('.');return punts(a)+(b?','+b:'')};
 // Els anys s'escriuen sense punt i les xifres molt grans, amb paraules
@@ -291,9 +292,13 @@ const clauX=(v,n)=>`ull-${v}${n}`,desaU=()=>{try{localStorage.setItem(clauX(UX.c
 const jaVistes=()=>{const s=llegeixA('ull-vistes');return Array.isArray(s)?s:[]},apuntaX=id=>{try{localStorage.setItem('ull-vistes',JSON.stringify([...jaVistes().filter(x=>x!==id),id]))}catch{}};
 // Primer les que no han sortit mai i després les que fa més temps que van sortir
 const triaX=(cv,fora=[])=>{const V=jaVistes(),P=barreja([...UX.P.values()].filter(p=>niv({2:p.n})<=cv&&!fora.includes(p.id)),Math.random);return P.sort((a,b)=>V.indexOf(a.id)-V.indexOf(b.id))};
-const novaX=(v,n)=>{const P=new Map(Object.values(XIF).flat().map(p=>[p.id,p]));UX={P,cv:v,n,q:[],g:[],k:0,e:[]};const T=triaX(v),s=v>3?T.filter(p=>p.n===v).slice(0,PREG/2):[];UX.q=barreja([...s,...T.filter(p=>!s.includes(p)).slice(0,PREG-s.length)],Math.random).map(p=>p.id);comX()};
+// Afegeix preguntes a les que ja hi ha fins a arribar a PREG
+const ompleX=()=>{const v=UX.cv,q=UX.q,T=triaX(v,q),seva=p=>p.n===v,s=v>3?T.filter(seva).slice(0,Math.max(0,Math.min(PREG-q.length,Math.ceil(PREG/2)-q.filter(i=>seva(UX.P.get(i))).length))):[];return [...q,...barreja([...s,...T.filter(p=>!s.includes(p)).slice(0,PREG-q.length-s.length)],Math.random).map(p=>p.id)]};
+// Posa la partida a mitges al nombre de preguntes triat. No treu mai les que ja s'han jugat ni la que es juga, i una partida acabada no es toca
+const fiX=()=>UX.g.length===UX.q.length,ajustaX=()=>{if(fiX()||UX.q.length===PREG)return;UX.q=UX.q.length>PREG?UX.q.slice(0,Math.max(PREG,UX.k+1,UX.g.length)):ompleX();desaU()};
+const novaX=(v,n)=>{const P=new Map(Object.values(XIF).flat().map(p=>[p.id,p]));UX={P,cv:v,n,q:[],g:[],k:0,e:[]};UX.q=ompleX();comX()};
 const comX=()=>{UX.e=Array.from({length:UX.n},()=>['',1]);desaU();$('xavis').textContent='';aturaX();pintaX()};
-const recuperaX=(v,n)=>{const s=llegeixA(clauX(v,n)),P=new Map(Object.values(XIF).flat().map(p=>[p.id,p]));if(!s||!Array.isArray(s.q)||s.q.length!==PREG||!s.q.every(x=>P.has(x))||!Array.isArray(s.g)||!s.g.every(g=>Array.isArray(g)&&g.length===n&&g.every(x=>x===null||typeof x==='number'))||!(s.k>=0&&s.k<PREG)||s.g.length<s.k||s.g.length>s.k+1)return novaX(v,n);UX={P,cv:v,n,q:s.q,g:s.g,k:s.k};comX()};
+const recuperaX=(v,n)=>{const s=llegeixA(clauX(v,n)),P=new Map(Object.values(XIF).flat().map(p=>[p.id,p]));if(!s||!Array.isArray(s.q)||s.q.length<PMIN||s.q.length>PMAX||new Set(s.q).size!==s.q.length||!s.q.every(x=>P.has(x))||!Array.isArray(s.g)||!s.g.every(g=>Array.isArray(g)&&g.length===n&&g.every(x=>x===null||typeof x==='number'))||!(s.k>=0&&s.k<s.q.length)||s.g.length<s.k||s.g.length>s.k+1)return novaX(v,n);UX={P,cv:v,n,q:s.q,g:s.g,k:s.k};comX()};
 // Compte enrere: comença aturat i, un cop engegat, torna a córrer sol a cada pregunta nova
 // MINUT són els segons de cada pregunta. Els tria cada grup, a #ull o durant la partida, de 15 en 15, i queden desats en aquell aparell
 let MINUT=30;try{const s=+localStorage.getItem('ull-durada');if(s>=15&&s<=300&&s%15===0)MINUT=s}catch{}
@@ -310,12 +315,16 @@ $('xinb').addEventListener('click',()=>{$('xint').replaceChildren(document.query
 $('xins').addEventListener('click',v=>{if(v.target===$('xins')||v.target.closest('.ab'))$('xins').close()});addEventListener('hashchange',()=>$('xins').close());
 $('xten').addEventListener('click',()=>{corX=!corX;pintaR()});
 const posaX=x=>{if(x===temX)return;temX=x;aturaX();try{localStorage.setItem('ull-temps',temX?'si':'no')}catch{}pintaR()};for(const q of document.querySelectorAll('.xte'))q.addEventListener('click',v=>{const b=v.target.closest('button');if(b)posaX(b.dataset.t==='si')});
+// Nombre de preguntes. Durant la partida no pot baixar de la que s'està jugant
+const pintaN=()=>{const jo=!$('p-xifres').hidden||location.hash==='#xifres',m=jo&&UX&&!fiX()?Math.max(PMIN,UX.k+1):PMIN;for(const q of document.querySelectorAll('.xnp')){q.querySelector('output').textContent=PREG;for(const b of q.querySelectorAll('button'))b.disabled=+b.dataset.p<0?PREG<=m:PREG>=PMAX}};
+for(const q of document.querySelectorAll('.xnp'))q.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;PREG=Math.min(PMAX,Math.max(PMIN,PREG+ +b.dataset.p));try{localStorage.setItem('ull-preguntes',PREG)}catch{}if(UX&&!$('p-xifres').hidden){ajustaX();pintaX()}pintaN()});
+$('xtb').addEventListener('click',pintaN);addEventListener('hashchange',pintaN);pintaN();
 // «Comença la partida» continua la que hi havia a mitges. Si ja s'havia acabat, en fa una de nova
 let comencX=false;$('xque').addEventListener('click',v=>{if(v.target.closest('a'))comencX=true});
 const valorX=j=>{const [t,m]=UX.e[j],n=llegeixN(t);return n==null?null:n*(petita(preg(UX.k))?1:m)};
 const llegida=j=>{const n=valorX(j),p=preg(UX.k);return !UX.e[j][0].trim()?'':n==null?'Escriu només el número':p.u==='any'||n<1000?'':'= '+(n<1e15&&Number.isInteger(n)?punts(String(n)):xifra(n))};
-const pintaX=()=>{const p=preg(UX.k),v=vistaX(),T=totalX(),fi=v&&UX.k===PREG-1,R=v?puntua(p,UX.g[UX.k]):[];seguX=0;$('xnou').textContent='Partida nova';
- $('xnum').textContent=`Pregunta ${UX.k+1} de ${PREG}`;$('xcur').textContent=CURS[UX.cv];$('xq').textContent=p.q;
+const pintaX=()=>{const p=preg(UX.k),v=vistaX(),T=totalX(),fi=fiX(),R=v?puntua(p,UX.g[UX.k]):[];seguX=0;$('xnou').textContent='Partida nova';
+ $('xnum').textContent=`Pregunta ${UX.k+1} de ${UX.q.length}`;$('xcur').textContent=CURS[UX.cv];$('xq').textContent=p.q;
  $('xmod').textContent=p.x>=GRAN?'Xifra molt gran: compta quantes vegades us n\'allunyeu.':p.u==='any'?'Digueu un any.':p.u==='%'?'Digueu un percentatge.':p.u==='de cada 100'?'Digueu un número del 0 al 100.':'Guanya qui se n\'allunya menys.';
  $('xeq').style.setProperty('--n',UX.n);
  $('xeq').innerHTML=Array.from({length:UX.n},(_,j)=>{const r=R[j],g=v&&UX.g[UX.k][j];return `<fieldset class="a${j}${r?.top?' xtop':''}"><legend>${SIG[j]}<span>Equip ${EQ[j]}</span><b aria-label="${T[j]} punts">${T[j]}</b></legend>${v?`<div class="cmp"><p class="xdt">${g==null?'—':e(xifra(g,p))}</p></div><p>${e(r.t)}</p><p class="pun">${r.p?`+${r.p} ${r.p>1?'punts':'punt'}${r.clava?', clavada!':''}`:'0 punts'}</p>`:`<div class="cmp"><input data-j="${j}" inputmode="decimal" maxlength="20" aria-label="Xifra de l'equip ${EQ[j]}" value="${e(UX.e[j][0])}">${petita(p)?'':`<select data-j="${j}" aria-label="Milions o bilions, equip ${EQ[j]}">${MULT.map(([m,t])=>`<option value="${m}"${UX.e[j][1]===m?' selected':''}>${t}</option>`).join('')}</select>`}</div><p data-l="${j}">${llegida(j)}</p>`}</fieldset>`}).join('');
@@ -333,7 +342,7 @@ $('xeq').addEventListener('keydown',v=>{if(v.key!=='Enter'||!v.target.matches('i
 $('xfor').addEventListener('submit',v=>{v.preventDefault();if(vistaX())return;const g=UX.e.map((_,j)=>valorX(j)),mal=UX.e.findIndex(([t],j)=>t.trim()&&g[j]==null);
  if(mal>=0||g.every(x=>x==null)){$('xavis').textContent=mal>=0?`No s'entén la xifra de l'equip ${EQ[mal]}. Escriviu-hi només el número.`:'Escriviu com a mínim la xifra d\'un equip.';$('xeq').querySelector(`input[data-j="${Math.max(mal,0)}"]`).focus();return}
  UX.g.push(g);apuntaX(UX.q[UX.k]);desaU();const c=corX;aturaX();UX.seguit=c||UX.seguit;const buits=g.map((x,j)=>x==null?EQ[j]:0).filter(Boolean);$('xavis').textContent=buits.length?`Sense resposta: ${buits.join(', ')}.`:'';pintaX();
- const f=UX.k===PREG-1?$('xft'):$('xval');f.focus({preventScroll:true});$('xpre').scrollIntoView({block:'start'})});
+ const f=fiX()?$('xft'):$('xval');f.focus({preventScroll:true});$('xpre').scrollIntoView({block:'start'})});
 $('xseg').addEventListener('click',()=>{const c=UX.seguit;UX.k++;comX();if(c&&temX){corX=true;pintaR()}$('xq').focus({preventScroll:true});$('xpre').scrollIntoView({block:'nearest'})});
 $('xcor').addEventListener('click',()=>{UX.g.pop();desaU();$('xavis').textContent='Corregiu la xifra i torneu a comprovar.';aturaX();pintaX()});
 $('xalt').addEventListener('click',()=>{const p=preg(UX.k);apuntaX(p.id);const T=triaX(UX.cv,UX.q),x=T.find(y=>niv({2:y.n})===niv({2:p.n}))||T[0];if(!x)return;UX.q[UX.k]=x.id;const c=corX;comX();if(c)corX=true;pintaR();$('xq').focus({preventScroll:true})});
@@ -345,7 +354,7 @@ if(document.fullscreenEnabled){$('xpan').hidden=false;$('xpan').addEventListener
 for(const [q,f] of [['xver',d=>{XN=+d.n}],['xcu',d=>{XV=+d.v}]])$(q).addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;for(const x of $(q).children)x.setAttribute('aria-pressed',x===b);f(b.dataset);if(XN&&XV){$('xque').hidden=false;$('xque').scrollIntoView({block:'nearest'})}});
 // Només a la vista prèvia: la llista de totes les preguntes amb la resposta i la font, per repassar-les
 if(DINS)carrega('xifres.json').then(D=>{const q=document.createElement('details');q.className='prv';q.innerHTML=`<summary><b>Només a la vista prèvia:</b> totes les preguntes, amb la resposta i la font</summary>${Object.entries(D).map(([b,l])=>`<h3 style="margin:16px 0 6px">${e(b)}</h3><ul>${l.map(p=>`<li><b>${e(p.q)}</b> ${e(p.r?xifra(p.r[0],p)+' a '+xifra(p.r[1],p):xifra(p.x,p))}${p.u==='any'?'':' '+e(p.u)}. ${e(CURS[niv({2:p.n})])}. ${e(p.diu)} <a href="${url(p.f[1])}" target="_blank" rel="noopener">${e(p.f[0])}</a></li>`).join('')}</ul>`).join('')}`;$('xver').closest('.in').append(q)}).catch(()=>{});
-const obreX=()=>{const d=/^([345])([234])$/.exec(llegeixA('ull-v'))||[0,3,2],[a,n]=XN&&XV?[XV,XN]:[+d[1],+d[2]];if(!UX||UX.cv!==a||UX.n!==n)recuperaX(a,n);if(comencX&&vistaX()&&UX.k===PREG-1)novaX(a,n);comencX=false};
+const obreX=()=>{const d=/^([345])([234])$/.exec(llegeixA('ull-v'))||[0,3,2],[a,n]=XN&&XV?[XV,XN]:[+d[1],+d[2]];if(!UX||UX.cv!==a||UX.n!==n)recuperaX(a,n);if(comencX&&fiX())novaX(a,n);comencX=false;if(UX.q.length!==PREG){ajustaX();pintaX()}pintaN()};
 // «Pissarra» (#pissarra): la tauleta de cada equip. Ensenya la xifra ben gran, amb el color de l'equip, i algú la copia al projector. No es connecta amb res i només recorda l'equip
 let PE=null,PM=1;try{const s=localStorage.getItem('ull-equip');if(/^[0-3]$/.test(s))PE=+s}catch{}
 $('peq').innerHTML=EQ.map((q,j)=>`<button type="button" class="a${j}" data-j="${j}">${SIG[j]}Equip ${q}</button>`).join('');
