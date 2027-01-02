@@ -114,7 +114,7 @@ const J=L.llegeix('dades/joc.json'),pj=new Map(J.paraules.map(p=>[p[0],p]));
  let n=0;for(let k=ara;S[k];k=L.mes(k,7))n++;if(n<8)(ID?err:av)('joc',`només està planificat per a ${n} setmanes. Executa eines/joc.mjs`);
  if(ID&&!igual(planifica(J,ID>ara?ID:ara),J))err('joc','el repartiment no està al dia. Executa eines/joc.mjs')}
 
-// Jocs a l'aula: les paraules de «Paraules amagades», repartides pels cinc blocs
+// Jocs a l'aula: les paraules de «ARN missatger», repartides pels cinc blocs
 {const A=L.llegeix('dades/aula.json'),v=new Set;if(!igual(Object.keys(A),L.BLOCS))err('aula','els blocs han de ser els cinc del web, en el mateix ordre');
  for(const [b,l] of Object.entries(A)){if(l.length<30)err('aula',`«${b}» té ${l.length} paraules, i en calen almenys 30`);
   for(const p of l){const o=`aula «${p[0]}»`,w=norm(p[0]);if(p.length!==2||!txt(p[0])||!txt(p[1])){err(o,'ha de portar la paraula i la definició');continue}

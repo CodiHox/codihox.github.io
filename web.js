@@ -179,7 +179,7 @@ const reinicia=(b,buida)=>$(b).addEventListener('click',()=>{buida();scrollTo(0,
 reinicia('jrei',()=>{J.g=[];J.p=false;salva();obre(J.i)});
 reinicia('crei',()=>{CX.g=[];desaX(CX);obreC(CX.j.id)});
 reinicia('orei',()=>{OX.g=[];desaX(OX);obreO(OX.j.id)});
-// Jocs a l'aula, «Paraules amagades»: el projector (#amagades) i les tauletes dels guies (#guia) no es connecten. El número de la partida fa sortir el mateix tauler a totes. La primera xifra és el nombre d'equips: 2, 3 o 4.
+// Jocs a l'aula, «ARN missatger»: a #arn hi ha l'explicació i la tria d'equips. El projector (#taula) i les tauletes dels guies (#guia) no es connecten. El número de la partida fa sortir el mateix tauler a totes. La primera xifra és el nombre d'equips: 2, 3 o 4.
 const EQ=['lila','groc','verd','blau'],MUT=4,VIRUS=5,sg=x=>`<svg viewBox="0 0 20 20" aria-hidden="true">${x}</svg>`,SIG=[sg('<circle cx="10" cy="10" r="8" fill="currentColor"/>'),sg('<path d="M10 2l9 16H1z" fill="currentColor"/>'),sg('<path d="M2 2h16v16H2z" fill="currentColor"/>'),sg('<path d="M10 0l10 10-10 10L0 10z" fill="currentColor"/>'),'','<svg viewBox="0 0 60 60" aria-hidden="true"><g fill="#f7a9bf" stroke="#f7a9bf" stroke-width="5" stroke-linecap="round"><path d="M30 8v44M8 30h44M14.5 14.5l31 31M45.5 14.5l-31 31"/><circle cx="30" cy="30" r="14" stroke="none"/></g><circle cx="25" cy="27" r="3.5" fill="#1a0b2e"/><circle cx="34" cy="34" r="4" fill="#1a0b2e"/></svg>'];
 // Sempre 25 paraules. L'equip que comença en té una més que els altres. La resta, menys el virus, no són de ningú.
 const PARTS={2:8,3:6,4:5},DEBLOC=[6,7,5,4,3];
@@ -193,7 +193,7 @@ const llegeixA=q=>{try{return JSON.parse(localStorage.getItem(q)||'null')}catch{
 const CODI=/^[234]\d{3}$/,recupera=q=>{const s=llegeixA(q);if(!s||!CODI.test(s.c)||!Array.isArray(s.g))return null;const t=taulerA(s.c);return t.w.map(y=>y[0]).join()===s.w?{...t,g:s.g.filter(x=>Number.isInteger(x)&&x>=-1&&x<25)}:null};
 const casella=(x,i,cl,ex='',m='')=>`<button type="button" data-i="${i}" class="${cl}"${ex} style="--l:${Math.max(6,...x[0].split(' ').map(y=>y.length))};--f:${x[0].includes(' ')?1.5:1}">${m}<span>${e(x[0])}</span></button>`;
 const DEQUI=[...EQ.map(x=>`de l'equip ${x}`),'de ningú','el virus'];
-let AX=null,AG=null,segur=0;
+let AX=null,AG=null,NA=0,segur=0;
 // g és la llista de jugades: el número de la casella destapada, o -1 si es passa el torn. Qui destapa el virus queda fora. Si només queda un equip, guanya.
 const estatA=()=>{let t=AX.primer,v=null;const q=[...AX.q],fora=new Set,ob=new Set,passa=()=>{do t=(t+1)%AX.n;while(fora.has(t))};
  for(const x of AX.g){if(x<0){passa();continue}const c=AX.mapa[x];ob.add(x);if(c===VIRUS){fora.add(t);passa();if(AX.n-fora.size===1)v=t}else{if(c<MUT&&!--q[c]&&!fora.has(c))v=c;if(v==null&&c!==t)passa()}if(v!=null)break}return {t,v,ob,q,fora}};
@@ -202,13 +202,13 @@ const novaA=n=>{let c;do c=n+String(Math.floor(Math.random()*1000)).padStart(3,'
 // Cada versió guarda la seva partida: es pot canviar d'una a l'altra sense perdre-la
 const versioA=n=>{const s=recupera(clauA(n));if(!s)return novaA(n);AX={...s,sel:-1};desaJ();$('aavis').textContent='';pintaA()};
 const pintaA=()=>{const s=estatA(),fi=s.v!=null;segur=0;$('anou').textContent='Partida nova';$('anum').textContent='Partida '+AX.c;
- for(const b of $('aver').children)b.setAttribute('aria-pressed',+b.dataset.n===AX.n);
  $('amar').style.setProperty('--n',AX.n);$('amar').innerHTML=AX.q.map((_,c)=>`<p class="a${c}${s.fora.has(c)?' fora':!fi&&s.t===c?' juga':''}">${SIG[c]}<span>Equip ${EQ[c]}${s.fora.has(c)?', fora':''}</span><b aria-label="en queden ${s.q[c]}">${s.q[c]}</b></p>`).join('');
  $('ator').textContent=fi?`Guanya l'equip ${EQ[s.v]}!`:`Juga l'equip ${EQ[s.t]}`;$('ator').className='a'+(fi?s.v:s.t);
  $('ata').innerHTML=AX.w.map((x,i)=>{const c=AX.mapa[i],o=s.ob.has(i);return casella(x,i,o||fi?`a${c}${o&&fi?' oberta':''}`:'',o||fi?` aria-label="${e(x[0])}, ${DEQUI[c]}"`:` aria-pressed="${AX.sel===i}"`,o||fi?SIG[c]:'')}).join('');
  $('apas').hidden=fi;$('ades').disabled=!AX.g.length;$('afi').hidden=!fi;
  if(fi){$('aft').textContent=`Guanya l'equip ${EQ[s.v]}!`;$('afp').textContent=(s.q[s.v]?'És l\'únic que no ha destapat el virus. ':'S\'han descobert totes les seves paraules. ')+'Toqueu qualsevol paraula per veure\'n la definició.'}};
-$('aver').addEventListener('click',v=>{const b=v.target.closest('button');if(b&&+b.dataset.n!==AX.n)versioA(+b.dataset.n)});
+// Primer es trien els equips i després surt què s'obre en aquest aparell
+$('aver').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;for(const x of $('aver').children)x.setAttribute('aria-pressed',x===b);try{localStorage.setItem('aula-n',b.dataset.n)}catch{}NA=+b.dataset.n;$('aque').hidden=false;$('aqt').focus({preventScroll:true});$('aque').scrollIntoView({block:'nearest'})});
 let tocada=0;
 $('ata').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;const i=+b.dataset.i,s=estatA(),[w,d]=AX.w[i];
  if(s.v!=null||s.ob.has(i)){$('aavis').textContent=`${w}: ${d}`;return}
@@ -219,9 +219,9 @@ $('ata').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)r
 $('apas').addEventListener('click',()=>{AX.g.push(-1);AX.sel=-1;desaJ();$('aavis').textContent='';pintaA()});
 $('ades').addEventListener('click',()=>{AX.g.pop();AX.sel=-1;desaJ();$('aavis').textContent='S\'ha desfet l\'última jugada';pintaA()});
 $('anou').addEventListener('click',()=>{if(AX.g.length&&estatA().v==null&&!segur){segur=1;$('anou').textContent='Segur? Es perdrà aquesta';return}novaA(AX.n)});
-$('acop').addEventListener('click',()=>copia(`Codi Hox, paraules amagades, ${AX.n} equips, partida ${AX.c}\nGuanya l'equip ${EQ[estatA().v]}\n`+AX.g.filter(x=>x>=0).map(x=>['🟪','🟨','🟩','🟦','⬜','🦠'][AX.mapa[x]]).join(''),'aavis'));
+$('acop').addEventListener('click',()=>copia(`Codi Hox, ARN missatger, ${AX.n} equips, partida ${AX.c}\nGuanya l'equip ${EQ[estatA().v]}\n`+AX.g.filter(x=>x>=0).map(x=>['🟪','🟨','🟩','🟦','⬜','🦠'][AX.mapa[x]]).join(''),'aavis'));
 reinicia('arei',()=>{AX.g=[];AX.sel=-1;desaJ();$('aavis').textContent='';pintaA()});
-$('aadr').textContent=DINS?'Guies: «Jocs», «Mapa del guia»':'Guies: '+location.host+'/#guia';
+$('aadr').textContent=DINS?'Guies: «Jocs», «ARN missatger», «Guia»':'Guies: '+location.host+'/#guia';
 if(document.fullscreenEnabled){$('apan').hidden=false;$('apan').addEventListener('click',()=>(document.fullscreenElement?document.exitFullscreen():$('sala').requestFullscreen()).catch(()=>{$('apan').hidden=true}));document.addEventListener('fullscreenchange',()=>{$('apan').textContent=document.fullscreenElement?'Surt de la pantalla completa':'Pantalla completa'})}
 const pintaG=()=>{$('gmap').hidden=!AG;$('gfor').hidden=!!AG;if(!AG)return;$('gtit').textContent=`Partida ${AG.c}, per a ${['dos','tres','quatre'][AG.n-2]} equips. Comença l'equip ${EQ[AG.primer]}.`;
  $('glle').innerHTML=[...AG.q.map((_,c)=>[c,'Equip '+EQ[c]]),[MUT,'De ningú'],[VIRUS,'El virus']].map(([c,t])=>`<li class="a${c}">${SIG[c]}${t}</li>`).join('');
@@ -230,8 +230,8 @@ $('gfor').addEventListener('submit',v=>{v.preventDefault();const c=$('gnum').val
 $('gta').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;const i=+b.dataset.i,k=AG.g.indexOf(i);k<0?AG.g.push(i):AG.g.splice(k,1);desaA('guia-set',AG);pintaG();$('gta').querySelector(`[data-i="${i}"]`).focus({preventScroll:true})});
 $('gama').addEventListener('click',()=>{AG.amagat=!AG.amagat;pintaG()});
 $('gcan').addEventListener('click',()=>{AG=null;try{localStorage.removeItem('guia-set')}catch{}pintaG();$('gnum').focus()});
-if(DINS){const q=document.createElement('p');q.className='prv';q.innerHTML='<b>Només a la vista prèvia.</b> Per fer de guia, obre aquest mateix enllaç en una altra pestanya o en una tauleta, amb el teu compte de Claude, i ves a «Jocs», «Mapa del guia». Quan sigui al web, els alumnes no necessitaran cap compte.';$('sala').before(q)}
-const obreAula=v=>{if(v==='amagades'){if(!AX){const n=+llegeixA('aula-n');versioA([2,3,4].includes(n)?n:2)}}else{AG??=recupera('guia-set');pintaG()}};
+if(DINS){const q=document.createElement('p');q.className='prv';q.innerHTML='<b>Només a la vista prèvia.</b> Per fer de guia, obre aquest mateix enllaç en una altra pestanya o en una tauleta, amb el teu compte de Claude, i ves a «Jocs», «ARN missatger», «Guia». Quan sigui al web, els alumnes no necessitaran cap compte.';$('aver').before(q)}
+const obreAula=v=>{if(v==='taula'){const n=NA||+llegeixA('aula-n');if(!AX||NA&&AX.n!==NA)versioA([2,3,4].includes(n)?n:2)}else{AG??=recupera('guia-set');pintaG()}};
 // Pàgina «Jocs anteriors»: les setmanes ja passades, de la més nova a la més antiga, 12 per pàgina. Surten soles del calendari.
 const passades=()=>{const a=setmana()[0];return [...new Set([...Object.keys(JOC.setmanes),...Object.keys(JX.setmanes)])].filter(k=>k<a).sort().reverse()};
 const icoJoc=q=>document.querySelector(`.qj .q-${q} svg`).outerHTML;
@@ -254,10 +254,10 @@ if(DINS)carrega('jocs.json').then(D=>{for(const [t,p,obre] of [['connexions','cg
  $(p).closest('.in').querySelector('.mj').after(q)}});
 for(const a of $('blo').children){a.querySelector('i').innerHTML=pic({dibuix:a.dataset.d}).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ');a.addEventListener('click',()=>{$('cerca').value='';[...document.querySelectorAll('.fil button')].find(b=>b.dataset.t===a.dataset.t)?.click()})}
 let torn=0;
-const go=async first=>{const t=++torn;try{const h=location.hash.slice(1),n=N.find(x=>x.id===h),db=E.find(x=>'debat-'+x.id===h),pw=I.fitxes.find(w=>sl(w)===h&&G.has(w)),np=/^noticies(?:-(\d+))?$/.exec(h),dp=/^debats(?:-(\d+))?$/.exec(h),ja=/^jocs-anteriors(?:-(\d+))?$/.exec(h),js=/^(joc|connexions|ordena)-(\d{4}-\d\d-\d\d)$/.exec(h),gp=/^glossari(?:-([a-z]+))?$/.exec(h),v=n?'noticia':pw?'paraula':db?'debat':np?'noticies':dp?'debats':gp?'glossari':ja?'anteriors':js?js[1]:['debat','sinapsi','canals','podcasts','llibres','articles','jocs','joc','connexions','ordena','amagades','guia','glossari','sobre'].includes(h)?h:'inici';
- const ed=n?n.ed:v==='debat'?(db||E[0]).id:0,x=ed?await carrega('edicions/'+ed+'.json'):pw?await carrega('fitxes/'+slug(pw)+'.json'):/^(jocs|anteriors|joc|connexions|ordena|amagades|guia)$/.test(v)?await Promise.all([carrega('joc.json'),carrega('jocs.json')]):0;const aula=v==='amagades'||v==='guia'?await carrega('aula.json'):0;if(t!==torn)return;
- if(n){const i=N.indexOf(n);art({...n,...x.noticies[i-N.findIndex(m=>m.ed===ed)]},i)}if(pw)par(pw,x);if(v==='debat')deb(x,db||E[0]);if(np)llista(+np[1]||1);if(dp)debats(+dp[1]||1);if(gp)glos(gp[1]);if(Array.isArray(x)){[JOC,JX]=x;SET=js&&js[2]<setmana()[0]&&(v==='joc'?JOC:JX).setmanes[js[2]]?js[2]:null;menuJocs();$('jan').hidden=!passades().length;if(ja)anteriors(+ja[1]||1)}if(v==='joc'&&(!J||J.k!==jugada()[0])){obre(0);const o=sis().findIndex(x=>!llest(x));if(o>0)obre(o)}if(v==='connexions'||v==='ordena'){const k=jugada()[0];if(v==='connexions'?!CX?.k.startsWith(k):!OX?.k.startsWith(k))v==='ordena'?obreO():obreC()}if(aula){AULA=aula;obreAula(v)}$('p-error').hidden=true;for(const x of ['inici','noticies','noticia','debat','debats','sinapsi','canals','podcasts','llibres','articles','jocs','anteriors','joc','connexions','ordena','amagades','guia','glossari','paraula','sobre'])$('p-'+x).hidden=x!==v;
- for(const a of document.querySelectorAll('.bar nav a')){const on=a.hash==='#'+(n?'noticies':pw?'glossari':dp?'debat':['canals','podcasts','llibres','articles'].includes(v)?'sinapsi':['anteriors','joc','connexions','ordena','amagades','guia'].includes(v)?'jocs':v);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
+const go=async first=>{const t=++torn;try{const h=location.hash.slice(1),n=N.find(x=>x.id===h),db=E.find(x=>'debat-'+x.id===h),pw=I.fitxes.find(w=>sl(w)===h&&G.has(w)),np=/^noticies(?:-(\d+))?$/.exec(h),dp=/^debats(?:-(\d+))?$/.exec(h),ja=/^jocs-anteriors(?:-(\d+))?$/.exec(h),js=/^(joc|connexions|ordena)-(\d{4}-\d\d-\d\d)$/.exec(h),gp=/^glossari(?:-([a-z]+))?$/.exec(h),v=n?'noticia':pw?'paraula':db?'debat':np?'noticies':dp?'debats':gp?'glossari':ja?'anteriors':js?js[1]:['debat','sinapsi','canals','podcasts','llibres','articles','jocs','joc','connexions','ordena','arn','taula','guia','glossari','sobre'].includes(h)?h:'inici';
+ const ed=n?n.ed:v==='debat'?(db||E[0]).id:0,x=ed?await carrega('edicions/'+ed+'.json'):pw?await carrega('fitxes/'+slug(pw)+'.json'):/^(jocs|anteriors|joc|connexions|ordena|arn|taula|guia)$/.test(v)?await Promise.all([carrega('joc.json'),carrega('jocs.json')]):0;const aula=v==='taula'||v==='guia'?await carrega('aula.json'):0;if(t!==torn)return;
+ if(n){const i=N.indexOf(n);art({...n,...x.noticies[i-N.findIndex(m=>m.ed===ed)]},i)}if(pw)par(pw,x);if(v==='debat')deb(x,db||E[0]);if(np)llista(+np[1]||1);if(dp)debats(+dp[1]||1);if(gp)glos(gp[1]);if(Array.isArray(x)){[JOC,JX]=x;SET=js&&js[2]<setmana()[0]&&(v==='joc'?JOC:JX).setmanes[js[2]]?js[2]:null;menuJocs();$('jan').hidden=!passades().length;if(ja)anteriors(+ja[1]||1)}if(v==='joc'&&(!J||J.k!==jugada()[0])){obre(0);const o=sis().findIndex(x=>!llest(x));if(o>0)obre(o)}if(v==='connexions'||v==='ordena'){const k=jugada()[0];if(v==='connexions'?!CX?.k.startsWith(k):!OX?.k.startsWith(k))v==='ordena'?obreO():obreC()}if(aula){AULA=aula;obreAula(v)}$('p-error').hidden=true;for(const x of ['inici','noticies','noticia','debat','debats','sinapsi','canals','podcasts','llibres','articles','jocs','anteriors','joc','connexions','ordena','arn','taula','guia','glossari','paraula','sobre'])$('p-'+x).hidden=x!==v;
+ for(const a of document.querySelectorAll('.bar nav a')){const on=a.hash==='#'+(n?'noticies':pw?'glossari':dp?'debat':['canals','podcasts','llibres','articles'].includes(v)?'sinapsi':['anteriors','joc','connexions','ordena','arn','taula','guia'].includes(v)?'jocs':v);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
  document.querySelector('main').removeAttribute('aria-busy');
  if(!first){scrollTo(0,0);document.querySelector('#p-'+v+' h1').focus({preventScroll:true})}}catch(x){if(t===torn){console.error(x);avaria()}}};
 addEventListener('hashchange',()=>go());await go(true);

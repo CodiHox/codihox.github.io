@@ -17,7 +17,7 @@ Web en català amb notícies científiques per a 3r d'ESO. GitHub Pages publica 
 | `dades/fitxes/paraula.json` | Una fitxa del glossari. Nom en minúscules, sense accents i amb guions | S'escriu un cop. No es toca més |
 | `dades/joc.json` | Paraules del joc i calendari | Tu afegeixes paraules al final. El calendari el fa `eines/joc.mjs` |
 | `dades/jocs.json` | «Connexions» i «Ordena el procés», i el calendari | Tu afegeixes jocs al final de cada llista. El calendari el fa `eines/joc.mjs` |
-| `dades/aula.json` | Les paraules de «Paraules amagades», el joc per equips | Només si el professor ho demana |
+| `dades/aula.json` | Les paraules de «ARN missatger», el joc per equips | Només si el professor ho demana |
 | `dades/dibuixos.json` | Dibuixos i formes nous | Només s'hi afegeix |
 | `dades/sinapsi.json`, `logos/` | L'apartat Sinapsi: canals, pòdcasts, llibres, articles i revistes, amb els seus logos i portades | Només si el professor ho demana |
 | `dades/index.json`, `dades/cerca.json` | Resum i cerca | **Mai a mà.** Els fa `eines/index.mjs` |
@@ -163,7 +163,7 @@ A `dades/jocs.json`. A cada edició **s'afegeixen un Connexions i un «Ordena el
 Ho va demanar en David: jocs per equips, amb el projector i les tauletes de l'escola. Van en un apartat propi a sota de `#jocs`, i no canvien cada setmana.
 
 - **Cap pantalla es connecta amb una altra** i no es demana cap nom ni cap dada. Si un joc nou ho necessités, cal un servei extern: pregunta-ho abans a en David.
-- «Paraules amagades»: `#amagades` és el projector i `#guia`, la tauleta de cada guia. Té tres versions, per a dos, tres i quatre equips: ho va demanar en David. El número de la partida té quatre xifres, la primera és el nombre d'equips, i fa sortir el mateix tauler a totes les pantalles (`taulerA()`, a `web.js`). Si canvies com es reparteixen les paraules, ha de donar el mateix a tot arreu.
+- «ARN missatger»: el nom i el recorregut els va triar en David. A `#jocs` hi ha un sol botó, amb una explicació curta. Porta a `#arn`, amb l'explicació detallada i la tria de dos, tres o quatre equips. Un cop triats, surten dues opcions: `#taula`, «Taula de paraules», per al projector, i `#guia`, «Guia», per a la tauleta o el mòbil de cada guia. El número de la partida té quatre xifres, la primera és el nombre d'equips, i fa sortir el mateix tauler a totes les pantalles (`taulerA()`, a `web.js`). Si canvies com es reparteixen les paraules, ha de donar el mateix a tot arreu.
 - Sempre són 25 paraules. Amb dos equips, 9 i 8; amb tres, 7, 6 i 6; amb quatre, 6, 5, 5 i 5. Comença qui en té una més. Qui destapa el virus queda fora, i si només queda un equip, guanya.
 - Les paraules són a `dades/aula.json`, repartides pels cinc blocs: `"bloc":[["Paraula","definició"]]`. En David vol que siguin **de qualsevol curs de l'ESO i de la temàtica del web**, segons el currículum de Catalunya (Decret 175/2022, Biologia i Geologia). Són a part de «Paraules de la setmana»: canviar una llista no canvia l'altra. **No cal afegir-n'hi a cada edició.** No hi poden anar «virus», que és la casella que fa perdre, ni paraules que puguin incomodar algú davant de la classe. `comprova.mjs` les revisa.
 - El projector no pot ensenyar mai el mapa abans d'acabar. `prova-web.mjs` ho comprova i juga sencera cada versió, amb el projector i la tauleta.
