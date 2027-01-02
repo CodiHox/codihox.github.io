@@ -179,26 +179,28 @@ const reinicia=(b,buida)=>$(b).addEventListener('click',()=>{buida();scrollTo(0,
 reinicia('jrei',()=>{J.g=[];J.p=false;salva();obre(J.i)});
 reinicia('crei',()=>{CX.g=[];desaX(CX);obreC(CX.j.id)});
 reinicia('orei',()=>{OX.g=[];desaX(OX);obreO(OX.j.id)});
-// Jocs a l'aula, «ARN missatger»: a #arn hi ha l'explicació i la tria d'equips. El projector (#taula) i les tauletes dels guies (#guia) no es connecten. El número de la partida fa sortir el mateix tauler a totes. La primera xifra és el nombre d'equips: 2, 3 o 4.
+// Jocs a l'aula, «ARN missatger»: a #arn hi ha l'explicació i la tria d'equips. El projector (#taula) i les tauletes dels guies (#guia) no es connecten. El número de la partida fa sortir el mateix tauler a totes. La primera xifra és el nivell (3, 3r d'ESO; 4, 4t d'ESO; 5, batxillerat) i la segona, el nombre d'equips: 2, 3 o 4.
 const EQ=['lila','groc','verd','blau'],MUT=4,VIRUS=5,sg=x=>`<svg viewBox="0 0 20 20" aria-hidden="true">${x}</svg>`,SIG=[sg('<circle cx="10" cy="10" r="8" fill="currentColor"/>'),sg('<path d="M10 2l9 16H1z" fill="currentColor"/>'),sg('<path d="M2 2h16v16H2z" fill="currentColor"/>'),sg('<path d="M10 0l10 10-10 10L0 10z" fill="currentColor"/>'),'','<svg viewBox="0 0 60 60" aria-hidden="true"><g fill="#f7a9bf" stroke="#f7a9bf" stroke-width="5" stroke-linecap="round"><path d="M30 8v44M8 30h44M14.5 14.5l31 31M45.5 14.5l-31 31"/><circle cx="30" cy="30" r="14" stroke="none"/></g><circle cx="25" cy="27" r="3.5" fill="#1a0b2e"/><circle cx="34" cy="34" r="4" fill="#1a0b2e"/></svg>'];
 // Sempre 25 paraules. L'equip que comença en té una més que els altres. La resta, menys el virus, no són de ningú.
-const PARTS={2:8,3:6,4:5},DEBLOC=[6,7,5,4,3];
-// Les paraules són a dades/aula.json, repartides pels cinc blocs. Les sis de la setmana no hi surten, per no donar pistes de l'altre joc.
+const CURS={3:'3r d\'ESO',4:'4t d\'ESO',5:'Batxillerat'},PARTS={2:8,3:6,4:5};
+// Quantes paraules surten de cada bloc a cada nivell i, d'aquestes, quantes com a mínim són pròpies del nivell. La resta poden ser dels anteriors.
+const DEBLOC={3:[6,7,5,4,3],4:[11,5,3,3,3],5:[7,6,5,3,4]},PROPIES={3:[0,0,0,0,0],4:[9,0,1,0,1],5:[5,4,4,1,2]},niv=x=>x[2]||3;
+// Les paraules són a dades/aula.json, repartides pels cinc blocs. Les que porten un 4 al final són de 4t d'ESO i les que porten un 5, de batxillerat. Les sis de la setmana no hi surten, per no donar pistes de l'altre joc.
 let AULA=null;
-const taulerA=c=>{const r=daus('aula'+c),n=+c[0],[k,m]=setmana(),ara=new Set([0,1,2,3,4,5].map(i=>norm(tria(k,m,i)[0]))),p=Math.floor(r()*n),q=Array.from({length:n},(_,i)=>PARTS[n]+(i===p));
- const w=Object.values(AULA).flatMap((L,i)=>barreja(L.filter(x=>!ara.has(norm(x[0]))),r).slice(0,DEBLOC[i])),eq=q.flatMap((x,i)=>Array(x).fill(i));
- return {c,n,primer:p,q,w:barreja(w,r),mapa:barreja([...eq,...Array(24-eq.length).fill(MUT),VIRUS],r)}};
+const taulerA=c=>{const r=daus('aula'+c),cv=+c[0],n=+c[1],[k,m]=setmana(),ara=new Set([0,1,2,3,4,5].map(i=>norm(tria(k,m,i)[0]))),p=Math.floor(r()*n),q=Array.from({length:n},(_,i)=>PARTS[n]+(i===p));
+ const w=Object.values(AULA).flatMap((L,i)=>{const o=barreja(L.filter(x=>!ara.has(norm(x[0]))&&niv(x)<=cv),r),s=o.filter(x=>niv(x)===cv).slice(0,PROPIES[cv][i]);return [...s,...o.filter(x=>!s.includes(x)).slice(0,DEBLOC[cv][i]-s.length)]}),eq=q.flatMap((x,i)=>Array(x).fill(i));
+ return {c,cv,n,primer:p,q,w:barreja(w,r),mapa:barreja([...eq,...Array(24-eq.length).fill(MUT),VIRUS],r)}};
 const llegeixA=q=>{try{return JSON.parse(localStorage.getItem(q)||'null')}catch{return null}},desaA=(q,x)=>{try{localStorage.setItem(q,JSON.stringify({c:x.c,g:x.g,w:x.w.map(y=>y[0]).join()}))}catch{}};
 // Una partida desada només es recupera si el tauler encara és el mateix
-const CODI=/^[234]\d{3}$/,recupera=q=>{const s=llegeixA(q);if(!s||!CODI.test(s.c)||!Array.isArray(s.g))return null;const t=taulerA(s.c);return t.w.map(y=>y[0]).join()===s.w?{...t,g:s.g.filter(x=>Number.isInteger(x)&&x>=-1&&x<25)}:null};
+const CODI=/^[345][234]\d{3}$/,recupera=q=>{const s=llegeixA(q);if(!s||!CODI.test(s.c)||!Array.isArray(s.g))return null;const t=taulerA(s.c);return t.w.map(y=>y[0]).join()===s.w?{...t,g:s.g.filter(x=>Number.isInteger(x)&&x>=-1&&x<25)}:null};
 const casella=(x,i,cl,ex='',m='')=>`<button type="button" data-i="${i}" class="${cl}"${ex} style="--l:${Math.max(6,...x[0].split(' ').map(y=>y.length))};--f:${x[0].includes(' ')?1.5:1}">${m}<span>${e(x[0])}</span></button>`;
 const DEQUI=[...EQ.map(x=>`de l'equip ${x}`),'de ningú','el virus'];
-let AX=null,AG=null,NA=0,segur=0;
+let AX=null,AG=null,NA=0,CV=0,segur=0;
 // g és la llista de jugades: el número de la casella destapada, o -1 si es passa el torn. A cada torn se'n poden encertar MAXT com a màxim: després passa sol. k són les encertades del torn i tn, el número de torn. Qui destapa el virus queda fora. Si només queda un equip, guanya.
 const MAXT=2,estatA=()=>{let t=AX.primer,v=null,k=0,tn=0;const q=[...AX.q],fora=new Set,ob=new Set,passa=()=>{k=0;tn++;do t=(t+1)%AX.n;while(fora.has(t))};
  for(const x of AX.g){if(x<0){passa();continue}const c=AX.mapa[x];ob.add(x);if(c===VIRUS){fora.add(t);passa();if(AX.n-fora.size===1)v=t}else{if(c<MUT&&!--q[c]&&!fora.has(c))v=c;if(v==null&&(c!==t||++k===MAXT))passa()}if(v!=null)break}return {t,v,ob,q,fora,k,tn}};
-const clauA=n=>'aula-'+n,desaJ=()=>{desaA(clauA(AX.n),AX);try{localStorage.setItem('aula-n',AX.n)}catch{}};
-const novaA=n=>{let c;do c=n+String(Math.floor(Math.random()*1000)).padStart(3,'0');while(c===AX?.c);AX={...taulerA(c),g:[],sel:-1};desaJ();$('aavis').textContent='';pausaT();pintaA()};
+const clauA=(v,n)=>`aula-${v}${n}`,desaV=(v,n)=>{try{localStorage.setItem('aula-v',`${v}${n}`)}catch{}},desaJ=()=>{desaA(clauA(AX.cv,AX.n),AX);desaV(AX.cv,AX.n)};
+const novaA=(v,n)=>{let c;do c=`${v}${n}`+String(Math.floor(Math.random()*1000)).padStart(3,'0');while(c===AX?.c);AX={...taulerA(c),g:[],sel:-1};desaJ();$('aavis').textContent='';pausaT();pintaA()};
 // Compte enrere de cada torn. Comença aturat, perquè els guies tinguin temps d'obrir el mapa. Es torna a omplir a cada torn i, si s'acaba, el torn passa sol. No corre si la pàgina no es veu.
 const TEMPS=90;let TQ=TEMPS,TC='',corre=false,ult=0,ambT=true;try{ambT=localStorage.getItem('aula-temps')!=='no'}catch{}
 const pintaT=()=>{const fi=estatA().v!=null,s=Math.ceil(TQ);$('atem').hidden=$('aten').hidden=fi||!ambT;$('atre').hidden=fi;$('atem').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;$('atem').className=corre&&s<=10?'poc':'';$('aten').textContent=corre?'Atura el temps':'Engega el temps';$('atre').textContent=ambT?'Juga sense temps':'Juga amb temps'};
@@ -208,16 +210,17 @@ setInterval(()=>{const ara=Date.now(),d=Math.min(ara-ult,1000)/1000;ult=ara;if(!
 $('aten').addEventListener('click',()=>{corre=!corre;pintaT()});
 $('atre').addEventListener('click',()=>{ambT=!ambT;corre=false;TQ=TEMPS;try{localStorage.setItem('aula-temps',ambT?'si':'no')}catch{}pintaT()});
 // Cada versió guarda la seva partida: es pot canviar d'una a l'altra sense perdre-la
-const versioA=n=>{const s=recupera(clauA(n));if(!s)return novaA(n);AX={...s,sel:-1};desaJ();$('aavis').textContent='';pausaT();pintaA()};
-const pintaA=()=>{const s=estatA(),fi=s.v!=null;segur=0;$('anou').textContent='Partida nova';$('anum').textContent='Partida '+AX.c;
+const versioA=(v,n)=>{const s=recupera(clauA(v,n));if(!s)return novaA(v,n);AX={...s,sel:-1};desaJ();$('aavis').textContent='';pausaT();pintaA()};
+const pintaA=()=>{const s=estatA(),fi=s.v!=null;segur=0;$('anou').textContent='Partida nova';$('anum').textContent='Partida '+AX.c;$('acur').textContent=CURS[AX.cv]+'. ';
  $('amar').style.setProperty('--n',AX.n);$('amar').innerHTML=AX.q.map((_,c)=>`<p class="a${c}${s.fora.has(c)?' fora':!fi&&s.t===c?' juga':''}">${SIG[c]}<span>Equip ${EQ[c]}${s.fora.has(c)?', fora':''}</span><b aria-label="en queden ${s.q[c]}">${s.q[c]}</b></p>`).join('');
  $('ator').textContent=fi?`Guanya l'equip ${EQ[s.v]}!`:`Juga l'equip ${EQ[s.t]}`;$('ator').className='a'+(fi?s.v:s.t);
  $('ata').innerHTML=AX.w.map((x,i)=>{const c=AX.mapa[i],o=s.ob.has(i);return casella(x,i,o||fi?`a${c}${o&&fi?' oberta':''}`:'',o||fi?` aria-label="${e(x[0])}, ${DEQUI[c]}"`:` aria-pressed="${AX.sel===i}"`,o||fi?SIG[c]:'')}).join('');
  if(TC!==AX.c+'/'+s.tn){TC=AX.c+'/'+s.tn;TQ=TEMPS}if(fi)corre=false;pintaT();
  $('apas').hidden=fi;$('ades').disabled=!AX.g.length;$('afi').hidden=!fi;
  if(fi){$('aft').textContent=`Guanya l'equip ${EQ[s.v]}!`;$('afp').textContent=(s.q[s.v]?'És l\'únic que no ha destapat el virus. ':'S\'han descobert totes les seves paraules. ')+'Toqueu qualsevol paraula per veure\'n la definició.'}};
-// Primer es trien els equips i després surt què s'obre en aquest aparell
-$('aver').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;for(const x of $('aver').children)x.setAttribute('aria-pressed',x===b);try{localStorage.setItem('aula-n',b.dataset.n)}catch{}NA=+b.dataset.n;$('aque').hidden=false;$('aqt').focus({preventScroll:true});$('aque').scrollIntoView({block:'nearest'})});
+// Quan ja s'han triat els equips i el nivell, en qualsevol ordre, surt què s'obre en aquest aparell
+const triaA=(q,f)=>$(q).addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;for(const x of $(q).children)x.setAttribute('aria-pressed',x===b);f(b.dataset);if(!NA||!CV)return;desaV(CV,NA);if($('aque').hidden){$('aque').hidden=false;$('aqt').focus({preventScroll:true});$('aque').scrollIntoView({block:'nearest'})}});
+triaA('aver',d=>{NA=+d.n});triaA('acu',d=>{CV=+d.v});
 let tocada=0;
 $('ata').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;const i=+b.dataset.i,s=estatA(),[w,d]=AX.w[i];
  if(s.v!=null||s.ob.has(i)){$('aavis').textContent=`${w}: ${d}`;return}
@@ -227,20 +230,20 @@ $('ata').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)r
  $('ata').querySelector(`[data-i="${i}"]`).focus({preventScroll:true})});
 $('apas').addEventListener('click',()=>passaA(''));
 $('ades').addEventListener('click',()=>{AX.g.pop();AX.sel=-1;desaJ();$('aavis').textContent='S\'ha desfet l\'última jugada';pintaA()});
-$('anou').addEventListener('click',()=>{if(AX.g.length&&estatA().v==null&&!segur){segur=1;$('anou').textContent='Segur? Es perdrà aquesta';return}novaA(AX.n)});
-$('acop').addEventListener('click',()=>copia(`Codi Hox, ARN missatger, ${AX.n} equips, partida ${AX.c}\nGuanya l'equip ${EQ[estatA().v]}\n`+AX.g.filter(x=>x>=0).map(x=>['🟪','🟨','🟩','🟦','⬜','🦠'][AX.mapa[x]]).join(''),'aavis'));
+$('anou').addEventListener('click',()=>{if(AX.g.length&&estatA().v==null&&!segur){segur=1;$('anou').textContent='Segur? Es perdrà aquesta';return}novaA(AX.cv,AX.n)});
+$('acop').addEventListener('click',()=>copia(`Codi Hox, ARN missatger, ${CURS[AX.cv].replace('B','b')}, ${AX.n} equips, partida ${AX.c}\nGuanya l'equip ${EQ[estatA().v]}\n`+AX.g.filter(x=>x>=0).map(x=>['🟪','🟨','🟩','🟦','⬜','🦠'][AX.mapa[x]]).join(''),'aavis'));
 reinicia('arei',()=>{pausaT();AX.g=[];AX.sel=-1;desaJ();$('aavis').textContent='';pintaA()});
 $('aadr').textContent=DINS?'Guies: «Jocs», «ARN missatger», «Guia»':'Guies: '+location.host+'/#guia';
 if(document.fullscreenEnabled){$('apan').hidden=false;$('apan').addEventListener('click',()=>(document.fullscreenElement?document.exitFullscreen():$('sala').requestFullscreen()).catch(()=>{$('apan').hidden=true}));document.addEventListener('fullscreenchange',()=>{$('apan').textContent=document.fullscreenElement?'Surt de la pantalla completa':'Pantalla completa'})}
-const pintaG=()=>{$('gmap').hidden=!AG;$('gfor').hidden=!!AG;if(!AG)return;$('gtit').textContent=`Partida ${AG.c}, per a ${['dos','tres','quatre'][AG.n-2]} equips. Comença l'equip ${EQ[AG.primer]}.`;
+const pintaG=()=>{$('gmap').hidden=!AG;$('gfor').hidden=!!AG;if(!AG)return;$('gtit').textContent=`Partida ${AG.c}. ${CURS[AG.cv]}, ${['dos','tres','quatre'][AG.n-2]} equips. Comença l'equip ${EQ[AG.primer]}.`;
  $('glle').innerHTML=[...AG.q.map((_,c)=>[c,'Equip '+EQ[c]]),[MUT,'De ningú'],[VIRUS,'El virus']].map(([c,t])=>`<li class="a${c}">${SIG[c]}${t}</li>`).join('');
  $('gta').innerHTML=AG.w.map((x,i)=>{const c=AG.mapa[i],o=AG.g.includes(i);return casella(x,i,`a${c}${o?' vista':''}`,` aria-pressed="false" aria-label="${e(x[0])}, ${DEQUI[c]}${o?', ja descoberta':''}"`,SIG[c])}).join('');$('gta').hidden=$('glle').hidden=AG.amagat;$('gama').textContent=AG.amagat?'Mostra el mapa':'Amaga el mapa'};
-$('gfor').addEventListener('submit',v=>{v.preventDefault();const c=$('gnum').value.trim();if(!CODI.test(c)){$('gavis').textContent='El número té quatre xifres i comença per 2, 3 o 4. És a dalt del projector.';return}$('gavis').textContent='';$('gnum').value='';AG={...taulerA(c),g:[]};desaA('guia-set',AG);pintaG()});
+$('gfor').addEventListener('submit',v=>{v.preventDefault();const c=$('gnum').value.trim();if(!CODI.test(c)){$('gavis').textContent='El número té cinc xifres i és a dalt del projector. Torna\'l a mirar.';return}$('gavis').textContent='';$('gnum').value='';AG={...taulerA(c),g:[]};desaA('guia-set',AG);pintaG()});
 $('gta').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;const i=+b.dataset.i,k=AG.g.indexOf(i);k<0?AG.g.push(i):AG.g.splice(k,1);desaA('guia-set',AG);pintaG();$('gta').querySelector(`[data-i="${i}"]`).focus({preventScroll:true})});
 $('gama').addEventListener('click',()=>{AG.amagat=!AG.amagat;pintaG()});
 $('gcan').addEventListener('click',()=>{AG=null;try{localStorage.removeItem('guia-set')}catch{}pintaG();$('gnum').focus()});
 if(DINS){const q=document.createElement('p');q.className='prv';q.innerHTML='<b>Només a la vista prèvia.</b> Per fer de guia, obre aquest mateix enllaç en una altra pestanya o en una tauleta, amb el teu compte de Claude, i ves a «Jocs», «ARN missatger», «Guia». Quan sigui al web, els alumnes no necessitaran cap compte.';$('aver').before(q)}
-const obreAula=v=>{if(v==='taula'){const n=NA||+llegeixA('aula-n');if(!AX||NA&&AX.n!==NA)versioA([2,3,4].includes(n)?n:2)}else{AG??=recupera('guia-set');pintaG()}};
+const obreAula=v=>{if(v==='taula'){const d=/^([345])([234])$/.exec(llegeixA('aula-v'))||[0,3,2],[a,n]=NA&&CV?[CV,NA]:[+d[1],+d[2]];if(!AX||AX.cv!==a||AX.n!==n)versioA(a,n)}else{AG??=recupera('guia-set');pintaG()}};
 // Pàgina «Jocs anteriors»: les setmanes ja passades, de la més nova a la més antiga, 12 per pàgina. Surten soles del calendari.
 const passades=()=>{const a=setmana()[0];return [...new Set([...Object.keys(JOC.setmanes),...Object.keys(JX.setmanes)])].filter(k=>k<a).sort().reverse()};
 const icoJoc=q=>document.querySelector(`.qj .q-${q} svg`).outerHTML;

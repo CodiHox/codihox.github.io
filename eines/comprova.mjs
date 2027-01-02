@@ -116,8 +116,8 @@ const J=L.llegeix('dades/joc.json'),pj=new Map(J.paraules.map(p=>[p[0],p]));
 
 // Jocs a l'aula: les paraules de «ARN missatger», repartides pels cinc blocs
 {const A=L.llegeix('dades/aula.json'),v=new Set;if(!igual(Object.keys(A),L.BLOCS))err('aula','els blocs han de ser els cinc del web, en el mateix ordre');
- for(const [b,l] of Object.entries(A)){if(l.length<30)err('aula',`«${b}» té ${l.length} paraules, i en calen almenys 30`);
-  for(const p of l){const o=`aula «${p[0]}»`,w=norm(p[0]);if(p.length!==2||!txt(p[0])||!txt(p[1])){err(o,'ha de portar la paraula i la definició');continue}
+ for(const [b,l] of Object.entries(A)){const t=l.filter(p=>!p[2]).length;if(t<30)err('aula',`«${b}» té ${t} paraules per a 3r, i en calen almenys 30`);
+  for(const p of l){const o=`aula «${p[0]}»`,w=norm(p[0]);if(!(p.length===2||p.length===3&&(p[2]===4||p[2]===5))||!txt(p[0])||!txt(p[1])){err(o,'ha de portar la paraula i la definició');continue}
    if(v.has(w))err(o,'està repetida');v.add(w);if(w==='virus')err(o,'no hi pot ser: és la casella que fa perdre');
    if(p[0].length>18||p[0].split(' ').some(x=>x.length>11))err(o,'no hi cap: màxim 18 lletres, i 11 per paraula');
    if(p[1].length>110)err(o,'definició massa llarga (màxim 110 lletres)');if(RegExp('(^|[^a-z])'+w+'([^a-z]|$)').test(norm(p[1])))err(o,'la definició conté la paraula')}}}
