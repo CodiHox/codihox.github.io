@@ -4,7 +4,7 @@ Es prepara divendres a les 13:05, perquè en David tingui el cap de setmana per 
 
 ## Divendres: preparar
 
-0. **Revisa tots els enllaços de les edicions i les fitxes** (els de Sinapsi no: aquest apartat el porta en David), també si hi ha pausa o ja hi ha una edició pendent: `node eines/enllacos.mjs --tots`.
+0. **Revisa tots els enllaços de les edicions i les fitxes** (els de Sinapsi no: aquest apartat el porta en David), també si hi ha pausa o ja hi ha una edició pendent: `node eines/enllacos.mjs --tots`. El primer cop de cada mes, també els de les xifres d'«Ull clínic»: `node eines/enllacos.mjs --xifres`.
    - Els que demani obrir a mà, obre'ls amb WebFetch. Si surt la pàgina bona, apunta-ho amb `--vist`. Si WebFetch diu «stored copy», afegeix-hi la data de la còpia (`retrieved_at`). Una còpia sense data, o de fa més d'una setmana, no compta: prova el navegador integrat i, si no, canvia l'enllaç per una pàgina que sí que es pugui comprovar.
    - Els que no funcionin en una edició publicada, busca'ls substitut (la mateixa pàgina en una adreça nova o una font equivalent), ensenya'n la vista prèvia a en David i demana-li permís per canviar-los. No esperis la propera edició.
    - Si algun estudi s'ha retirat, avisa'l el primer.

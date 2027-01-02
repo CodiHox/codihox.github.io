@@ -15,7 +15,7 @@ const T={'.html':'text/html','.js':'text/javascript','.json':'application/json'}
 const srv=createServer((q,r)=>{try{const p=normalize(decodeURIComponent(q.url.split('?')[0]));const b=readFileSync(join(ARREL,p==='/'?'index.html':p));r.writeHead(200,{'content-type':T[extname(p)||'.html']||'application/octet-stream'});r.end(b)}catch{r.writeHead(404);r.end()}});
 await new Promise(r=>srv.listen(0,'127.0.0.1',r));
 const U=PUB?llegeix('configuracio.json').adreca:`http://127.0.0.1:${srv.address().port}/`,I=llegeix('dades/index.json'),P=[];
-const rutes=['inici','noticies','debat','debats','sinapsi','canals','podcasts','llibres','articles','jocs','jocs-anteriors','joc','connexions','ordena','arn','taula','guia','glossari','sobre'];
+const rutes=['inici','noticies','debat','debats','sinapsi','canals','podcasts','llibres','articles','jocs','jocs-anteriors','joc','connexions','ordena','arn','taula','guia','ull','xifres','glossari','sobre'];
 I.edicions.forEach((d,i)=>{if(ed&&d.id!==ed&&i%10)return;rutes.push('debat-'+d.id,...d.noticies.map((_,j)=>`n-${d.id}-${j+1}`))});
 const seves=ed&&new Set(I.edicions.find(d=>d.id===ed)?.noticies.flatMap(n=>n.glossari.map(g=>g[0])));
 I.fitxes.forEach((w,i)=>{if(!ed||seves.has(w)||!(i%10))rutes.push('paraula-'+slug(w))});
@@ -114,6 +114,31 @@ await Promise.all([['mobil',{viewport:{width:390,height:844},isMobile:true,hasTo
   await g.clock.runFor(62000);if(await g.textContent('#ator')===a||!/^1:[23]/.test(await rel()))P.push(`${nom} ${on}: en acabar-se el temps, el torn no passa`);
   await g.click('#atre');if(await g.isVisible('#atem'))P.push(`${nom} ${on}: no es pot treure`);await g.click('#atre');
   await g.close()}
+ // «Ull clínic»: es juga sencera amb dos, tres i quatre equips, i els punts es calculen a part per comparar-los
+ on='#ull';await p.goto('about:blank');await p.goto(U+on);await p.waitForSelector('#xver button');if(await p.isVisible('#xque'))P.push(`${nom} ${on}: es pot començar abans de triar`);
+ {const X=new Map(Object.values(llegeix('dades/xifres.json')).flat().map(x=>[x.q,x])),vistes=new Set;
+  for(const [v,n] of [[3,2],[3,3],[4,4],[5,3]]){on=`#xifres, nivell ${v}, ${n} equips`;await p.goto(U+'#ull');await p.click(`#xver [data-n="${n}"]`);await p.click(`#xcu [data-v="${v}"]`);await p.click('#xque a');await p.waitForFunction(k=>!document.querySelector('#p-xifres').hidden&&document.querySelectorAll('#xeq fieldset').length===k,n);
+   const T=Array(n).fill(0);let propies=0;
+   for(let i=0;i<8;i++){const q=X.get(await p.textContent('#xq'));if(!q){P.push(`${nom} ${on}: pregunta desconeguda`);break}
+    if((q.n||3)>v)P.push(`${nom} ${on}: surt una pregunta d'un nivell més alt`);if((q.n||3)===v)propies++;if(v===3){if(vistes.has(q.id))P.push(`${nom} ${on}: es repeteix «${q.id}» abans que surtin totes`);vistes.add(q.id)}
+    if((await p.textContent('#p-xifres')).includes(q.diu))P.push(`${nom} ${on}: l'explicació es veu abans de comprovar`);
+    // El primer equip encerta, el segon fa el doble, el tercer, el triple, i el quart no contesta
+    const an=q.u==='any',g=[q.x,an?q.x+20:q.x*2,an?q.x+60:q.x*3].slice(0,n),esc=x=>String(+x.toFixed(6)).replace('.',',');
+    for(const [j,x] of g.entries()){const m=await p.locator(`#xeq select[data-j="${j}"]`).count()&&x>=1e6?1e6:1;await p.fill(`#xeq input[data-j="${j}"]`,esc(x/m));if(m>1)await p.selectOption(`#xeq select[data-j="${j}"]`,String(m))}
+    T[0]+=5;if(n>2)T[1]++;await p.click('#xpro');if(!await p.isVisible('#xval')||!(await p.textContent('#xdiu')).startsWith(q.diu)||!await p.locator('#xfon a[href^="https://"]').count())P.push(`${nom} ${on}: falta la resposta, l'explicació o la font de «${q.id}»`);
+    const t=await p.$$eval('#xeq legend b',b=>b.map(x=>+x.textContent));if(t.join()!==T.join())P.push(`${nom} ${on}: els punts són ${t} i haurien de ser ${T} («${q.id}»)`);
+    const s=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);if(s>1)P.push(`${nom} ${on}: la pàgina surt ${s} píxels per la dreta a «${q.id}»`);
+    if(i<7)await p.click('#xseg')}
+   if(propies<(v===3?8:4))P.push(`${nom} ${on}: hi ha massa poques preguntes del nivell`);if(!/Guanya l'equip lila/.test(await p.textContent('#xft')))P.push(`${nom} ${on}: no guanya qui té més punts`)}
+  await torna('#xfi','xrei','#xeq input',3);
+  // Empat, corregir, i una partida que es recupera en tornar a obrir la pàgina
+  on='#xifres, correcció';await p.fill('#xeq input[data-j="0"]','hola');await p.click('#xpro');if(await p.isVisible('#xres'))P.push(`${nom} ${on}: accepta una resposta que no és un número`);
+  for(const j of [0,1,2])await p.fill(`#xeq input[data-j="${j}"]`,'3');await p.click('#xpro');const t=await p.$$eval('#xeq legend b',b=>b.map(x=>+x.textContent));if(new Set(t).size!==1||t[0]<3)P.push(`${nom} ${on}: un empat no dona els mateixos punts a tothom`);
+  await p.click('#xcor');if(await p.isVisible('#xres')||await p.inputValue('#xeq input[data-j="1"]')!=='3')P.push(`${nom} ${on}: «Corregeix» no deixa canviar la xifra`);await p.click('#xpro');const q=await p.textContent('#xq');await p.reload();await p.waitForSelector('#xeq fieldset');if(await p.textContent('#xq')!==q||!await p.isVisible('#xres'))P.push(`${nom} ${on}: la partida es perd en tornar a obrir la pàgina`);
+  await p.click('#xseg');const q1=await p.textContent('#xq');await p.click('#xalt');if(await p.textContent('#xq')===q1)P.push(`${nom} ${on}: «Canvia la pregunta» no la canvia`);
+  on='#xifres, compte enrere';const g=await c.newPage();await g.clock.install();await g.goto(U+'#xifres');await g.waitForSelector('#xeq input');const rel=()=>g.textContent('#xtem');await g.clock.runFor(4000);if(await rel()!=='1:00')P.push(`${nom} ${on}: no comença aturat a 1:00`);
+  await g.click('#xtpt [data-t="15"]');if(await rel()!=='1:15')P.push(`${nom} ${on}: no es pot allargar`);await g.click('#xtpt [data-t="-15"]');
+  await g.click('#xten');await g.clock.runFor(20000);await g.click('#xinb');await g.clock.runFor(9000);if(!/3 punts/.test(await g.textContent('#xins')))P.push(`${nom} ${on}: falten les instruccions`);await g.click('#xins .ab');if(!/^0:(39|4[01])$/.test(await rel()))P.push(`${nom} ${on}: no baixa bé (${await rel()})`);await g.clock.runFor(42000);if(await rel()!=='0:00'||!/acabat el temps/.test(await g.textContent('#xavis')))P.push(`${nom} ${on}: no avisa quan s'acaba`);await g.close()}
  await c.close()}));
 await b.close();srv.close();
 if(P.length){console.log(`EL WEB TÉ ${P.length} PROBLEMES:\n- `+[...new Set(P)].join('\n- '));process.exitCode=1}

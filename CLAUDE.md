@@ -18,6 +18,7 @@ Web en català amb notícies científiques per a 3r d'ESO. GitHub Pages publica 
 | `dades/joc.json` | Paraules del joc i calendari | Tu afegeixes paraules al final. El calendari el fa `eines/joc.mjs` |
 | `dades/jocs.json` | «Connexions» i «Ordena el procés», i el calendari | Tu afegeixes jocs al final de cada llista. El calendari el fa `eines/joc.mjs` |
 | `dades/aula.json` | Les paraules de «ARN missatger», el joc per equips | Només si el professor ho demana |
+| `dades/xifres.json` | Les preguntes d'«Ull clínic», l'altre joc per equips | Només si el professor ho demana |
 | `dades/dibuixos.json` | Dibuixos i formes nous | Només s'hi afegeix |
 | `dades/sinapsi.json`, `logos/` | L'apartat Sinapsi: canals, pòdcasts, llibres, articles i revistes, amb els seus logos i portades | Només si el professor ho demana |
 | `dades/index.json`, `dades/cerca.json` | Resum i cerca | **Mai a mà.** Els fa `eines/index.mjs` |
@@ -169,6 +170,17 @@ Ho va demanar en David: jocs per equips, amb el projector i les tauletes de l'es
 - Les paraules són a `dades/aula.json`, repartides pels cinc blocs: `"bloc":[["Paraula","definició"]]`. Amb un `4` al final (`["Al·lel","...",4]`) són de 4t d'ESO (genètica, evolució i alguna de massa difícil per a 3r) i amb un `5`, de batxillerat. Cada nivell fa servir les seves i les dels anteriors, mai les d'un de més alt (`DEBLOC` i `PROPIES`, a `web.js`). A cada bloc n'hi ha d'haver almenys 30 per a 3r. En David vol que siguin **de la temàtica del web i del currículum de Catalunya** (Decret 175/2022 per a l'ESO i Decret 171/2022 per a batxillerat), en tres nivells. Són a part de «Paraules de la setmana»: canviar una llista no canvia l'altra. **No cal afegir-n'hi a cada edició.** No hi poden anar «virus», que és la casella que fa perdre, ni paraules que puguin incomodar algú davant de la classe. `comprova.mjs` les revisa.
 - El projector no pot ensenyar mai el mapa abans d'acabar. `prova-web.mjs` ho comprova i juga sencera cada versió, amb el projector i la tauleta.
 
+### Ull clínic
+
+El segon joc de «Jocs a l'aula». Ho va demanar en David: una pregunta que es respon amb un número, i **guanya punts qui s'hi acosta més**. A `#ull` hi ha l'explicació i la tria d'equips, nivell i temps, i a `#xifres`, la partida. Només cal el projector: els equips escriuen la xifra en un paper i l'ensenyen alhora.
+
+- Vuit preguntes per partida. 3 punts a qui s'hi acosta més, 1 al segon si són tres equips o més, i 2 de propina a qui la clava (10 % o menys; als anys, dos anys o menys). Si empaten, tots cobren igual. Ho fa `puntua()`, a `web.js`.
+- A partir de 10.000 (`GRAN`), compta **quantes vegades** se n'allunyen i no la resta. Amb la resta, a «quantes cèl·lules té el cos» guanyaria qui digués 1 abans que qui digués el triple.
+- Les preguntes són a `dades/xifres.json`, repartides pels cinc blocs: `{"id","q":"Quants...?","x":valor,"r":[mínim,màxim],"u":"unitat","n":4 o 5,"est":1,"diu":"explicació","f":["font","https://..."]}`. `r`, `n` i `est` són opcionals: `r`, si la font dona un interval; `n`, si és de 4t (4) o de batxillerat (5); `est`, si és una estimació, i llavors el joc ho diu. `u` és `any`, `%` o `de cada 100` quan toca.
+- **Cada xifra ha de sortir de la font enllaçada.** Res de pesos, calories ni dietes. Les dades que canvien cada any porten l'any a la pregunta.
+- Les regles només s'escriuen a `#ull`: la finestra «Instruccions» les copia. No es repeteix cap pregunta en aquell aparell fins que han sortit totes. `prova-web.mjs` en juga partides senceres i calcula els punts a part.
+- La vista prèvia porta a sota de `#ull` la llista de totes les preguntes, que els alumnes no veuen.
+
 ### Paraules de la setmana
 
 A `dades/joc.json`. Afegeix al final de `paraules`: `["paraula","definició","AAAA-MM-DD"]`, amb la data de l'edició. De 5 a 8 lletres, sense ç, l·l, espais ni guions. La definició no pot contenir la paraula. Màxim 3 per edició: surten la setmana següent, quan els alumnes ja han llegit la notícia. No canviïs mai l'ordre ni les setmanes a mà.
@@ -182,7 +194,7 @@ node eines/index.mjs                     refà l'índex, la cerca i el segell de
 node eines/comprova.mjs AAAA-MM-DD       revisa les dades
 node eines/prova-web.mjs AAAA-MM-DD DIR  obre el web en mòbil i ordinador i en desa captures a DIR
 node eines/prova-web.mjs AAAA-MM-DD --public   el mateix, amb el web ja publicat
-node eines/enllacos.mjs AAAA-MM-DD       obre els enllaços i mira si algun estudi s'ha retirat (--tots, tot el web)
+node eines/enllacos.mjs AAAA-MM-DD       obre els enllaços i mira si algun estudi s'ha retirat (--tots, tot el web; --xifres, les fonts d'«Ull clínic»)
 node eines/enllacos.mjs --vist ADREÇA "què hi surt" [DATA]   apunta un enllaç que has obert amb WebFetch
 node eines/empaqueta.mjs SORTIDA AAAA-MM-DD   vista prèvia en un sol fitxer
 ```

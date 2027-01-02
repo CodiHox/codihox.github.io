@@ -122,6 +122,16 @@ const J=L.llegeix('dades/joc.json'),pj=new Map(J.paraules.map(p=>[p[0],p]));
    if(p[0].length>18||p[0].split(' ').some(x=>x.length>11))err(o,'no hi cap: màxim 18 lletres, i 11 per paraula');
    if(p[1].length>110)err(o,'definició massa llarga (màxim 110 lletres)');if(RegExp('(^|[^a-z])'+w+'([^a-z]|$)').test(norm(p[1])))err(o,'la definició conté la paraula')}}}
 
+// Jocs a l'aula: les preguntes d'«Ull clínic», cadascuna amb la seva font
+{const A=L.llegeix('dades/xifres.json'),v=new Set,w=new Set,R=L.registre(),T=Object.values(A).flat();if(!igual(Object.keys(A),L.BLOCS))err('xifres','els blocs han de ser els cinc del web, en el mateix ordre');
+ for(const [n,min] of [[3,24],[4,8],[5,8]]){const k=T.filter(p=>(p.n||3)===n).length;if(k<min)err('xifres',`hi ha ${k} preguntes del nivell ${n}, i en calen almenys ${min}`)}
+ for(const p of T){const o=`xifra «${p.id}»`;camps(o,p,['id','q','x','u','diu','f'],['r','n','est']);net(o,[p.q,p.diu,p.u]);
+  if(!/^[a-z0-9-]+$/.test(p.id)||v.has(p.id))err(o,'el nom ha de ser únic, en minúscules, sense accents i amb guions');v.add(p.id);if(w.has(norm(p.q)))err(o,'la pregunta està repetida');w.add(norm(p.q));
+  if(!txt(p.q)||!p.q.endsWith('?')||p.q.length>110)err(o,'la pregunta ha d\'acabar amb ? i fer com a màxim 110 lletres');if(!txt(p.diu)||p.diu.length>160)err(o,'l\'explicació ha de fer com a màxim 160 lletres');
+  if(!(p.x>0)||!txt(p.u)||p.n!==undefined&&p.n!==4&&p.n!==5||p.est!==undefined&&p.est!==1)err(o,'«x», «u», «n» o «est» no són correctes');
+  if(p.r&&!(p.r.length===2&&p.r[0]<p.r[1]&&p.r[0]<=p.x&&p.x<=p.r[1]))err(o,'l\'interval «r» ha de ser [mínim, màxim] i contenir «x»');
+  fonts(o,[p.f],1);if(!R[p.f?.[1]])av(o,`font sense confirmar: ${p.f?.[1]}. Executa eines/enllacos.mjs --xifres`)}}
+
 // Connexions i «Ordena el procés»
 const JX=L.llegeix('dades/jocs.json');
 {const adreces=new Set(['#noticies','#debat','#glossari',...E.flatMap(d=>['#debat-'+d.id,...d.noticies.map((_,i)=>`#n-${d.id}-${i+1}`)]),...Object.keys(F).map(k=>'#paraula-'+k)]);

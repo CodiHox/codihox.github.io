@@ -1,6 +1,7 @@
 // Obre tots els enllaços en un navegador de debò, apunta els que funcionen i mira si algun estudi s'ha retirat.
 // Ús: node eines/enllacos.mjs AAAA-MM-DD        una edició i les seves fitxes
 //     node eines/enllacos.mjs --tots            tot el web
+//     node eines/enllacos.mjs --xifres          les fonts de les xifres d'«Ull clínic»
 //     node eines/enllacos.mjs --vist ADREÇA "què hi surt" [AAAA-MM-DD]   apunta un enllaç que has obert tu amb una altra eina
 //       Si l'eina t'ha donat una còpia desada, posa-hi la data de la còpia, no la d'avui. Sense data, no compta.
 // El registre és revisio/enllacos.json. comprova.mjs no deixa passar cap edició amb un enllaç que no hi sigui.
@@ -8,19 +9,19 @@ import {execFile,execSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {promisify} from 'node:util';
 import {join} from 'node:path';
-import {edicions,fitxes,doi,avui,enllacosDe,registre,desaRegistre} from './lib.mjs';
+import {edicions,fitxes,doi,avui,enllacosDe,enllacosXifres,registre,desaRegistre} from './lib.mjs';
 const run=promisify(execFile),args=process.argv.slice(2),a=args[0],REG=registre(),dorm=ms=>new Promise(r=>setTimeout(r,ms));
 
 if(a==='--vist'){
- const [,u,t,quan=avui()]=args,hi=edicions().some(d=>enllacosDe(d).some(x=>x.url===u));
- if(!hi||!t?.trim()){console.log(hi?'Falta dir què hi surt':'Aquesta adreça no és a cap edició');process.exit(2)}
+ const [,u,t,quan=avui()]=args,hi=[...edicions().flatMap(d=>enllacosDe(d)),...enllacosXifres()].some(x=>x.url===u);
+ if(!hi||!t?.trim()){console.log(hi?'Falta dir què hi surt':'Aquesta adreça no és a cap edició ni a les xifres');process.exit(2)}
  if(!/^\d{4}-\d\d-\d\d$/.test(quan)||quan>avui()){console.log('La data ha de ser AAAA-MM-DD i no pot ser futura');process.exit(2)}
  if(REG[u]?.data>quan){console.log(`Ja s'havia vist més tard, el ${REG[u].data}. No canvia res.`);process.exit(0)}
  REG[u]={data:quan,com:'vist',titol:t.trim()};desaRegistre(REG);console.log(`Apuntat, vist el ${quan}: ${u}`);process.exit(0)}
 
 const E=edicions().filter(d=>a==='--tots'||d.id===a);
-if(!E.length){console.log('Digues una edició (AAAA-MM-DD) o --tots');process.exit(2)}
-const L=new Map;for(const x of E.flatMap(d=>enllacosDe(d))){const y=L.get(x.url)||{...x,on:[]};if(!y.on.includes(x.on))y.on.push(x.on);L.set(x.url,y)}
+if(!E.length&&a!=='--xifres'){console.log('Digues una edició (AAAA-MM-DD), --tots o --xifres');process.exit(2)}
+const L=new Map;for(const x of [...E.flatMap(d=>enllacosDe(d)),...(a==='--xifres'?enllacosXifres():[])]){const y=L.get(x.url)||{...x,on:[]};if(!y.on.includes(x.on))y.on.push(x.on);L.set(x.url,y)}
 
 const curl=async(u,...o)=>{try{const {stdout}=await run('curl',['-sL','-m','25','--compressed','-w','\n%{http_code} %{content_type}',...o,'--',u],{maxBuffer:5e7});const i=stdout.lastIndexOf('\n'),[c,t='']=stdout.slice(i+1).split(' ');return {codi:+c,tipus:t,text:stdout.slice(0,i)}}catch{return {codi:0,tipus:'',text:''}}};
 // Fitxes oficials de PubMed i PubMed Central: la web bloqueja els programes, però el seu servei de dades diu si existeixen.
@@ -69,7 +70,7 @@ const corre=async(q,n,pausa)=>Promise.all(Array.from({length:n},async()=>{for(le
  if(q1==='FALLA')delete REG[x.url];
  await dorm(pausa)}}));
 await Promise.all([corre(cua,4,0),corre(wiki,1,400)]);await nav.close();
-if(a==='--tots')for(const u of Object.keys(REG))if(!L.has(u))delete REG[u];
+if(a==='--tots')for(const u of Object.keys(REG))if(!L.has(u)&&!enllacosXifres().some(x=>x.url===u))delete REG[u];
 desaRegistre(REG);
 const pendents=R['A MÀ'].filter(([x])=>REG[x.url]?.data!==avui_);
 console.log(`OBERTS I BÉ: ${R['BÉ'].length} de ${L.size}`);

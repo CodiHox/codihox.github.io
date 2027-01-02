@@ -27,6 +27,8 @@ export const enllacosDe=(d,F=Object.values(fitxes()))=>[
  ...['mite','dilema'].flatMap(k=>(d[k]?.fonts||[]).map(f=>({url:f[1],titol:f[0],on:`${d.id} ${k}`}))),
  ...d.noticies.flatMap((n,i)=>[...n.fonts.map(f=>({url:f[1],titol:f[0],on:`${d.id} notícia ${i+1}`})),
   ...n.glossari.flatMap(g=>F.filter(f=>f.paraula===g[0]).map(f=>({url:f.v[1],titol:f.v[0],on:`fitxa ${f.paraula}`})))])];
+// Les fonts de les xifres d'«Ull clínic», el joc per equips
+export const enllacosXifres=()=>Object.values(llegeix('dades/xifres.json')).flat().map(p=>({url:p.f[1],titol:p.f[0],on:`xifra ${p.id}`}));
 // Registre d'enllaços confirmats: {adreça:{data, com:"obert"|"vist", titol}}
 const REGISTRE='revisio/enllacos.json';
 export const registre=()=>existsSync(cami(REGISTRE))?llegeix(REGISTRE):{};
