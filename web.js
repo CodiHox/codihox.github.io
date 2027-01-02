@@ -202,19 +202,25 @@ const MAXT=2,estatA=()=>{let t=AX.primer,v=null,k=0,tn=0;const q=[...AX.q],fora=
 const clauA=(v,n)=>`aula-${v}${n}`,desaV=(v,n)=>{try{localStorage.setItem('aula-v',`${v}${n}`)}catch{}},desaJ=()=>{desaA(clauA(AX.cv,AX.n),AX);desaV(AX.cv,AX.n)};
 const novaA=(v,n)=>{let c;do c=`${v}${n}`+String(Math.floor(Math.random()*1000)).padStart(3,'0');while(c===AX?.c);AX={...taulerA(c),g:[],sel:-1};desaJ();$('aavis').textContent='';pausaT();pintaA()};
 // Compte enrere de cada torn. Comença aturat, perquè els guies tinguin temps d'obrir el mapa. Es torna a omplir a cada torn i, si s'acaba, el torn passa sol. No corre si la pàgina no es veu ni mentre es llegeixen les instruccions.
+// Finestres de la partida. A «Opcions», cada botó la tanca i fa la feina, menys «Partida nova», que abans demana confirmació
+const finestra=(q,obre)=>{const d=$(q);$(obre).addEventListener('click',()=>d.showModal());d.addEventListener('click',v=>{const b=v.target.closest('button');if(v.target===d||b&&(b.matches('.tanca')||d.matches('.opc')&&!/nou$/.test(b.id)))d.close()},true);addEventListener('hashchange',()=>d.close())};
+// «TEMPS!» en gran quan s'acaba el compte enrere. Va dins de la sala perquè també es vegi a pantalla completa. Mentre hi és, o amb una finestra oberta, el temps no corre
+const CRIT=document.createElement('div');CRIT.className='crit';CRIT.setAttribute('aria-hidden','true');CRIT.innerHTML='<svg viewBox="0 0 120 120"><path d="M28 104l-10 12M92 104l10 12" stroke="#ffe14d" stroke-width="9" stroke-linecap="round"/><path d="M12 40A24 24 0 0 1 44 14M108 40A24 24 0 0 0 76 14" fill="none" stroke="#f7a9bf" stroke-width="13" stroke-linecap="round"/><circle cx="60" cy="66" r="42" fill="#fff" stroke="#ffe14d" stroke-width="9"/><path d="M60 42v24l16 10" fill="none" stroke="#2a1446" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>TEMPS!</b>';
+let crT=0;const crida=q=>{clearTimeout(crT);CRIT.remove();$(q).append(CRIT);crT=setTimeout(()=>CRIT.remove(),2400)},aturat=()=>CRIT.isConnected||!!document.querySelector('dialog[open]');
+finestra('atw','atb');finestra('aop','aob');finestra('xtw','xtb');finestra('xop','xob');$('aop').addEventListener('close',()=>{segur=0;$('anou').textContent='Partida nova'});$('xop').addEventListener('close',()=>{seguX=0;$('xnou').textContent='Partida nova'});
 // TEMPS són els segons de cada torn. El tria cada grup, a #arn o durant la partida, de TMIN a TMAX i de PAS en PAS. Queda desat en aquell aparell.
 const TMIN=30,TMAX=300,PAS=15,min=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;let TEMPS=90;try{const s=+localStorage.getItem('aula-durada');if(s>=TMIN&&s<=TMAX&&s%PAS===0)TEMPS=s}catch{}
 let TQ=TEMPS,TC='',corre=false,ult=0,ambT=true;try{ambT=localStorage.getItem('aula-temps')!=='no'}catch{}
-const pintaT=()=>{for(const q of document.querySelectorAll('.tpt')){q.querySelector('output').textContent=min(TEMPS);for(const b of q.querySelectorAll('button'))b.disabled=+b.dataset.t<0?TEMPS<=TMIN:TEMPS>=TMAX}for(const b of $('ate').children)b.setAttribute('aria-pressed',(b.dataset.t==='si')===ambT);$('atp').hidden=!ambT;if(!AX)return;
- const fi=estatA().v!=null,s=Math.ceil(TQ);$('atem').hidden=$('aten').hidden=$('atpt').hidden=fi||!ambT;$('atre').hidden=fi;$('atem').textContent=min(s);$('atem').className=corre&&s<=10?'poc':'';$('aten').textContent=corre?'Atura el temps':'Engega el temps';$('atre').textContent=ambT?'Juga sense temps':'Juga amb temps'};
+const pintaT=()=>{for(const q of document.querySelectorAll('.atp')){q.hidden=!ambT;q.querySelector('output').textContent=min(TEMPS);for(const b of q.querySelectorAll('button'))b.disabled=+b.dataset.t<0?TEMPS<=TMIN:TEMPS>=TMAX}for(const b of document.querySelectorAll('.ate button'))b.setAttribute('aria-pressed',(b.dataset.t==='si')===ambT);if(!AX)return;
+ const fi=estatA().v!=null,s=Math.ceil(TQ);$('atem').hidden=$('aten').hidden=fi||!ambT;$('atb').hidden=fi;$('atem').textContent=min(s);$('atem').className=corre&&s<=10?'poc':'';$('aten').textContent=corre?'Atura el temps':'Engega el temps'};
 const pausaT=()=>{corre=false;TC=''};
 const passaA=t=>{AX.g.push(-1);AX.sel=-1;desaJ();$('aavis').textContent=t;pintaA()};
-setInterval(()=>{const ara=Date.now(),d=Math.min(ara-ult,1000)/1000;ult=ara;if(!corre||!ambT||document.hidden||$('p-taula').hidden||$('ains').open)return;TQ-=d;if(TQ<=0)passaA(`S'ha acabat el temps de l'equip ${EQ[estatA().t]}.`);else pintaT()},200);
+setInterval(()=>{const ara=Date.now(),d=Math.min(ara-ult,1000)/1000;ult=ara;if(!corre||!ambT||document.hidden||$('p-taula').hidden||aturat())return;TQ-=d;if(TQ<=0){crida('sala');passaA(`S'ha acabat el temps de l'equip ${EQ[estatA().t]}.`)}else pintaT()},200);
 $('aten').addEventListener('click',()=>{corre=!corre;pintaT()});
 const posaT=x=>{if(x===ambT)return;ambT=x;corre=false;TQ=TEMPS;try{localStorage.setItem('aula-temps',ambT?'si':'no')}catch{}pintaT()};
-$('atre').addEventListener('click',()=>posaT(!ambT));$('ate').addEventListener('click',v=>{const b=v.target.closest('button');if(b)posaT(b.dataset.t==='si')});
+for(const q of document.querySelectorAll('.ate'))q.addEventListener('click',v=>{const b=v.target.closest('button');if(b)posaT(b.dataset.t==='si')});
 // Canviar el temps també canvia el del torn que s'està jugant, però mai no l'acaba de cop: com a mínim hi queden 10 segons, o els que ja hi havia si en quedaven menys
-for(const q of document.querySelectorAll('.tpt'))q.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;const a=TEMPS;TEMPS=Math.min(TMAX,Math.max(TMIN,a+ +b.dataset.t));TQ=Math.min(TEMPS,Math.max(Math.min(TQ,10),TQ+TEMPS-a));ambT=true;try{localStorage.setItem('aula-durada',TEMPS);localStorage.setItem('aula-temps','si')}catch{}pintaT()});
+for(const q of document.querySelectorAll('.atp'))q.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;const a=TEMPS;TEMPS=Math.min(TMAX,Math.max(TMIN,a+ +b.dataset.t));TQ=Math.min(TEMPS,Math.max(Math.min(TQ,10),TQ+TEMPS-a));ambT=true;try{localStorage.setItem('aula-durada',TEMPS);localStorage.setItem('aula-temps','si')}catch{}pintaT()});
 pintaT();
 // Instruccions, en una finestra a sobre del tauler. Es tanca amb el botó, amb Esc, tocant a fora o canviant de pàgina.
 $('ainb').addEventListener('click',()=>{$('ains').showModal();$('ains').scrollTop=0});
@@ -241,7 +247,7 @@ $('ata').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)r
  $('ata').querySelector(`[data-i="${i}"]`).focus({preventScroll:true})});
 $('apas').addEventListener('click',()=>passaA(''));
 $('ades').addEventListener('click',()=>{AX.g.pop();AX.sel=-1;desaJ();$('aavis').textContent='S\'ha desfet l\'última jugada';pintaA()});
-$('anou').addEventListener('click',()=>{if(AX.g.length&&estatA().v==null&&!segur){segur=1;$('anou').textContent='Segur? Es perdrà aquesta';return}novaA(AX.cv,AX.n)});
+$('anou').addEventListener('click',()=>{if(AX.g.length&&estatA().v==null&&!segur){segur=1;$('anou').textContent='Segur? Es perdrà aquesta';return}$('aop').close();novaA(AX.cv,AX.n)});
 $('acop').addEventListener('click',()=>copia(`Codi Hox, ARN missatger, ${CURS[AX.cv].replace('B','b')}, ${AX.n} equips, partida ${AX.c}\nGuanya l'equip ${EQ[estatA().v]}\n`+AX.g.filter(x=>x>=0).map(x=>['🟪','🟨','🟩','🟦','⬜','🦠'][AX.mapa[x]]).join(''),'aavis'));
 reinicia('arei',()=>{pausaT();AX.g=[];AX.sel=-1;desaJ();$('aavis').textContent='';pintaA()});
 $('aadr').textContent=DINS?'Guies: «Jocs», «ARN missatger», «Guia»':'Guies: '+location.host+'/#guia';
@@ -253,7 +259,7 @@ $('gfor').addEventListener('submit',v=>{v.preventDefault();const c=$('gnum').val
 $('gta').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;const i=+b.dataset.i,k=AG.g.indexOf(i);k<0?AG.g.push(i):AG.g.splice(k,1);desaA('guia-set',AG);pintaG();$('gta').querySelector(`[data-i="${i}"]`).focus({preventScroll:true})});
 $('gama').addEventListener('click',()=>{AG.amagat=!AG.amagat;pintaG()});
 $('gcan').addEventListener('click',()=>{AG=null;try{localStorage.removeItem('guia-set')}catch{}pintaG();$('gnum').focus()});
-if(DINS){const q=document.createElement('p');q.className='prv';q.innerHTML='<b>Només a la vista prèvia.</b> Per fer de guia, obre aquest mateix enllaç en una altra pestanya o en una tauleta, amb el teu compte de Claude, i ves a «Jocs», «ARN missatger», «Guia». Quan sigui al web, els alumnes no necessitaran cap compte.';$('aver').before(q)}
+if(DINS){const q=document.createElement('p');q.className='prv';q.innerHTML='<b>Només a la vista prèvia.</b> Per fer de guia, obre aquest mateix enllaç en una altra pestanya o en una tauleta, amb el teu compte de Claude, i ves a «Jocs», «ARN missatger», «Guia». Quan sigui al web, els alumnes no necessitaran cap compte.';$('abox').before(q)}
 // Exemples de l'explicació i de la pantalla del guia. Sempre el mateix tauler inventat, amb 9 paraules liles i 8 de grogues: el guia lila diu «Sang, 2» per «Cor» i «Vena». Totes les paraules són curtes, perquè es llegeixin al mòbil.
 {const X='Grip1 Cor0 Lupa4 Gen0 Sabó1 Nas4 Son1 Pulmó5 Tendó0 Fong1 Vena0 Midó4 Fibra1 Crani0 Taula4 Dieta1 Retina0 Aigua4 Febre1 Melic0 Pell0 Font4 Brot1 Model4 Iris0'.split(' ').map(x=>[x.slice(0,-1),+x.at(-1)]),bo=w=>w==='Cor'||w==='Vena',
  cel=(w,c,cl,ex='')=>`<div class="${cl}" style="--l:6;--f:1">${cl?SIG[c]:''}<span>${w}</span>${ex}</div>`;
@@ -288,20 +294,20 @@ const comX=()=>{UX.e=Array.from({length:UX.n},()=>['',1]);desaU();$('xavis').tex
 const recuperaX=(v,n)=>{const s=llegeixA(clauX(v,n)),P=new Map(Object.values(XIF).flat().map(p=>[p.id,p]));if(!s||!Array.isArray(s.q)||s.q.length!==PREG||!s.q.every(x=>P.has(x))||!Array.isArray(s.g)||!s.g.every(g=>Array.isArray(g)&&g.length===n&&g.every(x=>x===null||typeof x==='number'))||!(s.k>=0&&s.k<PREG)||s.g.length<s.k||s.g.length>s.k+1)return novaX(v,n);UX={P,cv:v,n,q:s.q,g:s.g,k:s.k};comX()};
 // Compte enrere: comença aturat i, un cop engegat, torna a córrer sol a cada pregunta nova
 // MINUT són els segons de cada pregunta. Els tria cada grup, a #ull o durant la partida, de 15 en 15, i queden desats en aquell aparell
-let MINUT=60;try{const s=+localStorage.getItem('ull-durada');if(s>=30&&s<=300&&s%15===0)MINUT=s}catch{}
+let MINUT=30;try{const s=+localStorage.getItem('ull-durada');if(s>=15&&s<=300&&s%15===0)MINUT=s}catch{}
 const rell=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 let XT=MINUT,corX=false,ultX=0,temX=true;try{temX=localStorage.getItem('ull-temps')!=='no'}catch{}
 const aturaX=()=>{corX=false;XT=MINUT};
-const pintaR=()=>{for(const q of document.querySelectorAll('.xtp')){q.querySelector('output').textContent=rell(MINUT);for(const b of q.querySelectorAll('button'))b.disabled=+b.dataset.t<0?MINUT<=30:MINUT>=300}for(const b of $('xte').children)b.setAttribute('aria-pressed',(b.dataset.t==='si')===temX);$('xtp').hidden=!temX;if(!UX)return;const v=vistaX(),s=Math.ceil(XT);$('xtem').hidden=$('xtpt').hidden=v||!temX;$('xten').hidden=v||!temX||XT<=0;$('xtre').hidden=v;$('xtem').textContent=rell(s);$('xtem').className='rell'+(s<=10&&(corX||!s)?' poc':'');$('xten').textContent=corX?'Atura el temps':'Engega el temps';$('xtre').textContent=temX?'Juga sense temps':'Juga amb temps'};
-setInterval(()=>{const ara=Date.now(),d=Math.min(ara-ultX,1000)/1000;ultX=ara;if(!corX||document.hidden||$('p-xifres').hidden||$('xins').open)return;XT=Math.max(0,XT-d);if(!XT){corX=false;$('xavis').textContent='S\'ha acabat el temps! Ensenyeu les xifres tots alhora.'}pintaR()},200);
+const pintaR=()=>{for(const q of document.querySelectorAll('.xtp')){q.hidden=!temX;q.querySelector('output').textContent=rell(MINUT);for(const b of q.querySelectorAll('button'))b.disabled=+b.dataset.t<0?MINUT<=15:MINUT>=300}for(const b of document.querySelectorAll('.xte button'))b.setAttribute('aria-pressed',(b.dataset.t==='si')===temX);if(!UX)return;const v=vistaX(),s=Math.ceil(XT);$('xtem').hidden=v||!temX;$('xten').hidden=v||!temX||XT<=0;$('xtb').hidden=v;$('xtem').textContent=rell(s);$('xtem').className='rell'+(s<=10&&(corX||!s)?' poc':'');$('xten').textContent=corX?'Atura el temps':'Engega el temps'};
+setInterval(()=>{const ara=Date.now(),d=Math.min(ara-ultX,1000)/1000;ultX=ara;if(!corX||document.hidden||$('p-xifres').hidden||aturat())return;XT=Math.max(0,XT-d);if(!XT){corX=false;crida('xsala');$('xavis').textContent='S\'ha acabat el temps! Ensenyeu les xifres tots alhora.'}pintaR()},200);
 // Canviar el temps també canvia el de la pregunta que es juga, però no l'acaba de cop
-for(const q of document.querySelectorAll('.xtp'))q.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;const a=MINUT;MINUT=Math.min(300,Math.max(30,a+ +b.dataset.t));XT=Math.min(MINUT,Math.max(Math.min(XT,10),XT+MINUT-a));temX=true;try{localStorage.setItem('ull-durada',MINUT);localStorage.setItem('ull-temps','si')}catch{}pintaR()});
+for(const q of document.querySelectorAll('.xtp'))q.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;const a=MINUT;MINUT=Math.min(300,Math.max(15,a+ +b.dataset.t));XT=Math.min(MINUT,Math.max(Math.min(XT,10),XT+MINUT-a));temX=true;try{localStorage.setItem('ull-durada',MINUT);localStorage.setItem('ull-temps','si')}catch{}pintaR()});
 pintaR();
 // La finestra d'instruccions copia les regles de #ull: només s'han d'escriure en un lloc
 $('xinb').addEventListener('click',()=>{$('xint').replaceChildren(document.querySelector('#p-ull .rega').cloneNode(true));$('xins').showModal();$('xins').scrollTop=0});
 $('xins').addEventListener('click',v=>{if(v.target===$('xins')||v.target.closest('.ab'))$('xins').close()});addEventListener('hashchange',()=>$('xins').close());
 $('xten').addEventListener('click',()=>{corX=!corX;pintaR()});
-const posaX=x=>{if(x===temX)return;temX=x;aturaX();try{localStorage.setItem('ull-temps',temX?'si':'no')}catch{}pintaR()};$('xtre').addEventListener('click',()=>posaX(!temX));$('xte').addEventListener('click',v=>{const b=v.target.closest('button');if(b)posaX(b.dataset.t==='si')});
+const posaX=x=>{if(x===temX)return;temX=x;aturaX();try{localStorage.setItem('ull-temps',temX?'si':'no')}catch{}pintaR()};for(const q of document.querySelectorAll('.xte'))q.addEventListener('click',v=>{const b=v.target.closest('button');if(b)posaX(b.dataset.t==='si')});
 // «Comença la partida» continua la que hi havia a mitges. Si ja s'havia acabat, en fa una de nova
 let comencX=false;$('xque').addEventListener('click',v=>{if(v.target.closest('a'))comencX=true});
 const valorX=j=>{const [t,m]=UX.e[j],n=llegeixN(t);return n==null?null:n*(petita(preg(UX.k))?1:m)};
@@ -317,7 +323,7 @@ const pintaX=()=>{const p=preg(UX.k),v=vistaX(),T=totalX(),fi=v&&UX.k===PREG-1,R
   // La recta: on ha caigut cada equip. Amb les xifres molt grans, cada tros multiplica
   const G=UX.g[UX.k],log=p.x>=GRAN,f=x=>log?Math.log10(Math.max(x,1)):x,c=p.r||[p.x,p.x],z=[...G.filter(x=>x!=null),...c].map(f),lo=Math.min(...z),am=Math.max(...z)-lo,pos=x=>am?(f(x)-lo)/am*100:50;
   $('xlin').innerHTML=`<i class="ver" style="left:${pos(c[0])}%;width:max(8px,${pos(c[1])-pos(c[0])}%)"></i>`+G.map((x,j)=>x==null?'':`<i class="a${j}" style="left:${pos(x)}%">${SIG[j]}</i>`).join('')}
- $('xpro').hidden=v;$('xseg').hidden=!v||fi;$('xcor').hidden=!v;$('xalt').hidden=v;$('xfi').hidden=!fi;$('xnou').hidden=fi;pintaR();
+ $('xpro').hidden=v;$('xseg').hidden=!v||fi;$('xcor').hidden=!v;$('xalt').hidden=v;$('xfi').hidden=!fi;pintaR();
  if(fi){const m=Math.max(...T),W=EQ.filter((_,j)=>T[j]===m);$('xft').textContent=W.length>1?`Empat entre ${W.slice(0,-1).join(', ')} i ${W.at(-1)}!`:`Guanya l'equip ${W[0]}!`;$('xfl').innerHTML=T.map((t,j)=>[t,j]).sort((a,b)=>b[0]-a[0]).map(([t,j])=>`<li class="a${j}">${SIG[j]}Equip ${EQ[j]}: ${t} ${t===1?'punt':'punts'}</li>`).join('')}};
 $('xeq').addEventListener('input',v=>{const j=v.target.dataset.j;if(j==null)return;UX.e[j][v.target.matches('select')?1:0]=v.target.matches('select')?+v.target.value:v.target.value;$('xeq').querySelector(`[data-l="${j}"]`).textContent=llegida(j)});
 // En copiar les xifres, la tecla de retorn passa a l'equip següent que encara no en té
@@ -329,7 +335,7 @@ $('xfor').addEventListener('submit',v=>{v.preventDefault();if(vistaX())return;co
 $('xseg').addEventListener('click',()=>{const c=UX.seguit;UX.k++;comX();if(c&&temX){corX=true;pintaR()}$('xq').focus({preventScroll:true});$('xpre').scrollIntoView({block:'nearest'})});
 $('xcor').addEventListener('click',()=>{UX.g.pop();desaU();$('xavis').textContent='Corregiu la xifra i torneu a comprovar.';aturaX();pintaX()});
 $('xalt').addEventListener('click',()=>{const p=preg(UX.k);apuntaX(p.id);const T=triaX(UX.cv,UX.q),x=T.find(y=>niv({2:y.n})===niv({2:p.n}))||T[0];if(!x)return;UX.q[UX.k]=x.id;const c=corX;comX();if(c)corX=true;pintaR();$('xq').focus({preventScroll:true})});
-$('xnou').addEventListener('click',()=>{if(UX.g.length&&!seguX){seguX=1;$('xnou').textContent='Segur? Es perdrà aquesta';return}novaX(UX.cv,UX.n)});
+$('xnou').addEventListener('click',()=>{if(UX.g.length&&!seguX){seguX=1;$('xnou').textContent='Segur? Es perdrà aquesta';return}$('xop').close();novaX(UX.cv,UX.n)});
 $('xcop').addEventListener('click',()=>{const T=totalX();copia(`Codi Hox, Ull clínic, ${CURS[UX.cv].replace('B','b')}\n`+T.map((t,j)=>`${['🟪','🟨','🟩','🟦'][j]} Equip ${EQ[j]}: ${t} ${t===1?'punt':'punts'}`).join('\n'),'xavis')});
 // Com que les respostes ja s'han vist, es torna a començar amb preguntes noves
 reinicia('xrei',()=>novaX(UX.cv,UX.n));
