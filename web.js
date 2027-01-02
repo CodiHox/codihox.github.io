@@ -202,14 +202,14 @@ const MAXT=2,estatA=()=>{let t=AX.primer,v=null,k=0,tn=0;const q=[...AX.q],fora=
 const clauA=(v,n)=>`aula-${v}${n}`,desaV=(v,n)=>{try{localStorage.setItem('aula-v',`${v}${n}`)}catch{}},desaJ=()=>{desaA(clauA(AX.cv,AX.n),AX);desaV(AX.cv,AX.n)};
 const novaA=(v,n)=>{let c;do c=`${v}${n}`+String(Math.floor(Math.random()*1000)).padStart(3,'0');while(c===AX?.c);AX={...taulerA(c),g:[],sel:-1};desaJ();$('aavis').textContent='';pausaT();pintaA()};
 // Compte enrere de cada torn. Comença aturat, perquè els guies tinguin temps d'obrir el mapa. Es torna a omplir a cada torn i, si s'acaba, el torn passa sol. No corre si la pàgina no es veu ni mentre es llegeixen les instruccions.
-// Finestres de la partida. A «Opcions», cada botó la tanca i fa la feina, menys «Partida nova», que abans demana confirmació
-const finestra=(q,obre)=>{const d=$(q);$(obre).addEventListener('click',()=>d.showModal());d.addEventListener('click',v=>{const b=v.target.closest('button');if(v.target===d||b&&(b.matches('.tanca')||d.matches('.opc')&&!/nou$/.test(b.id)))d.close()},true);addEventListener('hashchange',()=>d.close())};
+// La finestra «Temps» de cada joc
+const finestra=(q,obre)=>{const d=$(q);$(obre).addEventListener('click',()=>d.showModal());d.addEventListener('click',v=>{const b=v.target.closest('button');if(v.target===d||b?.matches('.tanca'))d.close()});addEventListener('hashchange',()=>d.close())};
 // «TEMPS!» en gran quan s'acaba el compte enrere. Va dins de la sala perquè també es vegi a pantalla completa. Mentre hi és, o amb una finestra oberta, el temps no corre
 const CRIT=document.createElement('div');CRIT.className='crit';CRIT.setAttribute('aria-hidden','true');CRIT.innerHTML='<svg viewBox="0 0 120 120"><path d="M28 104l-10 12M92 104l10 12" stroke="#ffe14d" stroke-width="9" stroke-linecap="round"/><path d="M12 40A24 24 0 0 1 44 14M108 40A24 24 0 0 0 76 14" fill="none" stroke="#f7a9bf" stroke-width="13" stroke-linecap="round"/><circle cx="60" cy="66" r="42" fill="#fff" stroke="#ffe14d" stroke-width="9"/><path d="M60 42v24l16 10" fill="none" stroke="#2a1446" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>TEMPS!</b>';
 let crT=0;const crida=q=>{clearTimeout(crT);CRIT.remove();$(q).append(CRIT);crT=setTimeout(()=>CRIT.remove(),2400)},aturat=()=>CRIT.isConnected||!!document.querySelector('dialog[open]');
-finestra('atw','atb');finestra('aop','aob');finestra('xtw','xtb');finestra('xop','xob');$('aop').addEventListener('close',()=>{segur=0;$('anou').textContent='Partida nova'});$('xop').addEventListener('close',()=>{seguX=0;$('xnou').textContent='Partida nova'});
+finestra('atw','atb');finestra('xtw','xtb');
 // TEMPS són els segons de cada torn. El tria cada grup, a #arn o durant la partida, de TMIN a TMAX i de PAS en PAS. Queda desat en aquell aparell.
-const TMIN=30,TMAX=300,PAS=15,min=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;let TEMPS=90;try{const s=+localStorage.getItem('aula-durada');if(s>=TMIN&&s<=TMAX&&s%PAS===0)TEMPS=s}catch{}
+const TMIN=15,TMAX=300,PAS=15,min=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;let TEMPS=30;try{const s=+localStorage.getItem('arn-durada');if(s>=TMIN&&s<=TMAX&&s%PAS===0)TEMPS=s}catch{}
 let TQ=TEMPS,TC='',corre=false,ult=0,ambT=true;try{ambT=localStorage.getItem('aula-temps')!=='no'}catch{}
 const pintaT=()=>{for(const q of document.querySelectorAll('.atp')){q.hidden=!ambT;q.querySelector('output').textContent=min(TEMPS);for(const b of q.querySelectorAll('button'))b.disabled=+b.dataset.t<0?TEMPS<=TMIN:TEMPS>=TMAX}for(const b of document.querySelectorAll('.ate button'))b.setAttribute('aria-pressed',(b.dataset.t==='si')===ambT);if(!AX)return;
  const fi=estatA().v!=null,s=Math.ceil(TQ);$('atem').hidden=$('aten').hidden=fi||!ambT;$('atb').hidden=fi;$('atem').textContent=min(s);$('atem').className=corre&&s<=10?'poc':'';$('aten').textContent=corre?'Atura el temps':'Engega el temps'};
@@ -220,19 +220,19 @@ $('aten').addEventListener('click',()=>{corre=!corre;pintaT()});
 const posaT=x=>{if(x===ambT)return;ambT=x;corre=false;TQ=TEMPS;try{localStorage.setItem('aula-temps',ambT?'si':'no')}catch{}pintaT()};
 for(const q of document.querySelectorAll('.ate'))q.addEventListener('click',v=>{const b=v.target.closest('button');if(b)posaT(b.dataset.t==='si')});
 // Canviar el temps també canvia el del torn que s'està jugant, però mai no l'acaba de cop: com a mínim hi queden 10 segons, o els que ja hi havia si en quedaven menys
-for(const q of document.querySelectorAll('.atp'))q.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;const a=TEMPS;TEMPS=Math.min(TMAX,Math.max(TMIN,a+ +b.dataset.t));TQ=Math.min(TEMPS,Math.max(Math.min(TQ,10),TQ+TEMPS-a));ambT=true;try{localStorage.setItem('aula-durada',TEMPS);localStorage.setItem('aula-temps','si')}catch{}pintaT()});
+for(const q of document.querySelectorAll('.atp'))q.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;const a=TEMPS;TEMPS=Math.min(TMAX,Math.max(TMIN,a+ +b.dataset.t));TQ=Math.min(TEMPS,Math.max(Math.min(TQ,10),TQ+TEMPS-a));ambT=true;try{localStorage.setItem('arn-durada',TEMPS);localStorage.setItem('aula-temps','si')}catch{}pintaT()});
 pintaT();
 // Instruccions, en una finestra a sobre del tauler. Es tanca amb el botó, amb Esc, tocant a fora o canviant de pàgina.
 $('ainb').addEventListener('click',()=>{$('ains').showModal();$('ains').scrollTop=0});
 $('ains').addEventListener('click',v=>{if(v.target===$('ains')||v.target.closest('.ab'))$('ains').close()});addEventListener('hashchange',()=>$('ains').close());
 // Cada versió guarda la seva partida: es pot canviar d'una a l'altra sense perdre-la
 const versioA=(v,n)=>{const s=recupera(clauA(v,n));if(!s)return novaA(v,n);AX={...s,sel:-1};desaJ();$('aavis').textContent='';pausaT();pintaA()};
-const pintaA=()=>{const s=estatA(),fi=s.v!=null;segur=0;$('anou').textContent='Partida nova';$('anum').textContent='Partida '+AX.c;$('acur').textContent=CURS[AX.cv]+'. ';
+const pintaA=()=>{const s=estatA(),fi=s.v!=null;segur=0;$('anou').textContent='Partida nova';$('anum').textContent='Partida '+AX.c;$('acur').textContent=CURS[AX.cv];
  $('amar').style.setProperty('--n',AX.n);$('amar').innerHTML=AX.q.map((_,c)=>`<p class="a${c}${s.fora.has(c)?' fora':!fi&&s.t===c?' juga':''}">${SIG[c]}<span>Equip ${EQ[c]}${s.fora.has(c)?', fora':''}</span><b aria-label="en queden ${s.q[c]}">${s.q[c]}</b></p>`).join('');
  $('ator').textContent=fi?`Guanya l'equip ${EQ[s.v]}!`:`Juga l'equip ${EQ[s.t]}`;$('ator').className='a'+(fi?s.v:s.t);
  $('ata').innerHTML=AX.w.map((x,i)=>{const c=AX.mapa[i],o=s.ob.has(i);return casella(x,i,o||fi?`a${c}${o&&fi?' oberta':''}`:'',o||fi?` aria-label="${e(x[0])}, ${DEQUI[c]}"`:` aria-pressed="${AX.sel===i}"`,o||fi?SIG[c]:'')}).join('');
  if(TC!==AX.c+'/'+s.tn){TC=AX.c+'/'+s.tn;TQ=TEMPS}if(fi)corre=false;pintaT();
- $('apas').hidden=fi;$('ades').disabled=!AX.g.length;$('afi').hidden=!fi;
+ $('apas').hidden=fi;$('ades').hidden=!AX.g.length;$('afi').hidden=!fi;
  if(fi){$('aft').textContent=`Guanya l'equip ${EQ[s.v]}!`;$('afp').textContent=(s.q[s.v]?'És l\'únic que no ha destapat el virus. ':'S\'han descobert totes les seves paraules. ')+'Toqueu qualsevol paraula per veure\'n la definició.'}};
 // Quan ja s'han triat els equips i el nivell, en qualsevol ordre, surt el botó per començar i el del guia. «Comença» continua la partida que s'hagi deixat a mitges. Si ja estava acabada, en fa una de nova.
 const triaA=(q,f)=>$(q).addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;for(const x of $(q).children)x.setAttribute('aria-pressed',x===b);f(b.dataset);$('afal').textContent=NA&&CV?'Tot a punt!':`Per començar, trieu ${NA?'el nivell':'els equips'}.`;if(!NA||!CV)return;desaV(CV,NA);$('aque').hidden=false});
@@ -247,10 +247,9 @@ $('ata').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)r
  $('ata').querySelector(`[data-i="${i}"]`).focus({preventScroll:true})});
 $('apas').addEventListener('click',()=>passaA(''));
 $('ades').addEventListener('click',()=>{AX.g.pop();AX.sel=-1;desaJ();$('aavis').textContent='S\'ha desfet l\'última jugada';pintaA()});
-$('anou').addEventListener('click',()=>{if(AX.g.length&&estatA().v==null&&!segur){segur=1;$('anou').textContent='Segur? Es perdrà aquesta';return}$('aop').close();novaA(AX.cv,AX.n)});
+$('anou').addEventListener('click',()=>{if(AX.g.length&&estatA().v==null&&!segur){segur=1;$('anou').textContent='Segur? Es perdrà aquesta';return}novaA(AX.cv,AX.n)});
 $('acop').addEventListener('click',()=>copia(`Codi Hox, ARN missatger, ${CURS[AX.cv].replace('B','b')}, ${AX.n} equips, partida ${AX.c}\nGuanya l'equip ${EQ[estatA().v]}\n`+AX.g.filter(x=>x>=0).map(x=>['🟪','🟨','🟩','🟦','⬜','🦠'][AX.mapa[x]]).join(''),'aavis'));
 reinicia('arei',()=>{pausaT();AX.g=[];AX.sel=-1;desaJ();$('aavis').textContent='';pintaA()});
-$('aadr').textContent=DINS?'Guies: «Jocs», «ARN missatger», «Guia»':'Guies: '+location.host+'/#guia';
 if(document.fullscreenEnabled){$('apan').hidden=false;$('apan').addEventListener('click',()=>(document.fullscreenElement?document.exitFullscreen():$('sala').requestFullscreen()).catch(()=>{$('apan').hidden=true}));document.addEventListener('fullscreenchange',()=>{$('apan').textContent=document.fullscreenElement?'Surt de la pantalla completa':'Pantalla completa'})}
 const pintaG=()=>{$('gmap').hidden=!AG;$('gfor').hidden=!!AG;if(!AG)return;$('gtit').textContent=`Partida ${AG.c}. ${CURS[AG.cv]}, ${['dos','tres','quatre'][AG.n-2]} equips. Comença l'equip ${EQ[AG.primer]}.`;
  $('glle').innerHTML=[...AG.q.map((_,c)=>[c,'Equip '+EQ[c]]),[MUT,'De ningú'],[VIRUS,'El virus']].map(([c,t])=>`<li class="a${c}">${SIG[c]}${t}</li>`).join('');
@@ -265,7 +264,7 @@ if(DINS){const q=document.createElement('p');q.className='prv';q.innerHTML='<b>N
  cel=(w,c,cl,ex='')=>`<div class="${cl}" style="--l:6;--f:1">${cl?SIG[c]:''}<span>${w}</span>${ex}</div>`;
  const fig=(q,t,x)=>{$(q).setAttribute('role','img');$(q).setAttribute('aria-label',t);$(q).innerHTML=x};
  fig('exg','La pantalla del guia: el mapa diu de quin equip és cada paraula. «Cor» i «Vena» són de l\'equip lila, i «Pulmó» és el virus.',`<div class="lle">${[0,1,MUT,VIRUS].map(c=>`<span class="a${c}">${SIG[c]}${c<MUT?'Equip '+EQ[c]:c===MUT?'De ningú':'El virus'}</span>`).join('')}</div><div class="amt mini">${X.map(([w,c])=>cel(w,c,`a${c}${bo(w)?' tria':''}`)).join('')}</div>`);
- fig('ext','La taula de paraules del projector: només es veu el color de «Cor» i «Vena», que l\'equip lila acaba de descobrir. Ara juga l\'equip groc.',`<div class="cap"><span class="a1">Juga l'equip groc</span><span class="hora">1:30</span></div><div class="marc" style="--n:2">${[7,8].map((n,c)=>`<p class="a${c}${c?' juga':''}">${SIG[c]}<span>Equip ${EQ[c]}</span><b>${n}</b></p>`).join('')}</div><div class="amt mini">${X.map(([w,c])=>cel(w,c,bo(w)?'a0':'')).join('')}</div>`);
+ fig('ext','La taula de paraules del projector: només es veu el color de «Cor» i «Vena», que l\'equip lila acaba de descobrir. Ara juga l\'equip groc.',`<div class="cap"><span class="a1">Juga l'equip groc</span><span class="hora">0:30</span></div><div class="marc" style="--n:2">${[7,8].map((n,c)=>`<p class="a${c}${c?' juga':''}">${SIG[c]}<span>Equip ${EQ[c]}</span><b>${n}</b></p>`).join('')}</div><div class="amt mini">${X.map(([w,c])=>cel(w,c,bo(w)?'a0':'')).join('')}</div>`);
  $('exq').innerHTML=X.filter(([w])=>/^(Cor|Vena|Grip|Aigua|Pulmó)$/.test(w)).sort((a,b)=>a[1]-b[1]).map(([w,c])=>cel(w,c,`a${c}`,`<small>${c<MUT?EQ[c]:c===MUT?'de ningú':'virus'}</small>`)).join('')}
 const obreAula=v=>{if(v==='taula'){const d=/^([345])([234])$/.exec(llegeixA('aula-v'))||[0,3,2],[a,n]=NA&&CV?[CV,NA]:[+d[1],+d[2]];if(!AX||AX.cv!==a||AX.n!==n)versioA(a,n);if(comenca&&estatA().v!=null)novaA(a,n);comenca=false}else{AG??=recupera('guia-set');pintaG()}};
 // Jocs a l'aula, «Ull clínic»: a #ull hi ha l'explicació i la tria, i a #xifres, la partida, al projector. Les preguntes són a dades/xifres.json. Les que porten n:4 són de 4t d'ESO i les que porten n:5, de batxillerat.
@@ -335,7 +334,7 @@ $('xfor').addEventListener('submit',v=>{v.preventDefault();if(vistaX())return;co
 $('xseg').addEventListener('click',()=>{const c=UX.seguit;UX.k++;comX();if(c&&temX){corX=true;pintaR()}$('xq').focus({preventScroll:true});$('xpre').scrollIntoView({block:'nearest'})});
 $('xcor').addEventListener('click',()=>{UX.g.pop();desaU();$('xavis').textContent='Corregiu la xifra i torneu a comprovar.';aturaX();pintaX()});
 $('xalt').addEventListener('click',()=>{const p=preg(UX.k);apuntaX(p.id);const T=triaX(UX.cv,UX.q),x=T.find(y=>niv({2:y.n})===niv({2:p.n}))||T[0];if(!x)return;UX.q[UX.k]=x.id;const c=corX;comX();if(c)corX=true;pintaR();$('xq').focus({preventScroll:true})});
-$('xnou').addEventListener('click',()=>{if(UX.g.length&&!seguX){seguX=1;$('xnou').textContent='Segur? Es perdrà aquesta';return}$('xop').close();novaX(UX.cv,UX.n)});
+$('xnou').addEventListener('click',()=>{if(UX.g.length&&!seguX){seguX=1;$('xnou').textContent='Segur? Es perdrà aquesta';return}novaX(UX.cv,UX.n)});
 $('xcop').addEventListener('click',()=>{const T=totalX();copia(`Codi Hox, Ull clínic, ${CURS[UX.cv].replace('B','b')}\n`+T.map((t,j)=>`${['🟪','🟨','🟩','🟦'][j]} Equip ${EQ[j]}: ${t} ${t===1?'punt':'punts'}`).join('\n'),'xavis')});
 // Com que les respostes ja s'han vist, es torna a començar amb preguntes noves
 reinicia('xrei',()=>novaX(UX.cv,UX.n));
@@ -346,7 +345,6 @@ if(DINS)carrega('xifres.json').then(D=>{const q=document.createElement('details'
 const obreX=()=>{const d=/^([345])([234])$/.exec(llegeixA('ull-v'))||[0,3,2],[a,n]=XN&&XV?[XV,XN]:[+d[1],+d[2]];if(!UX||UX.cv!==a||UX.n!==n)recuperaX(a,n);if(comencX&&vistaX()&&UX.k===PREG-1)novaX(a,n);comencX=false};
 // «Pissarra» (#pissarra): la tauleta de cada equip. Ensenya la xifra ben gran, amb el color de l'equip, i algú la copia al projector. No es connecta amb res i només recorda l'equip
 let PE=null,PM=1;try{const s=localStorage.getItem('ull-equip');if(/^[0-3]$/.test(s))PE=+s}catch{}
-$('xadr').textContent=DINS?'Tauletes: «Jocs», «Ull clínic», «Pissarra»':'Tauletes: '+location.host+'/#pissarra';
 $('peq').innerHTML=EQ.map((q,j)=>`<button type="button" class="a${j}" data-j="${j}">${SIG[j]}Equip ${q}</button>`).join('');
 $('pmu').innerHTML=MULT.map(([m,t])=>`<button type="button" data-m="${m}">${t}</button>`).join('');
 // Fins a 9.999, sense punt, perquè pot ser un any. «1 mil» s'escriu 1.000
