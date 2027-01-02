@@ -113,6 +113,21 @@ await Promise.all([['mobil',{viewport:{width:390,height:844},isMobile:true,hasTo
   await g.click('#aten');await g.clock.runFor(30000);if(!/^(1:0[01]|0:59)$/.test(await rel()))P.push(`${nom} ${on}: no baixa bé (${await rel()})`);
   await g.clock.runFor(62000);if(await g.textContent('#ator')===a||!/^1:[23]/.test(await rel()))P.push(`${nom} ${on}: en acabar-se el temps, el torn no passa`);
   await g.click('#atre');if(await g.isVisible('#atem'))P.push(`${nom} ${on}: no es pot treure`);await g.click('#atre');
+  // El temps per torn es tria abans o durant la partida, canvia el del torn que es juga sense acabar-lo de cop, i queda desat
+  on='#taula, temps per torn';const mes=x=>g.click(`#atpt [data-t="${x}"]`);await mes(15);if(await rel()!=='1:45')P.push(`${nom} ${on}: no puja a 1:45 (${await rel()})`);
+  await g.click('#aten');await g.clock.runFor(95000);const b0=await g.textContent('#ator');for(let i=0;i<5;i++)await mes(-15);if(await g.isEnabled('#atpt [data-t="-15"]')||await g.textContent('#ator')!==b0||!/^0:(10|0[89])$/.test(await rel()))P.push(`${nom} ${on}: en abaixar-lo, no deixa acabar el torn (${await rel()})`);
+  await g.clock.runFor(11000);if(await g.textContent('#ator')===b0||!/^0:(30|2\d)$/.test(await rel()))P.push(`${nom} ${on}: el torn següent no fa servir el temps nou (${await rel()})`);
+  // Les instruccions s'obren a sobre del tauler, aturen el temps mentre es llegeixen i es tanquen amb el botó
+  on='#taula, instruccions';const r0=await rel();await g.click('#ainb');await g.clock.runFor(20000);if(!await g.isVisible('#ains')||!/pista el guia/.test(await g.textContent('#ains'))||await rel()!==r0)P.push(`${nom} ${on}: no s'obren bé o el temps no s'atura`);
+  if(await g.$eval('#ains',x=>x.scrollWidth>x.clientWidth+1||[...x.querySelectorAll('li')].some(y=>getComputedStyle(y).textAlign!=='justify')))P.push(`${nom} ${on}: el text no hi cap o no és justificat`);
+  await g.click('#ains .ab');await g.clock.runFor(3000);if(await g.isVisible('#ains')||await rel()===r0)P.push(`${nom} ${on}: no es tanquen o el temps no continua`);
+  await g.reload();await g.waitForSelector('#ata button');if(await rel()!=='0:30')P.push(`${nom} ${on}: el temps triat no queda desat`);
+  await g.goto(U+'#arn');await g.click('#p-arn .tpt [data-t="15"]');if(await g.textContent('#p-arn output')!=='0:45')P.push(`${nom} #arn: no es pot triar el temps`);
+  // També es pot triar jugar sense temps, i «Comença» no obre mai una partida ja acabada
+  await g.click('#ate [data-t="no"]');await g.click('#aver [data-n="2"]');await g.click('#acu [data-v="3"]');await g.click('#aque a[href="#taula"]');await g.waitForSelector('#ata button');if(await g.isVisible('#atem')||await g.isVisible('#atpt'))P.push(`${nom} #arn: «Sense temps» no treu el compte enrere`);
+  const num0=(await g.textContent('#anum')).match(/\d{5}/)[0];await g.evaluate(c=>{const s=JSON.parse(localStorage.getItem('aula-32'));s.g=[...Array(25).keys()];localStorage.setItem('aula-32',JSON.stringify(s))},num0);await g.goto('about:blank');await g.goto(U+'#arn');await g.click('#aver [data-n="2"]');await g.click('#acu [data-v="3"]');await g.click('#aque a[href="#taula"]');await g.waitForSelector('#ata button');if(await g.isVisible('#afi')||(await g.textContent('#anum')).includes(num0))P.push(`${nom} #arn: «Comença» obre una partida acabada`);
+  // Els exemples: el tauler inventat ha de ser com els de debò, sense cap paraula tallada
+  for(const [r,q,k] of [['#arn','#exg .mini',25],['#arn','#ext .mini',25],['#guia','#exq',5]]){await g.goto(U+r);const o=await g.$eval(q,x=>[x.children.length,[...x.children].filter(y=>y.querySelector('span').scrollWidth>y.clientWidth+1).length,x.querySelectorAll('.a0').length]);if(o[0]!==k||o[1]||o[2]!==(q[3]==='g'?9:2))P.push(`${nom} ${r}: l'exemple ${q} no surt bé (${o})`)}
   await g.close()}
  // «Ull clínic»: es juga sencera amb dos, tres i quatre equips, i els punts es calculen a part per comparar-los
  on='#ull';await p.goto('about:blank');await p.goto(U+on);await p.waitForSelector('#xver button');if(await p.isVisible('#xque'))P.push(`${nom} ${on}: es pot començar abans de triar`);
@@ -130,6 +145,8 @@ await Promise.all([['mobil',{viewport:{width:390,height:844},isMobile:true,hasTo
     const s=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);if(s>1)P.push(`${nom} ${on}: la pàgina surt ${s} píxels per la dreta a «${q.id}»`);
     if(i<7)await p.click('#xseg')}
    if(propies<(v===3?8:4))P.push(`${nom} ${on}: hi ha massa poques preguntes del nivell`);if(!/Guanya l'equip lila/.test(await p.textContent('#xft')))P.push(`${nom} ${on}: no guanya qui té més punts`)}
+  on='#ull, tria del temps';await p.goto(U+'#ull');await p.click('#xver [data-n="3"]');await p.click('#xcu [data-v="5"]');await p.click('#xte [data-t="no"]');if(await p.isVisible('#xtp'))P.push(`${nom} ${on}: «Sense temps» no amaga el temps`);await p.click('#xque a');await p.waitForSelector('#xeq input');if(await p.isVisible('#xfi')||await p.isVisible('#xtem'))P.push(`${nom} ${on}: «Comença la partida» no en fa una de nova, sense temps`);
+  await p.evaluate(()=>localStorage.removeItem('ull-temps'));for(let i=0;i<8;i++){await p.fill('#xeq input[data-j="0"]','1');await p.click('#xpro');if(i<7)await p.click('#xseg')}
   await torna('#xfi','xrei','#xeq input',3);
   // Empat, corregir, i una partida que es recupera en tornar a obrir la pàgina
   on='#xifres, correcció';await p.fill('#xeq input[data-j="0"]','hola');await p.click('#xpro');if(await p.isVisible('#xres'))P.push(`${nom} ${on}: accepta una resposta que no és un número`);

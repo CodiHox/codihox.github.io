@@ -201,14 +201,24 @@ const MAXT=2,estatA=()=>{let t=AX.primer,v=null,k=0,tn=0;const q=[...AX.q],fora=
  for(const x of AX.g){if(x<0){passa();continue}const c=AX.mapa[x];ob.add(x);if(c===VIRUS){fora.add(t);passa();if(AX.n-fora.size===1)v=t}else{if(c<MUT&&!--q[c]&&!fora.has(c))v=c;if(v==null&&(c!==t||++k===MAXT))passa()}if(v!=null)break}return {t,v,ob,q,fora,k,tn}};
 const clauA=(v,n)=>`aula-${v}${n}`,desaV=(v,n)=>{try{localStorage.setItem('aula-v',`${v}${n}`)}catch{}},desaJ=()=>{desaA(clauA(AX.cv,AX.n),AX);desaV(AX.cv,AX.n)};
 const novaA=(v,n)=>{let c;do c=`${v}${n}`+String(Math.floor(Math.random()*1000)).padStart(3,'0');while(c===AX?.c);AX={...taulerA(c),g:[],sel:-1};desaJ();$('aavis').textContent='';pausaT();pintaA()};
-// Compte enrere de cada torn. Comença aturat, perquè els guies tinguin temps d'obrir el mapa. Es torna a omplir a cada torn i, si s'acaba, el torn passa sol. No corre si la pàgina no es veu.
-const TEMPS=90;let TQ=TEMPS,TC='',corre=false,ult=0,ambT=true;try{ambT=localStorage.getItem('aula-temps')!=='no'}catch{}
-const pintaT=()=>{const fi=estatA().v!=null,s=Math.ceil(TQ);$('atem').hidden=$('aten').hidden=fi||!ambT;$('atre').hidden=fi;$('atem').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;$('atem').className=corre&&s<=10?'poc':'';$('aten').textContent=corre?'Atura el temps':'Engega el temps';$('atre').textContent=ambT?'Juga sense temps':'Juga amb temps'};
+// Compte enrere de cada torn. Comença aturat, perquè els guies tinguin temps d'obrir el mapa. Es torna a omplir a cada torn i, si s'acaba, el torn passa sol. No corre si la pàgina no es veu ni mentre es llegeixen les instruccions.
+// TEMPS són els segons de cada torn. El tria cada grup, a #arn o durant la partida, de TMIN a TMAX i de PAS en PAS. Queda desat en aquell aparell.
+const TMIN=30,TMAX=300,PAS=15,min=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;let TEMPS=90;try{const s=+localStorage.getItem('aula-durada');if(s>=TMIN&&s<=TMAX&&s%PAS===0)TEMPS=s}catch{}
+let TQ=TEMPS,TC='',corre=false,ult=0,ambT=true;try{ambT=localStorage.getItem('aula-temps')!=='no'}catch{}
+const pintaT=()=>{for(const q of document.querySelectorAll('.tpt')){q.querySelector('output').textContent=min(TEMPS);for(const b of q.querySelectorAll('button'))b.disabled=+b.dataset.t<0?TEMPS<=TMIN:TEMPS>=TMAX}for(const b of $('ate').children)b.setAttribute('aria-pressed',(b.dataset.t==='si')===ambT);$('atp').hidden=!ambT;if(!AX)return;
+ const fi=estatA().v!=null,s=Math.ceil(TQ);$('atem').hidden=$('aten').hidden=$('atpt').hidden=fi||!ambT;$('atre').hidden=fi;$('atem').textContent=min(s);$('atem').className=corre&&s<=10?'poc':'';$('aten').textContent=corre?'Atura el temps':'Engega el temps';$('atre').textContent=ambT?'Juga sense temps':'Juga amb temps'};
 const pausaT=()=>{corre=false;TC=''};
 const passaA=t=>{AX.g.push(-1);AX.sel=-1;desaJ();$('aavis').textContent=t;pintaA()};
-setInterval(()=>{const ara=Date.now(),d=Math.min(ara-ult,1000)/1000;ult=ara;if(!corre||!ambT||document.hidden||$('p-taula').hidden)return;TQ-=d;if(TQ<=0)passaA(`S'ha acabat el temps de l'equip ${EQ[estatA().t]}.`);else pintaT()},200);
+setInterval(()=>{const ara=Date.now(),d=Math.min(ara-ult,1000)/1000;ult=ara;if(!corre||!ambT||document.hidden||$('p-taula').hidden||$('ains').open)return;TQ-=d;if(TQ<=0)passaA(`S'ha acabat el temps de l'equip ${EQ[estatA().t]}.`);else pintaT()},200);
 $('aten').addEventListener('click',()=>{corre=!corre;pintaT()});
-$('atre').addEventListener('click',()=>{ambT=!ambT;corre=false;TQ=TEMPS;try{localStorage.setItem('aula-temps',ambT?'si':'no')}catch{}pintaT()});
+const posaT=x=>{if(x===ambT)return;ambT=x;corre=false;TQ=TEMPS;try{localStorage.setItem('aula-temps',ambT?'si':'no')}catch{}pintaT()};
+$('atre').addEventListener('click',()=>posaT(!ambT));$('ate').addEventListener('click',v=>{const b=v.target.closest('button');if(b)posaT(b.dataset.t==='si')});
+// Canviar el temps també canvia el del torn que s'està jugant, però mai no l'acaba de cop: com a mínim hi queden 10 segons, o els que ja hi havia si en quedaven menys
+for(const q of document.querySelectorAll('.tpt'))q.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;const a=TEMPS;TEMPS=Math.min(TMAX,Math.max(TMIN,a+ +b.dataset.t));TQ=Math.min(TEMPS,Math.max(Math.min(TQ,10),TQ+TEMPS-a));ambT=true;try{localStorage.setItem('aula-durada',TEMPS);localStorage.setItem('aula-temps','si')}catch{}pintaT()});
+pintaT();
+// Instruccions, en una finestra a sobre del tauler. Es tanca amb el botó, amb Esc, tocant a fora o canviant de pàgina.
+$('ainb').addEventListener('click',()=>{$('ains').showModal();$('ains').scrollTop=0});
+$('ains').addEventListener('click',v=>{if(v.target===$('ains')||v.target.closest('.ab'))$('ains').close()});addEventListener('hashchange',()=>$('ains').close());
 // Cada versió guarda la seva partida: es pot canviar d'una a l'altra sense perdre-la
 const versioA=(v,n)=>{const s=recupera(clauA(v,n));if(!s)return novaA(v,n);AX={...s,sel:-1};desaJ();$('aavis').textContent='';pausaT();pintaA()};
 const pintaA=()=>{const s=estatA(),fi=s.v!=null;segur=0;$('anou').textContent='Partida nova';$('anum').textContent='Partida '+AX.c;$('acur').textContent=CURS[AX.cv]+'. ';
@@ -218,8 +228,9 @@ const pintaA=()=>{const s=estatA(),fi=s.v!=null;segur=0;$('anou').textContent='P
  if(TC!==AX.c+'/'+s.tn){TC=AX.c+'/'+s.tn;TQ=TEMPS}if(fi)corre=false;pintaT();
  $('apas').hidden=fi;$('ades').disabled=!AX.g.length;$('afi').hidden=!fi;
  if(fi){$('aft').textContent=`Guanya l'equip ${EQ[s.v]}!`;$('afp').textContent=(s.q[s.v]?'És l\'únic que no ha destapat el virus. ':'S\'han descobert totes les seves paraules. ')+'Toqueu qualsevol paraula per veure\'n la definició.'}};
-// Quan ja s'han triat els equips i el nivell, en qualsevol ordre, surt què s'obre en aquest aparell
-const triaA=(q,f)=>$(q).addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;for(const x of $(q).children)x.setAttribute('aria-pressed',x===b);f(b.dataset);if(!NA||!CV)return;desaV(CV,NA);if($('aque').hidden){$('aque').hidden=false;$('aqt').focus({preventScroll:true});$('aque').scrollIntoView({block:'nearest'})}});
+// Quan ja s'han triat els equips i el nivell, en qualsevol ordre, surt el botó per començar i el del guia. «Comença» continua la partida que s'hagi deixat a mitges. Si ja estava acabada, en fa una de nova.
+const triaA=(q,f)=>$(q).addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;for(const x of $(q).children)x.setAttribute('aria-pressed',x===b);f(b.dataset);$('afal').textContent=NA&&CV?'Tot a punt!':`Per començar, trieu ${NA?'el nivell':'els equips'}.`;if(!NA||!CV)return;desaV(CV,NA);$('aque').hidden=false});
+let comenca=false;document.querySelector('#aque [href="#taula"]').addEventListener('click',()=>{comenca=true});
 triaA('aver',d=>{NA=+d.n});triaA('acu',d=>{CV=+d.v});
 let tocada=0;
 $('ata').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;const i=+b.dataset.i,s=estatA(),[w,d]=AX.w[i];
@@ -243,7 +254,14 @@ $('gta').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)r
 $('gama').addEventListener('click',()=>{AG.amagat=!AG.amagat;pintaG()});
 $('gcan').addEventListener('click',()=>{AG=null;try{localStorage.removeItem('guia-set')}catch{}pintaG();$('gnum').focus()});
 if(DINS){const q=document.createElement('p');q.className='prv';q.innerHTML='<b>Només a la vista prèvia.</b> Per fer de guia, obre aquest mateix enllaç en una altra pestanya o en una tauleta, amb el teu compte de Claude, i ves a «Jocs», «ARN missatger», «Guia». Quan sigui al web, els alumnes no necessitaran cap compte.';$('aver').before(q)}
-const obreAula=v=>{if(v==='taula'){const d=/^([345])([234])$/.exec(llegeixA('aula-v'))||[0,3,2],[a,n]=NA&&CV?[CV,NA]:[+d[1],+d[2]];if(!AX||AX.cv!==a||AX.n!==n)versioA(a,n)}else{AG??=recupera('guia-set');pintaG()}};
+// Exemples de l'explicació i de la pantalla del guia. Sempre el mateix tauler inventat, amb 9 paraules liles i 8 de grogues: el guia lila diu «Sang, 2» per «Cor» i «Vena». Totes les paraules són curtes, perquè es llegeixin al mòbil.
+{const X='Grip1 Cor0 Lupa4 Gen0 Sabó1 Nas4 Son1 Pulmó5 Tendó0 Fong1 Vena0 Midó4 Fibra1 Crani0 Taula4 Dieta1 Retina0 Aigua4 Febre1 Melic0 Pell0 Font4 Brot1 Model4 Iris0'.split(' ').map(x=>[x.slice(0,-1),+x.at(-1)]),bo=w=>w==='Cor'||w==='Vena',
+ cel=(w,c,cl,ex='')=>`<div class="${cl}" style="--l:6;--f:1">${cl?SIG[c]:''}<span>${w}</span>${ex}</div>`;
+ const fig=(q,t,x)=>{$(q).setAttribute('role','img');$(q).setAttribute('aria-label',t);$(q).innerHTML=x};
+ fig('exg','La pantalla del guia: el mapa diu de quin equip és cada paraula. «Cor» i «Vena» són de l\'equip lila, i «Pulmó» és el virus.',`<div class="lle">${[0,1,MUT,VIRUS].map(c=>`<span class="a${c}">${SIG[c]}${c<MUT?'Equip '+EQ[c]:c===MUT?'De ningú':'El virus'}</span>`).join('')}</div><div class="amt mini">${X.map(([w,c])=>cel(w,c,`a${c}${bo(w)?' tria':''}`)).join('')}</div>`);
+ fig('ext','La taula de paraules del projector: només es veu el color de «Cor» i «Vena», que l\'equip lila acaba de descobrir. Ara juga l\'equip groc.',`<div class="cap"><span class="a1">Juga l'equip groc</span><span class="hora">1:30</span></div><div class="marc" style="--n:2">${[7,8].map((n,c)=>`<p class="a${c}${c?' juga':''}">${SIG[c]}<span>Equip ${EQ[c]}</span><b>${n}</b></p>`).join('')}</div><div class="amt mini">${X.map(([w,c])=>cel(w,c,bo(w)?'a0':'')).join('')}</div>`);
+ $('exq').innerHTML=X.filter(([w])=>/^(Cor|Vena|Grip|Aigua|Pulmó)$/.test(w)).sort((a,b)=>a[1]-b[1]).map(([w,c])=>cel(w,c,`a${c}`,`<small>${c<MUT?EQ[c]:c===MUT?'de ningú':'virus'}</small>`)).join('')}
+const obreAula=v=>{if(v==='taula'){const d=/^([345])([234])$/.exec(llegeixA('aula-v'))||[0,3,2],[a,n]=NA&&CV?[CV,NA]:[+d[1],+d[2]];if(!AX||AX.cv!==a||AX.n!==n)versioA(a,n);if(comenca&&estatA().v!=null)novaA(a,n);comenca=false}else{AG??=recupera('guia-set');pintaG()}};
 // Jocs a l'aula, «Ull clínic»: a #ull hi ha l'explicació i la tria, i a #xifres, la partida, al projector. Les preguntes són a dades/xifres.json. Les que porten n:4 són de 4t d'ESO i les que porten n:5, de batxillerat.
 // Una partida són PREG preguntes. De les de 4t i batxillerat, almenys la meitat són pròpies del nivell. No se'n repeteix cap fins que han sortit totes les que hi podien sortir.
 const PREG=8,GRAN=1e4,MULT=[[1,'unitats'],[1e3,'mil'],[1e6,'milions'],[1e9,'mil milions'],[1e12,'bilions']];
@@ -274,7 +292,7 @@ let MINUT=60;try{const s=+localStorage.getItem('ull-durada');if(s>=30&&s<=300&&s
 const rell=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 let XT=MINUT,corX=false,ultX=0,temX=true;try{temX=localStorage.getItem('ull-temps')!=='no'}catch{}
 const aturaX=()=>{corX=false;XT=MINUT};
-const pintaR=()=>{for(const q of document.querySelectorAll('.xtp')){q.querySelector('output').textContent=rell(MINUT);for(const b of q.querySelectorAll('button'))b.disabled=+b.dataset.t<0?MINUT<=30:MINUT>=300}if(!UX)return;const v=vistaX(),s=Math.ceil(XT);$('xtem').hidden=$('xtpt').hidden=v||!temX;$('xten').hidden=v||!temX||XT<=0;$('xtre').hidden=v;$('xtem').textContent=rell(s);$('xtem').className='rell'+(s<=10&&(corX||!s)?' poc':'');$('xten').textContent=corX?'Atura el temps':'Engega el temps';$('xtre').textContent=temX?'Juga sense temps':'Juga amb temps'};
+const pintaR=()=>{for(const q of document.querySelectorAll('.xtp')){q.querySelector('output').textContent=rell(MINUT);for(const b of q.querySelectorAll('button'))b.disabled=+b.dataset.t<0?MINUT<=30:MINUT>=300}for(const b of $('xte').children)b.setAttribute('aria-pressed',(b.dataset.t==='si')===temX);$('xtp').hidden=!temX;if(!UX)return;const v=vistaX(),s=Math.ceil(XT);$('xtem').hidden=$('xtpt').hidden=v||!temX;$('xten').hidden=v||!temX||XT<=0;$('xtre').hidden=v;$('xtem').textContent=rell(s);$('xtem').className='rell'+(s<=10&&(corX||!s)?' poc':'');$('xten').textContent=corX?'Atura el temps':'Engega el temps';$('xtre').textContent=temX?'Juga sense temps':'Juga amb temps'};
 setInterval(()=>{const ara=Date.now(),d=Math.min(ara-ultX,1000)/1000;ultX=ara;if(!corX||document.hidden||$('p-xifres').hidden||$('xins').open)return;XT=Math.max(0,XT-d);if(!XT){corX=false;$('xavis').textContent='S\'ha acabat el temps! Ensenyeu les xifres tots alhora.'}pintaR()},200);
 // Canviar el temps també canvia el de la pregunta que es juga, però no l'acaba de cop
 for(const q of document.querySelectorAll('.xtp'))q.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;const a=MINUT;MINUT=Math.min(300,Math.max(30,a+ +b.dataset.t));XT=Math.min(MINUT,Math.max(Math.min(XT,10),XT+MINUT-a));temX=true;try{localStorage.setItem('ull-durada',MINUT);localStorage.setItem('ull-temps','si')}catch{}pintaR()});
@@ -283,14 +301,16 @@ pintaR();
 $('xinb').addEventListener('click',()=>{$('xint').replaceChildren(document.querySelector('#p-ull .rega').cloneNode(true));$('xins').showModal();$('xins').scrollTop=0});
 $('xins').addEventListener('click',v=>{if(v.target===$('xins')||v.target.closest('.ab'))$('xins').close()});addEventListener('hashchange',()=>$('xins').close());
 $('xten').addEventListener('click',()=>{corX=!corX;pintaR()});
-$('xtre').addEventListener('click',()=>{temX=!temX;aturaX();try{localStorage.setItem('ull-temps',temX?'si':'no')}catch{}pintaR()});
+const posaX=x=>{if(x===temX)return;temX=x;aturaX();try{localStorage.setItem('ull-temps',temX?'si':'no')}catch{}pintaR()};$('xtre').addEventListener('click',()=>posaX(!temX));$('xte').addEventListener('click',v=>{const b=v.target.closest('button');if(b)posaX(b.dataset.t==='si')});
+// «Comença la partida» continua la que hi havia a mitges. Si ja s'havia acabat, en fa una de nova
+let comencX=false;$('xque').addEventListener('click',v=>{if(v.target.closest('a'))comencX=true});
 const valorX=j=>{const [t,m]=UX.e[j],n=llegeixN(t);return n==null?null:n*(petita(preg(UX.k))?1:m)};
 const llegida=j=>{const n=valorX(j),p=preg(UX.k);return !UX.e[j][0].trim()?'':n==null?'Escriu només el número':p.u==='any'||n<1000?'':'= '+(n<1e15&&Number.isInteger(n)?punts(String(n)):xifra(n))};
 const pintaX=()=>{const p=preg(UX.k),v=vistaX(),T=totalX(),fi=v&&UX.k===PREG-1,R=v?puntua(p,UX.g[UX.k]):[];seguX=0;$('xnou').textContent='Partida nova';
  $('xnum').textContent=`Pregunta ${UX.k+1} de ${PREG}`;$('xcur').textContent=CURS[UX.cv];$('xq').textContent=p.q;
  $('xmod').textContent=p.x>=GRAN?'Xifra molt gran: compta quantes vegades us n\'allunyeu.':p.u==='any'?'Digueu un any.':p.u==='%'?'Digueu un percentatge.':p.u==='de cada 100'?'Digueu un número del 0 al 100.':'Guanya qui se n\'allunya menys.';
  $('xeq').style.setProperty('--n',UX.n);
- $('xeq').innerHTML=Array.from({length:UX.n},(_,j)=>{const r=R[j],g=v&&UX.g[UX.k][j];return `<fieldset class="a${j}${r?.top?' xtop':''}"><legend>${SIG[j]}<span>Equip ${EQ[j]}</span><b aria-label="${T[j]} punts">${T[j]}</b></legend>${v?`<div class="cmp"><p class="dit">${g==null?'—':e(xifra(g,p))}</p></div><p>${e(r.t)}</p><p class="pun">${r.p?`+${r.p} ${r.p>1?'punts':'punt'}${r.clava?', clavada!':''}`:'0 punts'}</p>`:`<div class="cmp"><input data-j="${j}" inputmode="decimal" maxlength="20" aria-label="Xifra de l'equip ${EQ[j]}" value="${e(UX.e[j][0])}">${petita(p)?'':`<select data-j="${j}" aria-label="Milions o bilions, equip ${EQ[j]}">${MULT.map(([m,t])=>`<option value="${m}"${UX.e[j][1]===m?' selected':''}>${t}</option>`).join('')}</select>`}</div><p data-l="${j}">${llegida(j)}</p>`}</fieldset>`}).join('');
+ $('xeq').innerHTML=Array.from({length:UX.n},(_,j)=>{const r=R[j],g=v&&UX.g[UX.k][j];return `<fieldset class="a${j}${r?.top?' xtop':''}"><legend>${SIG[j]}<span>Equip ${EQ[j]}</span><b aria-label="${T[j]} punts">${T[j]}</b></legend>${v?`<div class="cmp"><p class="xdt">${g==null?'—':e(xifra(g,p))}</p></div><p>${e(r.t)}</p><p class="pun">${r.p?`+${r.p} ${r.p>1?'punts':'punt'}${r.clava?', clavada!':''}`:'0 punts'}</p>`:`<div class="cmp"><input data-j="${j}" inputmode="decimal" maxlength="20" aria-label="Xifra de l'equip ${EQ[j]}" value="${e(UX.e[j][0])}">${petita(p)?'':`<select data-j="${j}" aria-label="Milions o bilions, equip ${EQ[j]}">${MULT.map(([m,t])=>`<option value="${m}"${UX.e[j][1]===m?' selected':''}>${t}</option>`).join('')}</select>`}</div><p data-l="${j}">${llegida(j)}</p>`}</fieldset>`}).join('');
  $('xres').hidden=!v;
  if(v){const u=p.u==='any'?'':p.u==='%'?' %':' '+(p.x>=1e6&&!/^[aeiouhàèéíòóú]/i.test(p.u)?'de ':p.x>=1e6?'d\'':'')+p.u;$('xval').textContent=(p.r?`Entre ${xifra(p.r[0],p)} i ${xifra(p.r[1],p)}`:(p.est?'≈ ':'')+xifra(p.x,p))+u;
   $('xdiu').textContent=p.diu+(p.est?' És una estimació: el valor exacte no se sap o canvia.':'');$('xfon').innerHTML=`Font: <a href="${url(p.f[1])}" target="_blank" rel="noopener">${e(p.f[0])}</a>`;
@@ -317,7 +337,7 @@ if(document.fullscreenEnabled){$('xpan').hidden=false;$('xpan').addEventListener
 for(const [q,f] of [['xver',d=>{XN=+d.n}],['xcu',d=>{XV=+d.v}]])$(q).addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;for(const x of $(q).children)x.setAttribute('aria-pressed',x===b);f(b.dataset);if(XN&&XV){$('xque').hidden=false;$('xque').scrollIntoView({block:'nearest'})}});
 // Només a la vista prèvia: la llista de totes les preguntes amb la resposta i la font, per repassar-les
 if(DINS)carrega('xifres.json').then(D=>{const q=document.createElement('details');q.className='prv';q.innerHTML=`<summary><b>Només a la vista prèvia:</b> totes les preguntes, amb la resposta i la font</summary>${Object.entries(D).map(([b,l])=>`<h3 style="margin:16px 0 6px">${e(b)}</h3><ul>${l.map(p=>`<li><b>${e(p.q)}</b> ${e(p.r?xifra(p.r[0],p)+' a '+xifra(p.r[1],p):xifra(p.x,p))}${p.u==='any'?'':' '+e(p.u)}. ${e(CURS[niv({2:p.n})])}. ${e(p.diu)} <a href="${url(p.f[1])}" target="_blank" rel="noopener">${e(p.f[0])}</a></li>`).join('')}</ul>`).join('')}`;$('xver').closest('.in').append(q)}).catch(()=>{});
-const obreX=()=>{const d=/^([345])([234])$/.exec(llegeixA('ull-v'))||[0,3,2],[a,n]=XN&&XV?[XV,XN]:[+d[1],+d[2]];if(!UX||UX.cv!==a||UX.n!==n)recuperaX(a,n)};
+const obreX=()=>{const d=/^([345])([234])$/.exec(llegeixA('ull-v'))||[0,3,2],[a,n]=XN&&XV?[XV,XN]:[+d[1],+d[2]];if(!UX||UX.cv!==a||UX.n!==n)recuperaX(a,n);if(comencX&&vistaX()&&UX.k===PREG-1)novaX(a,n);comencX=false};
 // «Pissarra» (#pissarra): la tauleta de cada equip. Ensenya la xifra ben gran, amb el color de l'equip, i algú la copia al projector. No es connecta amb res i només recorda l'equip
 let PE=null,PM=1;try{const s=localStorage.getItem('ull-equip');if(/^[0-3]$/.test(s))PE=+s}catch{}
 $('xadr').textContent=DINS?'Tauletes: «Jocs», «Ull clínic», «Pissarra»':'Tauletes: '+location.host+'/#pissarra';
