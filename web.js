@@ -210,13 +210,15 @@ let crT=0;const crida=q=>{clearTimeout(crT);CRIT.remove();$(q).append(CRIT);crT=
 finestra('atw','atb');finestra('xtw','xtb');
 // TEMPS són els segons de cada torn. El tria cada grup, a #arn o durant la partida, de TMIN a TMAX i de PAS en PAS. Queda desat en aquell aparell.
 const TMIN=15,TMAX=300,PAS=15,min=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;let TEMPS=30;try{const s=+localStorage.getItem('arn-durada');if(s>=TMIN&&s<=TMAX&&s%PAS===0)TEMPS=s}catch{}
-let TQ=TEMPS,TC='',corre=false,ult=0,ambT=true;try{ambT=localStorage.getItem('aula-temps')!=='no'}catch{}
+// espera: amb el compte enrere en marxa, quan el torn passa, el temps s'atura fins que es prem «Comença l'equip...»
+let TQ=TEMPS,TC='',corre=false,espera=false,ult=0,ambT=true;try{ambT=localStorage.getItem('aula-temps')!=='no'}catch{}
 const pintaT=()=>{for(const q of document.querySelectorAll('.atp')){q.hidden=!ambT;q.querySelector('output').textContent=min(TEMPS);for(const b of q.querySelectorAll('button'))b.disabled=+b.dataset.t<0?TEMPS<=TMIN:TEMPS>=TMAX}for(const b of document.querySelectorAll('.ate button'))b.setAttribute('aria-pressed',(b.dataset.t==='si')===ambT);if(!AX)return;
- const fi=estatA().v!=null,s=Math.ceil(TQ);$('atem').hidden=$('aten').hidden=fi||!ambT;$('atb').hidden=fi;$('atem').textContent=min(s);$('atem').className=corre&&s<=10?'poc':'';$('aten').textContent=corre?'Atura el temps':'Engega el temps'};
-const pausaT=()=>{corre=false;TC=''};
+ const fi=estatA().v!=null,s=Math.ceil(TQ);if(fi||!ambT)espera=false;$('atem').hidden=fi||!ambT;$('aten').hidden=fi||!ambT||espera;$('apas').hidden=fi||espera;$('acom').hidden=!espera;$('acom').textContent=fi?'':`Comença l'equip ${EQ[estatA().t]}`;$('atb').hidden=fi;$('atem').textContent=min(s);$('atem').className=corre&&s<=10?'poc':'';$('aten').textContent=corre?'Atura el temps':'Engega el temps'};
+const pausaT=()=>{corre=espera=false;TC=''};
 const passaA=t=>{AX.g.push(-1);AX.sel=-1;desaJ();$('aavis').textContent=t;pintaA()};
 setInterval(()=>{const ara=Date.now(),d=Math.min(ara-ult,1000)/1000;ult=ara;if(!corre||!ambT||document.hidden||$('p-taula').hidden||aturat())return;TQ-=d;if(TQ<=0){crida('sala');passaA(`S'ha acabat el temps de l'equip ${EQ[estatA().t]}.`)}else pintaT()},200);
 $('aten').addEventListener('click',()=>{corre=!corre;pintaT()});
+$('acom').addEventListener('click',()=>{espera=false;corre=true;$('aavis').textContent='';pintaT();$('aten').focus({preventScroll:true})});
 const posaT=x=>{if(x===ambT)return;ambT=x;corre=false;TQ=TEMPS;try{localStorage.setItem('aula-temps',ambT?'si':'no')}catch{}pintaT()};
 for(const q of document.querySelectorAll('.ate'))q.addEventListener('click',v=>{const b=v.target.closest('button');if(b)posaT(b.dataset.t==='si')});
 // Canviar el temps també canvia el del torn que s'està jugant, però mai no l'acaba de cop: com a mínim hi queden 10 segons, o els que ja hi havia si en quedaven menys
@@ -231,8 +233,8 @@ const pintaA=()=>{const s=estatA(),fi=s.v!=null;segur=0;$('anou').textContent='P
  $('amar').style.setProperty('--n',AX.n);$('amar').innerHTML=AX.q.map((_,c)=>`<p class="a${c}${s.fora.has(c)?' fora':!fi&&s.t===c?' juga':''}">${SIG[c]}<span>Equip ${EQ[c]}${s.fora.has(c)?', fora':''}</span><b aria-label="en queden ${s.q[c]}">${s.q[c]}</b></p>`).join('');
  $('ator').textContent=fi?`Guanya l'equip ${EQ[s.v]}!`:`Juga l'equip ${EQ[s.t]}`;$('ator').className='a'+(fi?s.v:s.t);
  $('ata').innerHTML=AX.w.map((x,i)=>{const c=AX.mapa[i],o=s.ob.has(i);return casella(x,i,o||fi?`a${c}${o&&fi?' oberta':''}`:'',o||fi?` aria-label="${e(x[0])}, ${DEQUI[c]}"`:` aria-pressed="${AX.sel===i}"`,o||fi?SIG[c]:'')}).join('');
- if(TC!==AX.c+'/'+s.tn){TC=AX.c+'/'+s.tn;TQ=TEMPS}if(fi)corre=false;pintaT();
- $('apas').hidden=fi;$('ades').hidden=!AX.g.length;$('afi').hidden=!fi;
+ if(TC!==AX.c+'/'+s.tn){TC=AX.c+'/'+s.tn;TQ=TEMPS;if(corre){corre=false;espera=true}}if(fi)corre=false;pintaT();
+ $('ades').hidden=!AX.g.length;$('afi').hidden=!fi;
  if(fi){$('aft').textContent=`Guanya l'equip ${EQ[s.v]}!`;$('afp').textContent=(s.q[s.v]?'És l\'únic que no ha destapat el virus. ':'S\'han descobert totes les seves paraules. ')+'Toqueu qualsevol paraula per veure\'n la definició.'}};
 // Quan ja s'han triat els equips i el nivell, en qualsevol ordre, surt el botó per començar i el del guia. «Comença» continua la partida que s'hagi deixat a mitges. Si ja estava acabada, en fa una de nova.
 const triaA=(q,f)=>$(q).addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;for(const x of $(q).children)x.setAttribute('aria-pressed',x===b);f(b.dataset);$('afal').textContent=NA&&CV?'Tot a punt!':`Per començar, trieu ${NA?'el nivell':'els equips'}.`;if(!NA||!CV)return;desaV(CV,NA);$('aque').hidden=false});
@@ -241,6 +243,7 @@ triaA('aver',d=>{NA=+d.n});triaA('acu',d=>{CV=+d.v});
 let tocada=0;
 $('ata').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;const i=+b.dataset.i,s=estatA(),[w,d]=AX.w[i];
  if(s.v!=null||s.ob.has(i)){$('aavis').textContent=`${w}: ${d}`;return}
+ if(espera){$('aavis').textContent=`Primer premeu «Comença l'equip ${EQ[s.t]}».`;return}
  // Cal tocar-la dos cops, i no de seguida, perquè cap paraula es destapi sense voler
  if(AX.sel!==i){AX.sel=i;tocada=Date.now();pintaA();$('aavis').textContent=`Segur que és «${w}»? Toqueu-la un altre cop per descobrir-la.`}
  else{if(Date.now()-tocada<350)return;AX.g.push(i);AX.sel=-1;desaJ();pintaA();const c=AX.mapa[i],f=estatA();$('aavis').textContent=c===VIRUS?`«${w}» era el virus! L'equip ${EQ[s.t]} queda fora.`:`«${w}» és ${DEQUI[c]}${f.v!=null?'':c!==s.t?', i el torn passa':f.tn!==s.tn?'. Ja en són dues, i el torn passa':'. En podeu destapar una altra'}. ${d}`;if(f.v!=null){$('aft').focus({preventScroll:true});$('afi').scrollIntoView({block:'nearest'});return}}
