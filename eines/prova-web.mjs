@@ -82,22 +82,26 @@ await Promise.all([['mobil',{viewport:{width:390,height:844},isMobile:true,hasTo
     if(await p.textContent(`#oll [data-i="${i}"] span`)!==q.passos[i])P.push(`${nom} ${on}: un pas no va on s'ha deixat`)}
    await p.click('#opro');if(!await p.isVisible('#ofi')||await p.locator('#oll .be').count()!==6)P.push(`${nom} ${on}: el joc no s'acaba bé`)}}
  await torna('#ofi','orei','#oll [aria-pressed]',6);
- // «Paraules amagades»: el guia, en una altra pantalla, ha de veure el mateix tauler amb el número de la partida. Es juga sencera.
+ // «Paraules amagades»: cada guia, en una altra pantalla, ha de veure el mateix tauler amb el número de la partida. Es juga sencera cada versió, de dos, tres i quatre equips.
  on='#amagades';await p.goto('about:blank');await p.goto(U+on);await p.waitForSelector('#ata button');
- {const g=await c.newPage(),num=(await p.textContent('#anum')).match(/\d{4}/)[0],veu=(q,s)=>q.$$eval(s+' button',b=>b.map(x=>x.querySelector('span').textContent));
-  await g.goto(U+'#guia');await g.fill('#gnum',num);await g.click('#gfor button');
-  const A=await veu(p,'#ata'),G=await veu(g,'#gta'),M=await g.$$eval('#gta button',b=>b.map(x=>+x.className[1])),q=[0,1,2,3].map(c=>M.filter(x=>x===c).length);
-  if(A.length!==25||new Set(A).size!==25||A.join()!==G.join())P.push(`${nom} ${on}: el guia no veu les mateixes 25 paraules que el projector`);
-  const un=q[0]===9?0:1;if(q[un]!==9||q[1-un]!==8||q[2]!==7||q[3]!==1)P.push(`${nom} ${on}: el repartiment de paraules no és 9, 8, 7 i 1`);
-  if(await p.locator('#ata [class^=a]').count())P.push(`${nom} ${on}: el projector ensenya el mapa secret`);
-  for(const [q,s] of [[p,'#ata'],[g,'#gta']]){const surt=await q.$$eval(s+' button',b=>b.filter(x=>x.scrollWidth>x.clientWidth+1||x.lastChild.scrollWidth>x.clientWidth+1||x.scrollHeight>x.clientHeight+1).map(x=>x.textContent));if(surt.length)P.push(`${nom} ${on}: no hi caben ${surt.join(', ')}`)}
+ {const g=await c.newPage(),veu=(q,s)=>q.$$eval(s+' button',b=>b.map(x=>x.querySelector('span').textContent)),torn=()=>p.textContent('#ator'),EQ=['lila','groc','verd','blau'];await g.goto(U+'#guia');
   const toca=async i=>{await p.click(`#ata [data-i="${i}"]`);await p.waitForTimeout(380);await p.click(`#ata [data-i="${i}"]`)};
-  // Una paraula de ningú fa passar el torn, i «Desfés» el torna
-  const torn=()=>p.textContent('#ator'),t0=await torn();await toca(M.indexOf(2));if(await torn()===t0)P.push(`${nom} ${on}: el torn no passa`);await p.click('#ades');if(await torn()!==t0)P.push(`${nom} ${on}: «Desfés» no torna enrere`);
-  for(let i=0;i<25;i++)if(M[i]===un)await toca(i);
-  if(!(await torn()).includes(['lila','groc'][un]))P.push(`${nom} ${on}: no guanya qui ha descobert totes les paraules`);
-  await torna('#afi','arei','#ata [aria-pressed]',25);
-  await toca(M.indexOf(3));if(!(await torn()).includes('Guanya l\'equip '+['lila','groc'][1-un]))P.push(`${nom} ${on}: el virus no fa perdre la partida`);
+  for(const n of [2,3,4]){on=`#amagades, ${n} equips`;await p.click(`#aver [data-n="${n}"]`);
+   const num=(await p.textContent('#anum')).match(/\d{4}/)[0];if(await g.isVisible('#gcan'))await g.click('#gcan');await g.fill('#gnum',num);await g.click('#gfor button');
+   const A=await veu(p,'#ata'),G=await veu(g,'#gta'),M=await g.$$eval('#gta button',b=>b.map(x=>+x.className[1])),q=[0,1,2,3,4,5].map(c=>M.filter(x=>x===c).length),un=q.indexOf(Math.max(...q.slice(0,4)));
+   if(num[0]!==String(n)||A.length!==25||new Set(A).size!==25||A.join()!==G.join())P.push(`${nom} ${on}: el guia no veu les mateixes 25 paraules que el projector`);
+   if([...q.slice(0,4)].sort().reverse().join()!=={2:'9,8,0,0',3:'7,6,6,0',4:'6,5,5,5'}[n]||q[5]!==1)P.push(`${nom} ${on}: el repartiment de paraules no és el que toca: ${q}`);
+   if(await p.locator('#ata [class^=a]').count())P.push(`${nom} ${on}: el projector ensenya el mapa secret`);
+   for(const [x,s] of [[p,'#ata'],[g,'#gta']]){const surt=await x.$$eval(s+' button',b=>b.filter(x=>x.scrollWidth>x.clientWidth+1||x.lastChild.scrollWidth>x.clientWidth+1||x.scrollHeight>x.clientHeight+1).map(x=>x.textContent));if(surt.length)P.push(`${nom} ${on}: no hi caben ${surt.join(', ')}`)}
+   const t0=await torn();if(!t0.includes(EQ[un]))P.push(`${nom} ${on}: no comença l'equip que té una paraula més`);
+   // Una paraula de ningú fa passar el torn, i «Desfés» el torna
+   await toca(M.indexOf(4));if(!(await torn()).includes(EQ[(un+1)%n]))P.push(`${nom} ${on}: el torn no passa a l'equip següent`);await p.click('#ades');if(await torn()!==t0)P.push(`${nom} ${on}: «Desfés» no torna enrere`);
+   for(let i=0;i<25;i++)if(M[i]===un)await toca(i);
+   if(!(await torn()).includes(`Guanya l'equip ${EQ[un]}`))P.push(`${nom} ${on}: no guanya qui ha descobert totes les paraules`);
+   await torna('#afi','arei','#ata [aria-pressed]',25);
+   // El virus deixa fora qui el destapa. Amb dos equips s'acaba. Amb més, continuen els altres, i el torn se salta el que és fora.
+   await toca(M.indexOf(5));if(await torn()!==`${n===2?'Guanya':'Juga'} l'equip ${EQ[(un+1)%n]}${n===2?'!':''}`)P.push(`${nom} ${on}: el virus no deixa fora l'equip que el destapa`);
+   if(n>2){for(let i=1;i<n;i++)await p.click('#apas');if(!(await torn()).includes(EQ[(un+1)%n]))P.push(`${nom} ${on}: juga un equip que ja és fora`)}}
   await g.close()}
  await c.close()}));
 await b.close();srv.close();
