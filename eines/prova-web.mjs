@@ -123,6 +123,11 @@ await Promise.all([['mobil',{viewport:{width:390,height:844},isMobile:true,hasTo
   await g.click('#ains .ab');await g.clock.runFor(3000);if(await g.isVisible('#ains')||await rel()===r0)P.push(`${nom} ${on}: no es tanquen o el temps no continua`);
   await g.reload();await g.waitForSelector('#ata button');if(await rel()!=='0:30')P.push(`${nom} ${on}: el temps triat no queda desat`);
   await g.goto(U+'#arn');await g.click('#p-arn .tpt [data-t="15"]');if(await g.textContent('#p-arn output')!=='0:45')P.push(`${nom} #arn: no es pot triar el temps`);
+  // També es pot triar jugar sense temps, i «Comença» no obre mai una partida ja acabada
+  await g.click('#ate [data-t="no"]');await g.click('#aver [data-n="2"]');await g.click('#acu [data-v="3"]');await g.click('#aque a[href="#taula"]');await g.waitForSelector('#ata button');if(await g.isVisible('#atem')||await g.isVisible('#atpt'))P.push(`${nom} #arn: «Sense temps» no treu el compte enrere`);
+  const num0=(await g.textContent('#anum')).match(/\d{5}/)[0];await g.evaluate(c=>{const s=JSON.parse(localStorage.getItem('aula-32'));s.g=[...Array(25).keys()];localStorage.setItem('aula-32',JSON.stringify(s))},num0);await g.goto('about:blank');await g.goto(U+'#arn');await g.click('#aver [data-n="2"]');await g.click('#acu [data-v="3"]');await g.click('#aque a[href="#taula"]');await g.waitForSelector('#ata button');if(await g.isVisible('#afi')||(await g.textContent('#anum')).includes(num0))P.push(`${nom} #arn: «Comença» obre una partida acabada`);
+  // Els exemples: el tauler inventat ha de ser com els de debò, sense cap paraula tallada
+  for(const [r,q,k] of [['#arn','#exg .mini',25],['#arn','#ext .mini',25],['#guia','#exq',5]]){await g.goto(U+r);const o=await g.$eval(q,x=>[x.children.length,[...x.children].filter(y=>y.querySelector('span').scrollWidth>y.clientWidth+1).length,x.querySelectorAll('.a0').length]);if(o[0]!==k||o[1]||o[2]!==(q[3]==='g'?9:2))P.push(`${nom} ${r}: l'exemple ${q} no surt bé (${o})`)}
   await g.close()}
  await c.close()}));
 await b.close();srv.close();
